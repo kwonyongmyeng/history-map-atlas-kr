@@ -1904,12 +1904,11 @@ const QUIZ = [
     /* 2) 일반 웹(http/https)에서는 짧은 뒤 캐시 우회 파라미터(_r)로 최신 본문을 다시 불러옵니다. */
     if (isPlainWebPage()) {
       try {
-        SS.set('hmm_refreshed', '1');
         var u = new URL(location.href);
         u.searchParams.set('_r', String(Date.now()));
         setTimeout(function () { try { location.replace(u.toString()); } catch (e) { } }, 420);
       } catch (e) {
-        try { SS.set('hmm_refreshed', '1'); location.reload(); } catch (e2) { }
+        try { location.reload(); } catch (e2) { }
       }
     }
   }
@@ -1927,8 +1926,8 @@ const QUIZ = [
   });
   var savedTab = SS.get('hmm_tab', 'hub');
   showTab(TAB_NAMES.indexOf(savedTab) >= 0 ? savedTab : 'hub', true);
-  if (SS.get('hmm_refreshed', '') === '1') {
-    SS.set('hmm_refreshed', '0');
+  if (/[?&]_r=/.test(location.search)) {
+    /* 캐시 우회(_r) 리로드로 다시 열린 경우: 버튼 회전과 안내를 한 번 보여 줍니다. */
     spinRefresh($('#refresh-btn'));
     showToast('화면을 새로고침했어요');
   }
