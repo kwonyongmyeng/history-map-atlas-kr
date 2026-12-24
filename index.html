@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>역사 지형도 · 세계사 아틀라스</title>
+<meta name="description" content="역사 지형도(History Map) 검증 결과를 반영해 다시 만든 통합 세계사 아틀라스입니다. 18개 역사 지도 허브와 검색·즐겨찾기, 한국사·그리스·로마 심화 인터랙티브 지도(연도 슬라이더·자동 재생·전투 상세·6·25 해외 파병국), 동시대 세계사 비교, 역사 퀴즈와 오답 복습을 한 화면에서 제공합니다.">
+<meta name="theme-color" content="#f4eedf">
+<meta property="og:title" content="역사 지형도 · 세계사 아틀라스">
+<meta property="og:description" content="18개 역사 지도 허브 + 한국사·그리스·로마 심화 인터랙티브 지도 + 동시대 비교 + 역사 퀴즈">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg:#f4eedf; --bg2:#ece3cc; --paper:#fffbf1; --paper2:#faf4e3;
+  --ink:#1e293b; --muted:#5c5343; --line:#d3c5a3; --line2:#b9a87e;
+  --crimson:#9f1239; --crimson2:#7f0f2e; --navy:#1d4ed8; --gold:#b45309; --green:#166534;
+  --sea:#dfe8e2; --land:#efe4c9; --landline:#987a49;
+  --radius:14px;
+  --shadow:0 2px 0 rgba(120,96,40,.10), 0 8px 22px rgba(90,70,20,.08);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);max-width:100%;overflow-x:hidden}
+body{font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;font-size:17px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,.serif{font-family:Hahmlet,'Nanum Myeongjo','Apple SD Gothic Neo',serif;letter-spacing:-.01em}
+button{font-family:inherit;color:inherit}
+a{color:var(--navy)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ── 상단 ── */
+.app-head{max-width:1180px;margin:0 auto;padding:20px 16px 6px}
+.app-head h1{margin:0;font-size:clamp(25px,4.4vw,34px);line-height:1.25;color:#2a1c12}
+.app-head .lead{margin:8px 0 0;color:var(--muted);font-size:15.5px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;position:sticky;top:0;z-index:40;background:rgba(244,238,223,.96);border-bottom:1.5px solid var(--line);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;min-height:46px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line2);background:var(--paper);font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
+.tab:active{transform:translateY(1px)}
+.tab.active{background:var(--crimson);border-color:var(--crimson);color:#fff}
+.tab:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+
+main{max-width:1180px;margin:0 auto;padding:14px 14px 44px}
+.panel{display:none}
+.panel.active{display:block}
+@media(min-width:1024px){.tabs{justify-content:center}}
+
+/* ── 공통 버튼 ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line2);background:var(--paper);font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;line-height:1.3}
+.btn.primary{background:var(--crimson);border-color:var(--crimson);color:#fff}
+.btn.navy{border-color:var(--navy);color:var(--navy)}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:44px;padding:6px 12px;font-size:15px}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.5;cursor:default}
+
+/* ── 허브 ── */
+.hub-stats{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.hub-stats .st{background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14.5px;font-weight:700;color:#3b2f1d}
+.hub-stats .st b{color:var(--crimson)}
+.hub-controls{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow)}
+.search-row{display:flex;gap:8px}
+.search-row input{flex:1;min-width:0;min-height:48px;padding:8px 14px;font-size:17px;border-radius:10px;border:1.5px solid var(--line2);background:#fffef9;color:var(--ink)}
+.search-row .btn{flex:0 0 auto}
+.hub-chips{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+.hub-chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:44px;padding:6px 15px;border-radius:999px;border:1.5px solid var(--line2);background:#fffdf6;font-size:15.5px;font-weight:700;white-space:nowrap;cursor:pointer}
+.chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.fav.active{background:#b45309;border-color:#b45309}
+.chip .cnt{font-weight:500;opacity:.75;font-size:13px;margin-left:3px}
+.hub-result{margin:12px 2px 8px;font-size:15px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hub-result b{color:var(--ink)}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+@media(max-width:760px){.hub-grid{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;min-width:0}
+.card.core{border-color:#c99a9a;background:linear-gradient(180deg,#fff9f2 0%,var(--paper) 55%)}
+.card-top{display:flex;align-items:center;gap:8px}
+.num{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;border-radius:50%;background:#f6e3e6;color:var(--crimson);font-weight:800;font-size:16px;flex:0 0 auto}
+.rtag{font-size:13px;font-weight:700;color:var(--navy);background:#e6ecfb;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.coretag{font-size:13px;font-weight:800;color:#fff;background:var(--crimson);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.fav-btn{margin-left:auto;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line2);background:#fffdf6;font-size:21px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.fav-btn.on{background:#fde8c8;border-color:#d97706}
+.fav-btn:active{transform:scale(.96)}
+.card h3{margin:2px 0 0;font-size:21px;line-height:1.3;color:#2a1c12}
+.card .desc{margin:0;font-size:15px;color:var(--muted);line-height:1.6}
+.badges{display:flex;flex-direction:column;gap:5px;margin-top:2px}
+.badge{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:baseline;font-size:14px;font-weight:700;border-radius:8px;padding:4px 9px;line-height:1.45}
+.badge.period{background:#f3ecd8;color:#43392a;border:1px solid var(--line)}
+.badge.base{background:#e7eefc;color:#1e3a8a;border:1px solid #bfd0f5}
+.badge.base.alt{background:#fdecd8;color:#8a3b06;border:1px solid #f0c693}
+.badge small{font-weight:500;font-size:12.5px;color:#5c5343;display:block;width:100%}
+.statrow{display:flex;flex-wrap:wrap;gap:6px}
+.stat{font-size:13px;font-weight:700;background:#f0e8d2;border-radius:8px;padding:3px 8px;color:#463b27}
+.card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.card-actions .btn{flex:1 1 auto}
+.hub-footnote{margin-top:16px;font-size:14px;color:var(--muted);background:var(--paper2);border:1.5px dashed var(--line2);border-radius:var(--radius);padding:12px 14px}
+.hub-footnote b{color:var(--ink)}
+.empty{grid-column:1/-1;text-align:center;padding:34px 16px;background:var(--paper);border:1.5px dashed var(--line2);border-radius:var(--radius);color:var(--muted)}
+
+/* ── 심화 아틀라스 공통 ── */
+.deep-head h2{margin:4px 0 4px;font-size:clamp(22px,3.6vw,28px);color:#2a1c12}
+.deep-head p{margin:0 0 12px;color:var(--muted);font-size:15.5px}
+.tl-card{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow)}
+.tl-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.play-btn{flex:0 0 auto;min-height:48px;min-width:124px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--crimson);background:var(--crimson);color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+.play-btn.on{background:var(--ink);border-color:var(--ink)}
+.slider{flex:1 1 180px;min-width:120px;height:44px;accent-color:var(--crimson);cursor:pointer}
+.speed{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line2);background:#fffef9;font-size:15px;font-weight:700}
+.year-now{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-top:6px;padding-top:8px;border-top:1px dashed var(--line)}
+.year-now .yr{font-size:22px;font-weight:800;color:var(--crimson);font-family:Hahmlet,'Nanum Myeongjo',serif}
+.year-now .kf-t{font-size:18px;font-weight:800;color:#2a1c12}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{height:6px}
+.chips::-webkit-scrollbar-thumb{background:var(--line2);border-radius:3px}
+.chips .chip{flex:0 0 auto}
+.chips .chip .no{font-weight:800;color:var(--crimson);margin-right:4px;font-size:13.5px}
+.chips .chip.active .no{color:#ffd9a0}
+.chips.era .chip{min-height:48px}
+.map-wrap{position:relative;width:100%;border:1.5px solid var(--line2);border-radius:var(--radius);overflow:hidden;background:var(--sea);box-shadow:var(--shadow);touch-action:manipulation}
+#korea-mapwrap{max-width:min(100%, 540px);margin-left:auto;margin-right:auto}
+.map-wrap svg.map{display:block;width:100%;height:auto;user-select:none}
+.map-wrap svg text{pointer-events:none;font-size:var(--fs,12.5px)}
+.sea{fill:var(--sea)}
+.land{fill:var(--land);stroke:var(--landline);stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.isl{fill:var(--land);stroke:var(--landline);stroke-width:1.1;vector-effect:non-scaling-stroke}
+.river{fill:none;stroke:#6f9cc0;stroke-width:1.4;opacity:.75;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.lbound{fill:none;stroke:#a08a5e;stroke-width:1.2;stroke-dasharray:3 4;opacity:.8;vector-effect:non-scaling-stroke}
+.mlabel{font-size:calc(var(--fs,12.5px) * .92);font-weight:700;fill:#6b4f2a}
+.mlabel.sea{fill:#42677a;font-weight:600;font-style:italic;opacity:.9}
+.mlabel.region{fill:#7a6750;font-weight:700;opacity:.85}
+.terr{fill:rgba(159,18,57,.20);stroke:var(--crimson);stroke-width:1.8;stroke-dasharray:6 3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.terr2{fill:rgba(29,78,216,.14);stroke:var(--navy);stroke-width:1.8;stroke-dasharray:6 3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.terr3{fill:rgba(180,83,9,.18);stroke:var(--gold);stroke-width:1.8;stroke-dasharray:6 3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.terr.hatch{fill:url(#hatch_k)}
+.red{fill:rgba(190,18,60,.24);stroke:#b91c1c;stroke-width:1.8;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.blue{fill:rgba(29,78,216,.22);stroke:var(--navy);stroke-width:1.8;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.west{fill:rgba(29,78,216,.20);stroke:#1d4ed8;stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.east{fill:rgba(159,18,57,.22);stroke:var(--crimson);stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.alabel{font-size:calc(var(--fs,12.5px) * 1.02);font-weight:800;fill:#2a1c12;paint-order:stroke;stroke:#fffaf0;stroke-width:3px;stroke-linejoin:round}
+.invline{fill:none;stroke:var(--crimson);stroke-width:3;stroke-dasharray:8 5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.route{fill:none;stroke-width:3.2;stroke-dasharray:11 7;stroke-linecap:round;stroke-linejoin:round;opacity:.9;vector-effect:non-scaling-stroke}
+
+/* 마커(HTML 오버레이) */
+.mk{position:absolute;width:44px;height:44px;margin:0;padding:0;border:none;background:transparent;border-radius:50%;transform:translate(-50%,-50%);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+.mk .dot{width:13px;height:13px;border-radius:50%;border:2px solid #fffaf0;box-shadow:0 1px 3px rgba(0,0,0,.45);flex:0 0 auto}
+.mk.battle .dot{background:var(--crimson);width:15px;height:15px}
+.mk.city .dot{background:var(--navy)}
+.mk.site .dot{background:#8a6a2f;width:11px;height:11px}
+.mk .lbl{position:absolute;left:50%;bottom:calc(50% + 6px);transform:translateX(-50%);font-size:12.5px;font-weight:800;white-space:nowrap;color:#1e293b;background:rgba(255,251,241,.86);border-radius:6px;padding:1px 5px;pointer-events:none;box-shadow:0 1px 2px rgba(0,0,0,.12);line-height:1.35}
+.mk .lbl.below{top:calc(50% + 6px);bottom:auto}
+.mk.minor .lbl{display:none}
+.mk.sel{z-index:5}
+.mk.sel .dot{width:20px;height:20px;box-shadow:0 0 0 4px rgba(159,18,57,.28),0 1px 4px rgba(0,0,0,.4)}
+.mk.sel .lbl{display:block;background:#fff3c4;border:1.5px solid var(--crimson);font-size:13px}
+.mk:active .dot{transform:scale(.9)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 2px 4px;font-size:13.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;flex:0 0 auto}
+.sw.terr{background:rgba(159,18,57,.25);border:1.5px dashed var(--crimson);border-radius:3px}
+.sw.battle{background:var(--crimson);border-radius:50%;width:11px;height:11px}
+.sw.city{background:var(--navy);border-radius:50%;width:11px;height:11px}
+.sw.site{background:#8a6a2f;border-radius:50%;width:9px;height:9px}
+.sw.line{background:repeating-linear-gradient(90deg,var(--crimson) 0 5px,transparent 5px 8px);height:3px;border-radius:2px}
+.sw.route{background:repeating-linear-gradient(90deg,var(--navy) 0 5px,transparent 5px 8px);height:3px;border-radius:2px}
+.sw.west{background:rgba(29,78,216,.25);border:1.5px solid var(--navy);border-radius:3px}
+.sw.east{background:rgba(159,18,57,.25);border:1.5px solid var(--crimson);border-radius:3px}
+.sw.red{background:rgba(190,18,60,.30);border:1.5px solid #b91c1c;border-radius:3px}
+.sw.blue{background:rgba(29,78,216,.28);border:1.5px solid var(--navy);border-radius:3px}
+
+/* 문맥 바·퀵 칩 */
+.context{margin:8px 0 0}
+.qrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.qrow .qtitle{font-size:14PX;font-weight:800;color:var(--muted);margin-right:2px}
+.qrow .chip{min-height:44px;font-size:14.5px;padding:5px 12px}
+.qrow .chip.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+.qrow .chip.sel.gold{background:var(--gold);border-color:var(--gold)}
+.panel625{margin-top:10px;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius);padding:4px 14px 12px;box-shadow:var(--shadow)}
+.panel625 summary{cursor:pointer;font-weight:800;font-size:17px;padding:10px 0;min-height:44px}
+.p625-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:820px){.p625-grid{grid-template-columns:1fr}}
+.p625-col{background:#fffdf6;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.p625-col.un{border-color:#9db6ea}
+.p625-col.np{border-color:#e2a2a2}
+.p625-col h4{margin:0 0 6px;font-size:16px}
+.p625-sub{margin:8px 0 4px;font-size:13.5px;font-weight:800;color:var(--muted)}
+.flags{display:flex;flex-wrap:wrap;gap:6px}
+.flag{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:700;background:#f4eedf;border:1px solid var(--line);border-radius:999px;padding:3px 9px;line-height:1.5}
+.flag .em{font-size:15px}
+.small{font-size:13.5px;color:var(--muted);line-height:1.6;margin:8px 0 0}
+.small.fix{color:#7f3d0c;font-weight:700}
+
+.scene{margin:10px 0 0;background:var(--paper);border-left:5px solid var(--crimson);border-radius:10px;padding:10px 14px;font-size:16px;line-height:1.7}
+.scene p{margin:0}
+detail-box,.detail{}
+.detail{margin-top:10px}
+.detail-card{background:#fff8e6;border:2px solid var(--crimson);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow)}
+.detail-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.kindtag{font-size:13px;font-weight:800;color:#fff;background:var(--crimson);padding:3px 10px;border-radius:999px}
+.kindtag.city{background:var(--navy)}
+.kindtag.site{background:#8a6a2f}
+.kindtag .dyear{background:rgba(255,255,255,.18);border-radius:6px;padding:0 6px;margin-left:6px}
+.detail-top .close{margin-left:auto;min-width:44px;min-height:44px;border-radius:50%;border:1.5px solid var(--line2);background:#fffdf6;font-size:18px;cursor:pointer}
+.detail-card h3{margin:8px 0 6px;font-size:21px;color:#2a1c12}
+.detail-card dl{margin:0 0 8px;display:grid;gap:6px}
+.detail-card dl div{display:grid;grid-template-columns:74px 1fr;gap:8px}
+.detail-card dt{font-weight:800;color:var(--crimson);font-size:14.5px}
+.detail-card dd{margin:0;font-size:15.5px}
+.detail-card .dbody{font-size:16px;margin:6px 0 8px;line-height:1.7}
+.detail-card .src{margin:0;font-size:13.5px;color:var(--muted);border-top:1px dashed var(--line2);padding-top:6px}
+.dhint{margin:0;font-size:14px;color:var(--muted)}
+
+.acc{margin-top:12px;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius);padding:4px 14px}
+.acc summary{cursor:pointer;font-weight:800;font-size:17px;padding:10px 0;min-height:44px}
+.acc ul{margin:4px 0 10px;padding-left:20px}
+.acc li{margin:4px 0;font-size:14.5px;line-height:1.6}
+.all-list{display:flex;flex-wrap:wrap;gap:7px;padding:4px 0 12px}
+.all-list .chip{font-size:14px;min-height:44px;padding:5px 11px}
+.all-list .chip .y{font-weight:600;font-size:12.5px;color:var(--muted);margin-left:5px}
+.all-list h4{margin:10px 0 4px;font-size:15px;color:var(--crimson);font-family:inherit}
+
+/* ── 동시대 비교 ── */
+.cmp-head{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
+.cmp-head h3{flex:1;text-align:center;margin:0;font-size:clamp(20px,3.4vw,26px);color:#2a1c12}
+.cmp-head .btn{min-width:52px;padding:6px 10px}
+.cmp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.cmp-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cmp-grid{grid-template-columns:1fr}}
+.cmp-col{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow);min-width:0}
+.cmp-col h4{margin:0 0 8px;font-size:17px;display:flex;align-items:center;gap:7px;font-family:Hahmlet,'Nanum Myeongjo',serif}
+.cmp-col h4 .bar{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.cmp-item{padding:8px 0;border-top:1px dashed var(--line)}
+.cmp-item:first-of-type{border-top:none}
+.cmp-item b{display:block;font-size:15.5px;line-height:1.45}
+.cmp-item span{display:block;font-size:14px;color:var(--muted);line-height:1.6;margin-top:2px}
+.cmp-tag{display:inline-block;font-size:12.5px;font-weight:800;color:#fff;background:var(--crimson);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+
+/* ── 퀴즈 ── */
+.quiz-box{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.quiz-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.qprog{font-size:15px;font-weight:800;color:var(--crimson)}
+.qtag{font-size:13px;font-weight:800;color:var(--navy);background:#e6ecfb;border-radius:999px;padding:3px 10px}
+.qbest{margin-left:auto;font-size:14px;font-weight:700;color:var(--muted)}
+.quiz-q{margin:6px 0 12px;font-size:19px;font-weight:800;line-height:1.5;color:#2a1c12}
+.qopts{display:grid;gap:9px}
+.qopt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;min-height:52px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line2);background:#fffef9;font-size:16.5px;font-weight:600;cursor:pointer;line-height:1.5}
+.qopt .let{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#f0e8d2;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.qopt:hover{background:#fff7dc}
+.qopt.picked{border-color:var(--navy);background:#eef3ff}
+.qopt.correct{border-color:#15803d;background:#e7f8ec}
+.qopt.correct .let{background:#15803d;color:#fff}
+.qopt.wrong{border-color:#b91c1c;background:#fdecec}
+.qopt.wrong .let{background:#b91c1c;color:#fff}
+.qopt[disabled]{cursor:default;opacity:.95}
+.qexp{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#fff4d6;border:1.5px solid #e3c473;font-size:15.5px;line-height:1.7}
+.qexp b{color:var(--crimson)}
+.qact{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.qact .btn{flex:1 1 160px}
+.qresult{text-align:center;padding:10px 0 4px}
+.qresult .score{font-size:44px;font-weight:900;color:var(--crimson);font-family:Hahmlet,serif;line-height:1.1}
+.qresult .pct{font-size:17px;font-weight:800;margin-top:4px}
+.qresult p{color:var(--muted);font-size:15px;margin:6px 0}
+.qwronglist{text-align:left;margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.qwronglist li{font-size:14.5px;margin:5px 0}
+.quiz-intro ul{margin:6px 0 12px;padding-left:20px;font-size:15px;color:var(--muted)}
+.quiz-intro li{margin:4px 0}
+
+footer{max-width:1180px;margin:0 auto;padding:0 16px calc(30px + env(safe-area-inset-bottom));font-size:13.5px;color:var(--muted);line-height:1.7}
+footer a{word-break:break-all}
+@media(max-width:480px){
+  body{font-size:16.5px}
+  main{padding:12px 12px 40px}
+  .app-head{padding:16px 14px 4px}
+  .card{padding:14px}
+  .mk .lbl{font-size:12px}
+}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="app-head">
+    <h1>역사 지형도 · 세계사 아틀라스</h1>
+    <p class="lead">연도를 따라 움직이는 역사 지도 — 18개 지도 허브, 한국사·그리스·로마 심화 인터랙티브 지도, 동시대 세계사 비교, 역사 퀴즈까지 한 곳에서 봅니다.</p>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="주요 메뉴">
+    <button class="tab active" data-tab="hub" role="tab" aria-selected="true" aria-controls="panel-hub">🏠 아틀라스 허브</button>
+    <button class="tab" data-tab="korea" role="tab" aria-selected="false" aria-controls="panel-korea">🇰🇷 한국사</button>
+    <button class="tab" data-tab="greece" role="tab" aria-selected="false" aria-controls="panel-greece">🏛️ 그리스·소아시아</button>
+    <button class="tab" data-tab="rome" role="tab" aria-selected="false" aria-controls="panel-rome">🦅 로마</button>
+    <button class="tab" data-tab="compare" role="tab" aria-selected="false" aria-controls="panel-compare">⏳ 동시대 비교</button>
+    <button class="tab" data-tab="quiz" role="tab" aria-selected="false" aria-controls="panel-quiz">🧠 역사 퀴즈</button>
+  </nav>
+
+  <main id="main">
+    <!-- ── 탭1: 허브 ── -->
+    <section class="panel active" id="panel-hub" role="tabpanel" aria-label="아틀라스 허브">
+      <div class="hub-stats" id="hub-stats"></div>
+      <div class="hub-controls">
+        <div class="search-row">
+          <label class="sr-only" for="hub-q">연도나 키워드로 지도 검색</label>
+          <input id="hub-q" type="search" inputmode="search" autocomplete="off" placeholder="연도·키워드 검색 — 예: 1592, 기원전 490, 마라톤, 고려, 잉카">
+          <button class="btn sm" id="hub-clear" type="button" aria-label="검색어 지우기">지우기</button>
+        </div>
+        <div class="hub-chips" id="hub-regions" role="tablist" aria-label="권역 필터"></div>
+        <div class="hub-chips" id="hub-quick" aria-label="빠른 검색어"></div>
+      </div>
+      <div class="hub-result" id="hub-result" aria-live="polite"></div>
+      <div class="hub-grid" id="hub-grid"></div>
+      <div class="hub-footnote">
+        <b>기준 연도 안내를 바르게 분리했습니다.</b> 원본 첫 화면의 “중국·한국사 국경 기준 2010년, 유라시아 2011년”은 지도 데이터의 <b>국경 기준</b>이며, 각 지도가 다루는 <b>수록 기간(시간축)</b>과는 다른 값입니다. 이 아틀라스는 카드마다 두 값을 따로 표시하고, 수록 기간의 끝 연도(2025·2026년 등)는 카드 설명 그대로 적었습니다. 별표(*)가 붙은 카드는 원본 첫 화면의 기준 연도 안내와 시간축 끝이 다른 경우입니다.<br>
+        원본 지도 18종은 <a href="https://history-map-atlas-kr.funnyjuice.chatgpt.site/" target="_blank" rel="noopener">History Map — 역사 지형도</a>에서 볼 수 있습니다. 각 카드의 “원본 지도 열기”는 새 창에서 원본 페이지를 엽니다.
+      </div>
+    </section>
+
+    <!-- ── 탭2: 한국사 ── -->
+    <section class="panel" id="panel-korea" role="tabpanel" aria-label="한국사 심화 아틀라스">
+      <div class="deep-head">
+        <h2>🇰🇷 한국사 심화 아틀라스</h2>
+        <p>기원전 2333년(고조선 건국 전승)부터 2010년 연평도 포격까지 — 시대별 영역·수도·주요 전투를 한반도·만주 도식 지도 위에서 따라갑니다.</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-row">
+          <button class="play-btn" id="korea-play" type="button">▶ 자동 재생</button>
+          <label class="sr-only" for="korea-slider">시대 슬라이더</label>
+          <input type="range" class="slider" id="korea-slider" min="0" max="10" step="1" value="0">
+          <label class="sr-only" for="korea-speed">재생 속도</label>
+          <select id="korea-speed" class="speed">
+            <option value="2600">느리게</option>
+            <option value="1500" selected>보통</option>
+            <option value="800">빠르게</option>
+          </select>
+        </div>
+        <div class="year-now"><span class="yr" id="korea-year">기원전 2333년</span><span class="kf-t" id="korea-kft">고조선 건국(전승)</span></div>
+      </div>
+      <div class="chips era" id="korea-chips" role="tablist" aria-label="시대 선택"></div>
+      <div class="map-wrap" id="korea-mapwrap"></div>
+      <div class="legend" id="korea-legend"></div>
+      <div class="context" id="korea-context"></div>
+      <div class="scene"><p id="korea-text"></p></div>
+      <div class="detail" id="korea-detail"></div>
+      <details class="acc"><summary>전체 전투·사건 목록 (시대별)</summary><div id="korea-all"></div></details>
+      <details class="acc"><summary>사료·연대 읽기 안내</summary><ul id="korea-notes"></ul></details>
+    </section>
+
+    <!-- ── 탭3: 그리스 ── -->
+    <section class="panel" id="panel-greece" role="tabpanel" aria-label="그리스·소아시아 심화 아틀라스">
+      <div class="deep-head">
+        <h2>🏛️ 그리스·소아시아 심화 아틀라스</h2>
+        <p>기원전 1600년 미노아·미케네부터 기원전 30년 헬레니즘의 끝까지 — 에게 해·소아시아·페르시아 지도 위에서 원정로와 전투를 따라갑니다.</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-row">
+          <button class="play-btn" id="greece-play" type="button">▶ 자동 재생</button>
+          <label class="sr-only" for="greece-slider">연도 슬라이더</label>
+          <input type="range" class="slider" id="greece-slider" min="0" max="10" step="1" value="0">
+          <label class="sr-only" for="greece-speed">재생 속도</label>
+          <select id="greece-speed" class="speed">
+            <option value="2600">느리게</option>
+            <option value="1500" selected>보통</option>
+            <option value="800">빠르게</option>
+          </select>
+        </div>
+        <div class="year-now"><span class="yr" id="greece-year">기원전 1600년</span><span class="kf-t" id="greece-kft"></span></div>
+      </div>
+      <div class="chips era" id="greece-chips" role="tablist" aria-label="시대 선택"></div>
+      <div class="context" id="greece-context"></div>
+      <div class="map-wrap" id="greece-mapwrap"></div>
+      <div class="legend" id="greece-legend"></div>
+      <div class="scene"><p id="greece-text"></p></div>
+      <div class="detail" id="greece-detail"></div>
+      <details class="acc"><summary>전체 전투·거점 목록 (시대별)</summary><div id="greece-all"></div></details>
+      <details class="acc"><summary>사료·연대 읽기 안내</summary><ul id="greece-notes"></ul></details>
+    </section>
+
+    <!-- ── 탭4: 로마 ── -->
+    <section class="panel" id="panel-rome" role="tabpanel" aria-label="로마 영토 확장 심화 아틀라스">
+      <div class="deep-head">
+        <h2>🦅 로마 영토 확장 심화 아틀라스</h2>
+        <p>기원전 753년 건국 전설부터 서기 476년 서로마 멸망까지 — 지중해 지도 위에서 영토 확장 단계와 핵심 전투를 따라갑니다.</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-row">
+          <button class="play-btn" id="rome-play" type="button">▶ 자동 재생</button>
+          <label class="sr-only" for="rome-slider">연도 슬라이더</label>
+          <input type="range" class="slider" id="rome-slider" min="0" max="10" step="1" value="0">
+          <label class="sr-only" for="rome-speed">재생 속도</label>
+          <select id="rome-speed" class="speed">
+            <option value="2600">느리게</option>
+            <option value="1500" selected>보통</option>
+            <option value="800">빠르게</option>
+          </select>
+        </div>
+        <div class="year-now"><span class="yr" id="rome-year">기원전 753년</span><span class="kf-t" id="rome-kft"></span></div>
+      </div>
+      <div class="chips era" id="rome-chips" role="tablist" aria-label="시대 선택"></div>
+      <div class="context" id="rome-context"></div>
+      <div class="map-wrap" id="rome-mapwrap"></div>
+      <div class="legend" id="rome-legend"></div>
+      <div class="scene"><p id="rome-text"></p></div>
+      <div class="detail" id="rome-detail"></div>
+      <details class="acc"><summary>전체 전투·거점 목록 (시대별)</summary><div id="rome-all"></div></details>
+      <details class="acc"><summary>사료·연대 읽기 안내</summary><ul id="rome-notes"></ul></details>
+    </section>
+
+    <!-- ── 탭5: 동시대 비교 ── -->
+    <section class="panel" id="panel-compare" role="tabpanel" aria-label="동시대 세계사 비교">
+      <div class="deep-head">
+        <h2>⏳ 동시대 세계사 비교</h2>
+        <p>핵심 시점 하나를 고르면 한국사 · 중국·유라시아 · 그리스·로마·유럽 · 아메리카·기타에서 같은 무렵에 일어난 일을 나란히 볼 수 있습니다.</p>
+      </div>
+      <div class="chips" id="cmp-chips" role="tablist" aria-label="비교할 시점"></div>
+      <div class="cmp-head">
+        <button class="btn" id="cmp-prev" type="button" aria-label="이전 시점">◀</button>
+        <h3 id="cmp-title"></h3>
+        <button class="btn" id="cmp-next" type="button" aria-label="다음 시점">▶</button>
+      </div>
+      <div class="cmp-grid" id="cmp-grid"></div>
+    </section>
+
+    <!-- ── 탭6: 퀴즈 ── -->
+    <section class="panel" id="panel-quiz" role="tabpanel" aria-label="역사 퀴즈와 오답 복습">
+      <div class="deep-head">
+        <h2>🧠 역사 퀴즈 &amp; 오답 복습</h2>
+        <p>한국사·그리스·로마·세계사 핵심 15문항입니다. 고르면 바로 채점하고 해설을 보여 주며, 최고 기록과 오답은 이 기기에 저장됩니다.</p>
+      </div>
+      <div class="quiz-box" id="quiz-box"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>원본 지도 18종: <a href="https://history-map-atlas-kr.funnyjuice.chatgpt.site/" target="_blank" rel="noopener">History Map — 역사 지형도</a> (국경 데이터: historical-basemaps, A. Ourednik, GPL-3.0). 이 아틀라스의 심화 지도는 위치 관계를 이해하기 위한 <b>개략 도식</b>이며, 실제 국경·해안선·행군로와 다를 수 있습니다. 병력·피해 수치는 사료마다 차이가 있습니다.</p>
+    <p>원본 검증에서 찾은 오류를 반영했습니다: ④ 한국사 북한 측 참전국 표기(소련·동독) 정리 · ⑥ 그리스 페르시아 사령관 이름을 표준 표기 「아르타페르네스」(Artaphernes)로 수정 · 기준 연도 안내 분리 · 시대 탭 균등 칩 · 6·25 파병국 문맥 표시 · 로마 장 버튼 잘림 수정.</p>
+  </footer>
+</div>
+<script>
+/* 자동 생성: 좌표 변환(경위도 → 도식 지도 좌표) */
+const KGEO={"view": [185, 45, 395, 575], "land": "M0,0 L640,0 L640,69 L600,115 L540,147 L504,166 L492,170 L472,207 L448,244 L420,267 L388,281 L388,313 L420,354 L436,377 L448,396 L456,423 L460,460 L460,483 L444,501 L424,511 L408,518 L388,520 L372,529 L340,534 L332,511 L336,483 L348,460 L332,437 L344,414 L332,391 L308,368 L296,336 L280,308 L260,294 L256,276 L220,290 L170,325 L128,331 L144,327 L168,244 L120,235 L60,290 L20,315 L0,322 Z", "islands": [{"t": "e", "cx": 340, "cy": 575, "rx": 30, "ry": 14, "cls": "land"}, {"t": "e", "cx": 516, "cy": 389, "rx": 5, "ry": 4, "cls": "land"}, {"t": "e", "cx": 555, "cy": 403, "rx": 3, "ry": 2.5, "cls": "land"}, {"t": "p", "d": "M60,400 L120,395 L170,415 L160,450 L110,462 L70,445 Z", "cls": "land"}, {"t": "p", "d": "M480,540 L520,515 L548,528 L542,566 L505,586 L482,568 Z", "cls": "land"}, {"t": "p", "d": "M548,520 L600,472 L640,455 L640,566 L580,572 L550,552 Z", "cls": "land"}, {"t": "e", "cx": 452, "cy": 533, "rx": 6, "ry": 4, "cls": "land"}], "rivers": ["256,276 280,250 300,215 330,200 402,184", "402,184 440,178 470,176 504,166", "322,288 312,306 310,321 296,318", "395,355 372,375 350,383 336,392", "418,378 425,420 432,460 441,495"], "labels": [{"x": 112, "y": 92, "t": "만주"}, {"x": 102, "y": 500, "t": "산둥"}, {"x": 598, "y": 556, "t": "일본"}, {"x": 300, "y": 400, "t": "서해", "sea": 1}, {"x": 520, "y": 330, "t": "동해", "sea": 1}, {"x": 392, "y": 588, "t": "남해", "sea": 1}, {"x": 470, "y": 570, "t": "대한해협", "sea": 1}], "places": {"pyongyang": [310.0, 320.6], "seoul": [359.2, 387.8], "busan": [444.0, 501.4], "busanjin": [441.6, 500.0], "ganghwa": [339.6, 381.3], "gaegyeong": [342.0, 369.4], "gyeongju": [448.8, 466.9], "guknae": [328.0, 216.2], "sanggyeong": [440.0, 92.0], "dongmosan": [464.0, 138.0], "yodong": [200.0, 216.2], "ansiseong": [196.0, 248.4], "salsu": [288.0, 294.4], "gwiju": [276.0, 271.4], "hansando": [420.0, 515.2], "myeongnyang": [332.0, 524.4], "noryang": [396.0, 508.3], "haengju": [354.0, 385.5], "incheon": [346.0, 393.3], "jangjin": [368.0, 257.6], "heungnam": [380.0, 285.2], "jeju": [340.0, 575.0], "ulleung": [516.0, 388.7], "dokdo": [554.8, 403.0], "yeonpyeong": [308.0, 383.6], "gongju": [364.8, 439.3], "buyeo": [356.0, 447.1], "sabi": [356.0, 447.1], "jolbon": [300.0, 230.0], "wiryeseong": [360.0, 388.7], "hanseong": [360.0, 388.7], "chilgok": [416.0, 460.0], "naju": [348.4, 505.1], "namwon": [375.6, 486.7], "jinju": [404.0, 496.8], "cheorwon": [370.0, 356.5], "paju": [350.0, 377.2], "kaesong": [342.0, 369.4], "gimhae": [435.6, 495.4], "gumi": [413.6, 454.5], "goseong": [418.0, 340.4], "yanggu": [400.0, 363.4], "inje": [408.0, 365.7], "gimhwa": [380.0, 351.9], "dongnae": [443.2, 496.8], "chuncheon": [388.0, 373.5], "gangneung": [436.0, 379.5], "wonsan": [378.0, 315.1], "hamheung": [382.0, 279.7], "sinuiju": [256.0, 271.4], "uiju": [260.0, 271.4], "hyesan": [408.0, 211.6], "ganggye": [344.0, 231.4], "jilin": [342.0, 99.4], "shenyang": [216.0, 193.2], "liaoyang": [208.0, 217.6], "iksan": [358.4, 460.0]}}
+const GGEO={"view": [0, 0, 760, 400], "views": {"aegean": [-8, 40, 170, 155], "central": [20, 70, 90, 60], "full": [0, 0, 760, 400]}, "places": {"knossos": [72.1, 145.5], "mycenae": [38.5, 109.1], "troy": [87.4, 75.6], "athens": [52.2, 105.3], "sparta": [34.0, 118.9], "marathon": [56.3, 102.8], "thermopylae": [35.6, 93.0], "salamis": [49.0, 105.7], "plataea": [45.8, 102.0], "mycale": [102.2, 110.3], "sardis": [112.6, 97.8], "ephesus": [102.8, 105.9], "miletus": [101.9, 112.0], "halicarnassus": [104.0, 119.4], "gordion": [167.7, 80.3], "issus": [226.8, 120.7], "tyre": [212.8, 175.9], "gaza": [202.6, 202.5], "alexandria": [138.6, 207.0], "siwa": [77.0, 237.0], "gaugamela": [329.0, 126.0], "babylon": [341.6, 187.5], "susa": [395.5, 192.0], "persepolis": [460.6, 226.5], "ecbatana": [399.0, 153.0], "bactra": [656.6, 124.5], "taxila": [739.2, 169.5], "hydaspes": [746.2, 181.5], "pella": [35.0, 63.8], "corinth": [40.6, 106.5], "thebes": [46.5, 100.2], "byzantium": [126.0, 60.0], "granicus": [102.2, 72.0], "abydos": [89.6, 72.0], "doriskos": [88.2, 63.0], "eretria": [53.2, 99.0], "carystos": [61.6, 105.0], "naxos": [75.6, 118.8], "delos": [73.8, 114.0], "samos": [96.6, 109.5], "artemision": [44.8, 90.0], "amphipolis": [54.6, 63.0], "tarsus": [208.6, 121.5], "memphis": [157.5, 227.2], "pelusium": [175.7, 209.2], "damascus": [228.2, 172.5], "thapsacus": [254.8, 135.0], "arbela": [336.0, 132.0], "hecatompylos": [476.0, 136.5], "indus": [665.0, 303.0], "carmania": [560.0, 232.5], "pasargadae": [464.8, 222.0], "pylos": [23.8, 121.5], "ionia": [98.0, 100.5], "lydia": [112.0, 97.5], "sinope": [211.4, 45.0], "trapezus": [275.8, 60.0], "nicaea": [135.8, 69.0], "iphitus": [9.8, 93.0]}, "paths": {"greece": "M-7.0,75.0 L7.0,67.5 L21.0,57.0 L39.2,52.5 L56.0,54.0 L63.0,63.0 L49.0,67.5 L53.2,78.0 L60.2,90.0 L53.2,100.5 L42.0,102.0 L49.0,112.5 L42.0,127.5 L35.0,129.0 L30.8,120.0 L21.0,121.5 L15.4,112.5 L19.6,102.0 L11.2,93.0 L8.4,82.5 Z", "euboea": "M40.6,90.7 L50.4,91.5 L60.9,103.5 L58.8,105.7 L49.0,97.5 L42.0,94.2 Z", "crete": "M49.0,145.5 L63.0,142.5 L74.2,144.0 L86.8,147.0 L84.0,151.5 L70.0,151.5 L56.0,148.5 L47.6,147.0 Z", "anatolia": "M84.0,75.0 L98.0,66.0 L126.0,57.0 L168.0,46.5 L224.0,45.0 L280.0,52.5 L322.0,60.0 L329.0,75.0 L336.0,97.5 L308.0,117.0 L266.0,123.0 L231.0,127.5 L210.0,130.5 L175.0,135.0 L140.0,130.5 L119.0,126.0 L98.0,124.5 L88.2,112.5 L85.4,97.5 L84.0,85.5 Z", "cyprus": "M170.8,147.0 L189.0,144.0 L204.4,139.5 L200.2,153.0 L184.8,156.0 L172.2,153.0 Z", "levant": "M210.0,127.5 L226.8,121.5 L266.0,117.0 L301.0,123.0 L287.0,165.0 L259.0,202.5 L210.0,232.5 L198.8,207.0 L207.2,187.5 L217.0,165.0 L222.6,142.5 Z", "egypt": "M70.0,202.5 L126.0,205.5 L175.0,204.0 L201.6,207.0 L204.4,240.0 L175.0,315.0 L154.0,337.5 L112.0,330.0 L70.0,300.0 L63.0,240.0 Z", "libya": "M-140,180 L0,187.5 L70,202.5 L70,300 L28,315 L-70,285 L-112,240 L-140,210 Z", "persia": "M140.0,117.0 L196.0,115.5 L252.0,112.5 L301.0,108.0 L336.0,97.5 L343.0,67.5 L392.0,52.5 L427.0,67.5 L448.0,82.5 L490.0,90.0 L532.0,97.5 L588.0,105.0 L644.0,108.0 L700.0,112.5 L742.0,120.0 L756.0,150.0 L728.0,187.5 L700.0,225.0 L672.0,285.0 L644.0,300.0 L588.0,300.0 L532.0,300.0 L504.0,277.5 L476.0,273.0 L448.0,258.0 L420.0,228.0 L392.0,225.0 L399.0,210.0 L385.0,187.5 L364.0,172.5 L343.0,165.0 L322.0,180.0 L294.0,165.0 L266.0,142.5 L224.0,135.0 L182.0,127.5 L147.0,120.0 Z", "india": "M700.0,225.0 L728.0,187.5 L756.0,150.0 L784.0,142.5 L805.0,180.0 L784.0,225.0 L749.0,285.0 L700.0,315.0 L672.0,315.0 L665.0,300.0 L672.0,285.0 Z", "arabia": "M210.0,232.5 L259.0,202.5 L287.0,165.0 L336.0,165.0 L364.0,172.5 L385.0,187.5 L399.0,210.0 L420.0,228.0 L448.0,258.0 L504.0,277.5 L532.0,300.0 L504.0,345.0 L420.0,405.0 L336.0,420.0 L308.0,375.0 L252.0,315.0 L210.0,255.0 Z", "balkans": "M-7.0,75.0 L7.0,45.0 L35.0,30.0 L84.0,15.0 L126.0,7.5 L182.0,0.0 L182.0,45.0 L168.0,46.5 L126.0,57.0 L98.0,66.0 L84.0,75.0 L63.0,63.0 L56.0,54.0 L39.2,52.5 L21.0,57.0 L7.0,67.5 Z", "scythia": "M182.0,-7.5 L350.0,-22.5 L560.0,-22.5 L756.0,-15.0 L756.0,45.0 L644.0,37.5 L532.0,30 L420.0,22.5 L308.0,15 L182.0,7.5 Z"}, "routes": {"datis": "112.6,97.8 L102.8,105.9 L96.6,109.5 L75.6,118.8 L73.8,114.0 L61.6,105.0 L53.2,99.0 L56.3,102.8", "xerxes": "112.6,97.8 L89.6,72.0 L88.2,63.0 L35.6,93.0 L46.5,100.2 L45.8,102.0 L52.2,105.3 L49.0,105.7", "xerxes2": "52.2,105.3 L45.8,102.0 L102.2,110.3", "alex": "35.0,63.8 L54.6,63.0 L89.6,72.0 L102.2,72.0 L112.6,97.8 L102.8,105.9 L101.9,112.0 L104.0,119.4 L167.7,80.3 L208.6,121.5 L226.8,120.7 L212.8,175.9 L202.6,202.5 L175.7,209.2 L138.6,207.0 L77.0,237.0 L157.5,227.2 L175.7,209.2 L212.8,175.9 L228.2,172.5 L254.8,135.0 L329.0,126.0 L341.6,187.5 L395.5,192.0 L460.6,226.5 L399.0,153.0 L476.0,136.5 L656.6,124.5 L739.2,169.5 L746.2,181.5 L665.0,303.0 L560.0,232.5 L395.5,192.0 L341.6,187.5"}, "isl": {"lesbos": [88.2, 87.0], "chios": [85.4, 99.0], "lemnos": [72.8, 76.5], "thasos": [65.8, 64.5], "corcyra": [-1.4, 81.0], "cephalonia": [7.0, 102.0], "zakynthos": [11.2, 108.0], "cythera": [42.0, 132.0], "rhodes": [112.0, 132.0], "naxos_i": [75.6, 119.3], "delos_i": [73.8, 114.0], "samos_i": [96.6, 109.5], "cos": [102.2, 123.0]}}
+const RGEO={"view": [0, 0, 760, 460], "places": {"rome": [305.3, 211.4], "carthage": [275.5, 282.1], "cannae": [354.2, 219.8], "zama": [263.9, 292.6], "alesia": [196.8, 133.0], "pharsalus": [439.7, 247.8], "actium": [416.6, 252.7], "teutoburg": [245.6, 70.0], "syracuse": [343.3, 278.6], "alexandria": [541.4, 361.2], "jerusalem": [613.4, 352.8], "athens": [457.3, 266.0], "corinth": [446.5, 267.4], "constantinople": [529.2, 224.0], "ravenna": [301.3, 176.4], "milan": [260.5, 161.0], "saguntum": [139.4, 242.9], "carthagonova": [122.4, 271.6], "gades": [51.6, 287.0], "massilia": [209.0, 191.8], "londinium": [134.3, 77.0], "sarmizegetusa": [451.9, 159.6], "ctesiphon": [740.9, 334.6], "cairo": [559.1, 378.0], "veii": [302.6, 210.0], "capua": [329.1, 222.6], "tarentum": [369.1, 231.0], "brundisium": [378.6, 228.2], "messana": [346.7, 263.2], "lilybaeum": [305.3, 268.8], "aegates": [298.5, 266.7], "rubicon": [304.0, 181.3], "laurium": [461.4, 270.2], "pydna": [442.4, 232.4], "magnesia": [508.9, 257.6], "munda": [135.7, 274.4], "thapsus": [285.0, 301.0], "philippi": [465.5, 224.0], "milvian": [304.6, 210.7], "hadrianwall": [101.8, 28.0], "nicaea": [538.7, 232.4], "adrianople": [496.0, 214.2], "vandal_africa": [275.5, 285.6], "gaul_north": [169.6, 105.0], "varellae?": [135.7, 798]}, "paths": {"latium0": "M297.2,209.3 L312.1,209.3 L312.1,219.8 L297.2,219.1 Z", "latium": "M290.4,204.4 L321.6,204.4 L325.7,222.6 L317.5,225.4 L291.8,215.6 Z", "campania": "M321.6,215.6 L348.7,218.4 L346.0,238.0 L325.7,232.4 Z", "samnium": "M321.6,203.0 L346.0,205.8 L347.4,224.0 L324.3,221.2 Z", "italy": "M237.5,179.2 L264.6,154.0 L305.3,145.6 L320.3,159.6 L317.5,182.0 L352.8,198.8 L386.7,233.8 L369.1,236.6 L361.0,253.4 L347.4,266.0 L350.1,238.0 L325.7,226.8 L301.3,215.6 L285.0,201.6 L274.1,183.4 L251.0,180.6 Z", "sicily": "M304.0,263.2 L348.1,261.8 L343.3,280.0 L304.0,271.6 Z", "sardinia": "M245.6,196.0 L266.0,196.0 L267.3,224.0 L261.9,252.0 L247.0,252.0 L248.3,221.2 Z", "spain_east": "M181.8,205.8 L176.4,245.0 L131.6,271.6 L114.0,277.2 L124.8,245.0 L146.6,224.0 L165.6,205.8 Z", "spain_south": "M114.0,266.0 L38.0,273.0 L47.5,294.0 L111.3,278.6 Z", "spain_all": "M181.8,205.8 L162.8,189.0 L115.3,190.4 L17.6,184.8 L6.8,210.0 L9.5,259.0 L47.5,292.6 L65.1,294.0 L111.3,278.6 L142.5,254.8 L169.6,219.8 Z", "gaul": "M115.3,190.4 L169.6,191.8 L190.0,187.6 L237.5,183.4 L242.9,128.8 L217.1,103.6 L156.1,85.4 L115.3,105.0 L74.6,119.0 L115.3,154.0 Z", "britain": "M61.1,95.2 L95.0,82.6 L156.1,77.0 L160.1,61.6 L128.9,47.6 L101.8,42.0 L88.2,56.0 L67.8,70.0 L61.1,84.0 Z", "mauretania": "M54.3,295.4 L108.6,303.8 L176.4,282.8 L257.8,277.2 L271.4,315.0 L230.7,329.0 L162.8,315.0 L101.8,329.0 L61.1,315.0 Z", "africa": "M264.6,275.8 L289.0,280.0 L318.9,333.2 L380.0,343.0 L407.1,364.0 L393.5,385.0 L339.2,357.0 L291.8,336.0 L264.6,308.0 L251.0,287.0 Z", "cyrenaica": "M400.3,343.0 L454.6,338.8 L474.9,357.0 L447.8,371.0 L407.1,366.8 Z", "egypt": "M474.9,357.0 L603.9,359.8 L603.9,392.0 L576.7,455.0 L542.8,469.0 L495.3,448.0 L474.9,392.0 Z", "macedonia": "M400.3,231.0 L427.5,215.6 L468.2,214.2 L468.2,229.6 L454.6,240.8 L465.5,266.0 L447.8,287.0 L427.5,282.8 L407.1,259.0 L400.3,238.0 Z", "thrace": "M445.1,217.0 L488.5,212.8 L522.4,211.4 L531.9,224.0 L508.9,233.8 L488.5,232.4 L464.1,226.8 Z", "asia": "M488.5,238.0 L515.7,235.2 L542.8,245.0 L549.6,273.0 L529.2,287.0 L502.1,287.0 L491.2,266.0 L488.5,252.0 Z", "anatolia": "M488.5,238.0 L522.4,217.0 L624.2,212.8 L698.9,219.8 L739.6,259.0 L705.6,280.0 L624.2,289.8 L569.9,294.0 L536.0,287.0 L502.1,287.0 L491.2,266.0 L488.5,252.0 Z", "levant": "M621.5,282.8 L658.1,280.0 L692.1,301.0 L664.9,357.0 L610.6,385.0 L599.8,358.4 L610.6,336.0 L621.5,308.0 Z", "cyprus": "M572.7,305.2 L605.2,299.6 L599.8,312.2 L575.4,313.6 Z", "armenia": "M658.1,231.0 L732.8,219.8 L780.3,235.2 L759.9,266.0 L692.1,273.0 L651.4,259.0 Z", "mesopotamia": "M651.4,273.0 L705.6,273.0 L753.1,301.0 L793.8,364.0 L766.7,378.0 L719.2,350.0 L678.5,322.0 L651.4,301.0 Z", "dacia": "M413.9,133.0 L468.2,126.0 L508.9,140.0 L488.5,175.0 L441.0,182.0 L413.9,168.0 Z", "pannonia": "M318.9,147.0 L359.6,126.0 L413.9,133.0 L420.7,175.0 L393.5,203.0 L352.8,189.0 L318.9,165.2 Z", "raetia": "M264.6,128.8 L318.9,121.8 L359.6,126.0 L318.9,147.0 L278.2,147.0 Z", "arabia": "M603.9,371.0 L631.0,343.0 L658.1,357.0 L637.8,399.0 L607.9,392.0 Z"}}
+
+/* ── 탭1. 아틀라스 허브: 원본 18개 지도 카탈로그 ── */
+const BASE = 'https://history-map-atlas-kr.funnyjuice.chatgpt.site/';
+const REGIONS = [
+  { id: 'all', name: '전체' },
+  { id: 'eastasia', name: '동아시아' },
+  { id: 'europe', name: '유럽·지중해' },
+  { id: 'asia', name: '서·남·동남아시아' },
+  { id: 'america', name: '아메리카' },
+  { id: 'other', name: '아프리카·오세아니아·북방' }
+];
+const MAPS = [
+  { n: 1, key: 'rome', region: 'europe', title: '로마의 영토 확장',
+    desc: '기원전 753년 건국부터 서기 476년 서로마 멸망까지 — 영토, 전투, 거점 도시, 가도',
+    period: '기원전 753년 ~ 서기 476년', base: '시대별 영토 재현', from: -753, to: 476,
+    stats: ['14장', '전투·거점·가도 재생'],
+    kw: '로마 로물루스 카이사르 아우구스투스 칸나이 자마 알레시아 파르살루스 악티움 포에니 갈리아 지중해 한니발 스키피오',
+    url: BASE + '01-roman-expansion/', core: 'rome' },
+  { n: 2, key: 'europe', region: 'europe', title: '유럽 지도의 변화',
+    desc: '기원전 500년부터 2025년까지 — 국경 지도 53장과 강대국 순위. 지역별 전쟁을 골라 군대 이동과 점령지 변화를 따라갑니다.',
+    period: '기원전 500년 ~ 서기 2025년', base: '국경 기준 2025년', from: -500, to: 2025,
+    stats: ['국경 지도 53장', '강대국 순위', '지역별 전쟁'],
+    kw: '유럽 프랑스 독일 영국 스페인 로마 제국 나폴레옹 세계대전 십자군 르네상스 산업혁명',
+    url: BASE + '02-europe-through-time/' },
+  { n: 3, key: 'china', region: 'eastasia', title: '중국 왕조의 변화',
+    desc: '삼황오제·요순우 전설과 하·상·주에서 2025년까지 — 해마다 이어지는 국경 지도, 사건 732개, 전투 260개. 진의 6국 통일, 초한 전쟁, 안사의 난 등 14개 출전은 날짜별 진군으로 볼 수 있습니다.',
+    period: '삼황오제 전설 ~ 서기 2025년', base: '국경 기준 2010년 지도*', baseNote: '원본 첫 화면의 안내(중국·한국사 국경 기준 2010년)를 그대로 적었습니다. 수록 시간축은 2025년까지입니다.',
+    from: -3000, to: 2025, battles: 260, events: 732,
+    stats: ['사건 732', '전투 260', '출전 14', '조차지·세력권'],
+    kw: '중국 하 상 주 춘추 전국 진 한 당 송 원 명 청 삼국 안사의 난 국공내전 초한전쟁',
+    url: BASE + '03-china-through-time/' },
+  { n: 4, key: 'korea', region: 'eastasia', title: '한국사 지도',
+    desc: '고조선·부여·옥저·동예·삼한부터 삼국·남북국·고려·조선·일제강점기·분단·6·25 전쟁을 거쳐 대한민국까지 — 기준 지도 103장과 연표 407항목, 전투 323개(고조선~2010 연평도 포격), 임진왜란 해전 9개, 6·25 해외 파병국.',
+    period: '기원전 2333년(전승) ~ 서기 2010년', base: '국경 기준 2010년', from: -2333, to: 2010, battles: 323, events: 407,
+    stats: ['기준 지도 103장', '연표 407', '전투 323', '해전 9', '해외 파병국'],
+    kw: '한국 한국사 고조선 위만조선 부여 삼한 삼국 가야 고구려 백제 신라 남북국 발해 고려 조선 임진왜란 병자호란 대한제국 일제강점기 6·25 전쟁 대한민국 살수대첩 귀주대첩 한산도 명량 이순신',
+    url: BASE + '04-korea-through-time/', core: 'korea' },
+  { n: 5, key: 'eurasia', region: 'other', title: '유라시아 민족과 나라의 여정',
+    desc: '수메르·이집트·히타이트·스키타이부터 흉노·돌궐·몽골·슬라브를 거쳐 2025년까지 — 국경 지도 49장, 민족 계통 25개, 전투 243개, 사건 328개.',
+    period: '고대 수메르 ~ 서기 2025년', base: '국경 기준 2011년 지도*', baseNote: '원본 첫 화면의 안내(유라시아 국경 기준 2011년)를 그대로 적었습니다. 수록 시간축은 2025년까지입니다.',
+    from: -3500, to: 2025, battles: 243, events: 328,
+    stats: ['국경 지도 49장', '민족 25계통', '전투 243', '사건 328'],
+    kw: '유라시아 민족 수메르 이집트 히타이트 스키타이 흉노 돌궐 몽골 슬라브 유목',
+    url: BASE + '05-eurasia/' },
+  { n: 6, key: 'greece', region: 'europe', title: '그리스와 소아시아',
+    desc: '미노아·미케네와 트로이부터 폴리스와 식민시, 페르시아 전쟁·펠로폰네소스 전쟁, 필리포스 2세, 알렉산드로스 대왕의 인도 원정(전투 25개), 후계자 전쟁과 헬레니즘 왕국, 로마의 정복까지 — 전투 128개, 원정 14개, 사건 95개.',
+    period: '기원전 1600년 ~ 기원전 30년', base: '시대별 영토 재현', from: -1600, to: -30, battles: 128, events: 95,
+    stats: ['전투 128', '원정 14', '사건 95', '그리스 5대 전투'],
+    kw: '그리스 소아시아 에게 미노아 미케네 트로이 폴리스 페르시아 마라톤 테르모필레 살라미스 플라타이아이 미칼레 알렉산드로스 헬레니즘 아르타페르네스 다티스 크세르크세스 가우가멜라',
+    url: BASE + '06-greek-world/', core: 'greece' },
+  { n: 7, key: 'mongol', region: 'eastasia', title: '몽골 제국',
+    desc: '흉노·선비·돌궐·위구르·거란과 12세기 몽골고원 부족들부터 칭기스 칸의 통일과 정복, 쿠빌라이와 네 칸국, 북원과 준가르, 그리고 몽골을 이은 나라들(계승국 19개)까지 — 전투 312개, 원정 42개.',
+    period: '기원전 209년(흉노) ~ 서기 2025년', base: '국경 기준 2025년', from: -209, to: 2025, battles: 312,
+    stats: ['전투 312', '원정 42', '계승국 19'],
+    kw: '몽골 칭기즈칸 쿠빌라이 흉노 선비 돌궐 위구르 거란 원 일칸국 북원 준가르 티무르',
+    url: BASE + '07-mongol-empire/' },
+  { n: 8, key: 'russia', region: 'other', title: '러시아와 소련',
+    desc: '동슬라브 부족과 키예프 루스부터 몽골 지배, 모스크바 대공국, 시베리아 정복, 러시아 제국, 혁명과 내전, 소련, 해체 이후 2025년까지 — 전투 387개, 원정 61개, 나선정벌·자유시 참변·고려인 강제 이주.',
+    period: '9세기 키예프 루스 ~ 서기 2025년', base: '국경 기준 2025년', from: 862, to: 2025, battles: 387,
+    stats: ['전투 387', '원정 61'],
+    kw: '러시아 소련 키예프 루스 모스크바 시베리아 혁명 내전 스탈린 나선정벌 자유시 참변 고려인 강제이주',
+    url: BASE + '08-russia-through-time/' },
+  { n: 9, key: 'northamerica', region: 'america', title: '북미 — 원주민 민족의 땅과 나라들',
+    desc: '최초의 아메리카인부터 올멕·테오티우아칸·마야·카호키아·아스테카, 에스파냐·프랑스·영국의 식민지, 미국·캐나다·멕시코를 거쳐 2025년까지 — 원주민 민족 356개, 이동·강제 이주 60개, 전투·학살 기록 463건, 원정 36개, 사건 395개.',
+    period: '최초의 아메리카인 ~ 서기 2025년', base: '국경 기준 2025년', from: -20000, to: 2025, battles: 463, events: 395,
+    stats: ['원주민 민족 356', '이동·강제 이주 60', '전투·학살 463', '원정 36', '사건 395'],
+    kw: '북미 미국 캐나다 멕시코 마야 아스테카 올멕 테오티우아칸 카호키아 원주민 눈물의 길 식민지',
+    url: BASE + '09-north-america/' },
+  { n: 10, key: 'centralamerica', region: 'america', title: '중미·카리브 — 마야의 도시와 섬들의 주인',
+    desc: '선고전 마야와 타이노 추장국부터 2026년까지 — 마야 도시국가 40여 곳과 티칼·칼라크물의 패권, 원주민 민족 117개의 영역, 섬마다 바뀐 식민지 주인, 아이티 혁명, 중미 연방, 카스트 전쟁, 오늘의 코마르카까지 — 전투·학살 407건, 원정 37개, 사건 475개.',
+    period: '선고전 마야 ~ 서기 2026년', base: '국경 기준 2026년', from: -1000, to: 2026, battles: 407, events: 475,
+    stats: ['마야 도시국가 40여 곳', '원주민 민족 117', '전투·학살 407', '원정 37', '사건 475'],
+    kw: '중미 카리브 마야 타이노 아이티 혁명 티칼 칼라크물 쿠바 아이티 자메이카 중미연방',
+    url: BASE + '10-central-america-caribbean/' },
+  { n: 11, key: 'southamerica', region: 'america', title: '남미 — 잉카의 길과 숲의 민족들',
+    desc: '몬테베르데와 카랄부터 2026년까지 — 원주민 민족 196개의 영역, 와리·티와나쿠·치무·무이스카, 왕마다 넓어지는 잉카와 빌카밤바, 아라우코 전쟁, 브라질과 킬롬부, 독립 전쟁, 파라과이·태평양·차코 전쟁, 사막 정복 — 전투·학살 431건, 원정 48개, 사건 513개.',
+    period: '몬테베르데·카랄 ~ 서기 2026년', base: '국경 기준 2026년', from: -10000, to: 2026, battles: 431, events: 513,
+    stats: ['원주민 민족 196', '전투·학살 431', '원정 48', '사건 513'],
+    kw: '남미 잉카 안데스 아마존 브라질 아르헨티나 칠레 페루 파라과이 전쟁 사막 정복 마추픽추',
+    url: BASE + '11-south-america/' },
+  { n: 12, key: 'japan', region: 'eastasia', title: '일본사 지도 — 신화 시대부터',
+    desc: '고사기·일본서기의 신화 11장면(역사 기록이 아님을 밝힘)과 조몬·야요이에서 야마토·헤이안·가마쿠라·무로마치·센고쿠·에도 번 지도·막말·보신 전쟁·근대·패전·오늘까지(2025년) — 전투 278개, 진군 44개, 사건 2,490개.',
+    period: '신화·조몬 ~ 서기 2025년', base: '국경 기준 2025년', from: -1000, to: 2025, battles: 278, events: 2490,
+    stats: ['전투 278', '진군 44', '사건 2,490', '에도 번 약 270개'],
+    kw: '일본 조몬 야요이 야마토 헤이안 가마쿠라 무로마치 센고쿠 에도 메이지 임진왜란 독도 오키나와',
+    url: BASE + '12-japan-through-time/' },
+  { n: 13, key: 'westasia', region: 'asia', title: '서아시아와 이슬람 세계 — 수메르에서 오늘까지',
+    desc: '우루크와 수메르에서 아카드·바빌로니아·히타이트·아시리아, 페르시아·파르티아·사산, 칼리파국, 셀주크와 십자군·맘루크·몽골, 오스만·사파비, 위임통치와 현대 중동까지(기원전 3500~서기 2025년) — 전투 448개, 진군 29개, 사건 863개.',
+    period: '기원전 3500년 ~ 서기 2025년', base: '국경 기준 2025년', from: -3500, to: 2025, battles: 448, events: 863,
+    stats: ['전투 448', '진군 29', '사건 863'],
+    kw: '서아시아 중동 이슬람 수메르 아카드 바빌로니아 히타이트 아시리아 페르시아 파르티아 사산 칼리파 셀주크 십자군 맘루크 오스만 사파비',
+    url: BASE + '13-west-asia/' },
+  { n: 14, key: 'southasia', region: 'asia', title: '남아시아 — 인더스 문명에서 오늘까지',
+    desc: '하라파와 베다 시대, 십육대국·마우리아·쿠샨·굽타, 촐라와 라지푸트, 델리 술탄국·비자야나가라·무굴·마라타, 영국 지배와 1857년 봉기, 독립과 분할, 스리랑카·네팔·방글라데시까지(기원전 2600~서기 2025년) — 전투 327개, 진군 23개, 사건 811개.',
+    period: '기원전 2600년 ~ 서기 2025년', base: '국경 기준 2025년', from: -2600, to: 2025, battles: 327, events: 811,
+    stats: ['전투 327', '진군 23', '사건 811'],
+    kw: '남아시아 인도 인더스 하라파 마우리아 아소카 쿠샨 굽타 무굴 델리 술탄국 영국 지배 카슈미르 스리랑카 방글라데시',
+    url: BASE + '14-south-asia/' },
+  { n: 15, key: 'southeastasia', region: 'asia', title: '동남아시아 — 바다를 가운데 둔 나라들',
+    desc: '동손 청동북과 쯩 자매에서 앙코르·바간·대월·스리위자야, 몽골 침입과 박당강, 아유타야·마자파힛·믈라카, 따웅우·꼰바웅, 유럽 회사와 식민지, 일본 점령, 독립 전쟁과 베트남 전쟁, 그리고 오늘까지(기원전 500~서기 2025년) — 전투 225개, 진군 15개, 사건 568개.',
+    period: '기원전 500년 ~ 서기 2025년', base: '국경 기준 2025년', from: -500, to: 2025, battles: 225, events: 568,
+    stats: ['전투 225', '진군 15', '사건 568'],
+    kw: '동남아시아 베트남 앙코르 바간 대월 스리위자야 아유타야 마자파힛 믈라카 따웅우 꼰바웅 식민지 베트남 전쟁 한국군',
+    url: BASE + '15-southeast-asia/' },
+  { n: 16, key: 'africa', region: 'other', title: '아프리카 — 나일의 왕국에서 오늘까지',
+    desc: '이집트·쿠시·악숨, 가나·말리·송가이와 스와힐리 도시, 콩고·베냉·아산테, 대서양 노예 무역, 줄루와 마흐디국, 유럽의 분할과 저항, 독립과 오늘까지(기원전 3000~서기 2025년) — 전투 363개, 진군 25개, 사건 989개.',
+    period: '기원전 3000년 ~ 서기 2025년', base: '국경 기준 2025년', from: -3000, to: 2025, battles: 363, events: 989,
+    stats: ['전투 363', '진군 25', '사건 989'],
+    kw: '아프리카 이집트 쿠시 악숨 가나 말리 송가이 스와힐리 콩고 베냉 아산테 노예무역 줄루 마흐디국 식민지 독립 강뉴부대',
+    url: BASE + '16-africa/' },
+  { n: 17, key: 'oceania', region: 'other', title: '오세아니아와 태평양 — 첫 사람들에서 오늘까지',
+    desc: '사훌에 처음 온 사람들과 오스트레일리아 원주민, 라피타와 폴리네시아 항해, 마오리·하와이·통가, 변경 전쟁과 식민지, 태평양 전쟁, 핵 실험, 독립과 오늘까지(약 6만 5천 년 전~서기 2025년) — 전투 143개, 진군 15개, 사건 481개.',
+    period: '약 6만 5천 년 전 ~ 서기 2025년', base: '국경 기준 2025년', from: -65000, to: 2025, battles: 143, events: 481,
+    stats: ['전투 143', '진군 15', '사건 481'],
+    kw: '오세아니아 태평양 호주 오스트레일리아 뉴질랜드 마오리 폴리네시아 하와이 통가 피지 태평양 전쟁 핵실험',
+    url: BASE + '17-oceania/' },
+  { n: 18, key: 'siberia', region: 'other', title: '시베리아와 중앙아시아 — 숲과 초원의 사람들',
+    desc: '첫 사람들과 순록·말을 기른 이들, 스키타이·흉노·돌궐, 소그드와 발해, 몽골과 티무르, 네네츠·에벤키·사하·축치·부랴트, 카자흐·키르기스와 러시아·청의 정복, 소련의 기근과 강제 이주, 독립과 오늘까지(약 4만 5천 년 전~서기 2025년) — 전투 213개, 진군 14개, 사건 473개.',
+    period: '약 4만 5천 년 전 ~ 서기 2025년', base: '국경 기준 2025년', from: -45000, to: 2025, battles: 213, events: 473,
+    stats: ['전투 213', '진군 14', '사건 473'],
+    kw: '시베리아 중앙아시아 스키타이 흉노 돌궐 소그드 발해 몽골 티무르 네네츠 에벤키 사하 축치 부랴트 카자흐 키르기스 고려인 나선정벌',
+    url: BASE + '18-siberia-central-asia/' }
+];
+
+/* ── 탭2. 한국사 심화 아틀라스 ── */
+const KOREA = {
+  title: '한국사 심화 아틀라스',
+  subtitle: '기원전 2333년(고조선 건국 전승)부터 2010년 연평도 포격까지 — 시대별 영역·수도·주요 전투를 한반도·만주 도식 지도 위에서 따라갑니다.',
+  eras: [
+    { name: '고조선', range: '기원전 2333년 – 기원전 194년', from: -2333, to: -194,
+      summary: '『삼국유사』는 단군왕검이 기원전 2333년 고조선을 세웠다고 전한다(전승). 고고학으로는 기원전 10세기 무렵부터 요령 지역과 한반도 서북부의 비파형 동검·탑자식 고인돌 문화가 이어진다. 기원전 4세기에는 왕을 칭할 만큼 성장했고, 기원전 3세기 초 연의 진개에게 서쪽 땅을 잃었다.',
+      areas: ['gojoseon'] },
+    { name: '위만조선', range: '기원전 194년 – 기원전 108년',
+      summary: '연에서 망명한 위만이 준왕을 몰아내고 왕검성에 도읍했다. 한 무제의 공격(기원전 109~108년)으로 왕검성이 함락되고 한사군이 설치되었다.',
+      areas: ['wiman'] },
+    { name: '삼국·가야', range: '기원전 57년(건국 전승) – 서기 676년',
+      summary: '고구려·백제·신라가 만주와 한반도에 자리 잡고 가야 연맹이 낙동강 하류에 있었다. 5세기 고구려의 전성기, 6세기 신라의 한강 유역 장악, 660년 백제와 668년 고구려의 멸망을 거쳐 676년 신라가 삼국을 통일했다.',
+      areas: ['goguryeo', 'baekje', 'silla', 'gaya'] },
+    { name: '남북국', range: '676년 – 901년',
+      summary: '한반도 대부분을 다스린 통일 신라와 만주·연해주에 자리한 발해가 함께 있었다. 9세기 선왕 때 발해는 ‘해동성국’이라 불릴 만큼 번성했다.',
+      areas: ['balhae', 'united_silla'] },
+    { name: '후삼국', range: '900년 – 936년',
+      summary: '견훤의 후백제, 궁예의 후고구려(태봉), 신라 왕실이 겨루었다. 918년 왕건이 고려를 세우고 936년 후삼국을 통일했다.',
+      areas: ['later_baekje', 'taebong', 'later_silla'] },
+    { name: '고려', range: '918년 – 1392년',
+      summary: '송악(개성)에 도읍한 고려는 거란·여진·몽골의 침입을 견뎠다. 1019년 귀주대첩, 1232년 강화 천도, 1270~1273년 삼별초 항쟁, 1388년 위화도 회군을 거쳐 1392년 조선이 건국되었다.',
+      areas: ['goryeo'] },
+    { name: '조선', range: '1392년 – 1897년',
+      summary: '이성계가 건국하고 한양으로 천도했다. 1446년 훈민정음 반포와 16세기 사화를 거쳐, 1894년 동학농민운동·갑오개혁 뒤 대한제국으로 이어졌다.',
+      areas: ['joseon'] },
+    { name: '임진왜란·호란', range: '1592년 – 1637년',
+      summary: '1592년 임진왜란으로 일본군이 침공해 한양을 함락했고, 이순신 수군의 한산도·명량·노량 해전과 의병·관군의 항전 끝에 1598년 왜군이 물러났다. 이어 1627년 정묘호란, 1636~1637년 병자호란이 있었다.',
+      areas: ['joseon'] },
+    { name: '대한제국', range: '1894년 – 1910년',
+      summary: '동학농민운동과 갑오개혁(1894)을 지나 고종이 황제를 칭하고 대한제국을 선포했다(1897). 러일전쟁(1904) 뒤 을사늑약(1905)으로 외교권을 잃고, 1910년 한일병합으로 막을 내렸다.',
+      areas: ['empire'] },
+    { name: '일제강점기', range: '1910년 – 1945년',
+      summary: '조선총독부의 식민 통치에 맞서 1919년 3·1운동, 1920년 봉오동·청산리 전투 등이 이어졌다. 1945년 8월 15일 광복을 맞았다.',
+      areas: ['colonial'] },
+    { name: '광복·분단', range: '1945년 – 1950년',
+      summary: '광복 뒤 38선을 경계로 남북이 갈라졌고, 1948년 대한민국과 조선민주주의인민공화국 정부가 각각 수립되었다.',
+      areas: ['div_north', 'div_south'] },
+    { name: '6·25 전쟁', range: '1950년 – 1953년',
+      summary: '1950년 6월 25일 북한군의 남침으로 시작되어 3년간 이어졌다. 인천상륙작전과 평양 수복, 중국군 개입, 서울의 네 차례 함락·수복을 거쳐 1953년 7월 27일 정전협정이 맺어졌다.',
+      areas: ['div_north', 'div_south'], special: '625' },
+    { name: '대한민국', range: '1953년 – 2010년',
+      summary: '정전협정 뒤 오늘의 대한민국이 자리 잡았다. 4·19 혁명, 5·18 민주화운동, 6월 민주항쟁, 서울 올림픽, IMF 위기, 2000년 남북정상회담, 2010년 연평도 포격까지.',
+      areas: ['div_north', 'div_south'] }
+  ],
+  areas: {
+    gojoseon: { d: 'M170,215 L205,140 L330,95 L455,125 L480,225 L400,275 L310,290 L240,285 L185,265 Z', l: '고조선(전승·개략)', lx: 322, ly: 182, cls: 'terr' },
+    wiman: { d: 'M210,235 L235,175 L345,140 L440,170 L455,245 L380,285 L300,290 L235,275 Z', l: '위만조선', lx: 330, ly: 212, cls: 'terr' },
+    goguryeo: { d: 'M235,150 L330,95 L450,105 L520,160 L505,245 L430,290 L340,300 L265,265 L235,220 Z', l: '고구려', lx: 445, ly: 160, cls: 'terr' },
+    baekje: { d: 'M280,320 L360,310 L400,355 L395,420 L375,470 L320,485 L285,440 L278,380 Z', l: '백제', lx: 318, ly: 405, cls: 'terr2' },
+    silla: { d: 'M385,385 L450,395 L465,455 L450,495 L420,515 L385,505 L372,450 Z', l: '신라', lx: 422, ly: 440, cls: 'terr2' },
+    gaya: { d: 'M370,465 L420,470 L430,505 L395,512 L370,500 Z', l: '가야', lx: 397, ly: 492, cls: 'terr3' },
+    balhae: { d: 'M245,120 L380,65 L530,110 L590,175 L540,235 L465,255 L395,265 L320,250 L255,210 Z', l: '발해', lx: 425, ly: 150, cls: 'terr' },
+    united_silla: { d: 'M282,335 L400,325 L462,375 L465,465 L425,515 L345,530 L300,480 L283,415 Z', l: '통일 신라', lx: 350, ly: 442, cls: 'terr2' },
+    later_baekje: { d: 'M292,375 L392,368 L420,432 L402,498 L342,518 L302,462 Z', l: '후백제', lx: 342, ly: 442, cls: 'terr' },
+    taebong: { d: 'M285,290 L420,275 L455,330 L425,392 L360,388 L300,372 Z', l: '후고구려(태봉)', lx: 362, ly: 330, cls: 'terr3' },
+    later_silla: { d: 'M398,398 L458,400 L460,465 L422,510 L392,492 L390,440 Z', l: '신라', lx: 426, ly: 446, cls: 'terr2' },
+    goryeo: { d: 'M282,295 L400,280 L445,335 L440,390 L466,425 L445,480 L380,510 L330,515 L298,460 L280,400 Z', l: '고려', lx: 330, ly: 428, cls: 'terr' },
+    dongbuk9: { d: 'M400,255 L490,245 L505,305 L445,325 Z', l: '동북 9성(1107)', lx: 448, ly: 285, cls: 'terr3' },
+    joseon: { d: 'M296,300 L296,336 L308,368 L332,391 L344,414 L332,437 L348,460 L336,483 L332,511 L340,534 L372,529 L388,520 L408,518 L424,511 L444,501 L460,483 L460,460 L456,423 L448,396 L436,377 L420,354 L388,313 L385,285 L340,280 Z', l: '조선', lx: 352, ly: 425, cls: 'terr' },
+    empire: { d: 'M296,300 L296,336 L308,368 L332,391 L344,414 L332,437 L348,460 L336,483 L332,511 L340,534 L372,529 L388,520 L408,518 L424,511 L444,501 L460,483 L460,460 L456,423 L448,396 L436,377 L420,354 L388,313 L385,285 L340,280 Z', l: '대한제국', lx: 350, ly: 425, cls: 'terr' },
+    colonial: { d: 'M296,300 L296,336 L308,368 L332,391 L344,414 L332,437 L348,460 L336,483 L332,511 L340,534 L372,529 L388,520 L408,518 L424,511 L444,501 L460,483 L460,460 L456,423 L448,396 L436,377 L420,354 L388,313 L385,285 L340,280 Z', l: '조선총독부(일제 강점)', lx: 350, ly: 425, cls: 'hatch' },
+    div_north: { d: 'M296,300 L296,336 L308,368 L452,368 L436,340 L388,313 L385,285 L340,280 Z', l: '북한', lx: 352, ly: 320, cls: 'red' },
+    div_south: { d: 'M308,368 L450,368 L448,396 L456,423 L460,460 L460,483 L444,501 L424,511 L408,518 L388,520 L372,529 L340,534 L332,511 L336,483 L348,460 L332,437 L344,414 L332,391 Z', l: '대한민국', lx: 360, ly: 448, cls: 'blue' },
+    nk_1950: { d: 'M296,300 L296,336 L308,368 L332,391 L344,414 L332,437 L348,460 L336,483 L332,511 L340,534 L372,529 L388,520 L408,518 L424,511 L444,501 L460,483 L460,460 L456,423 L448,396 L436,377 L420,354 L388,313 L385,285 L340,280 Z', l: '북한군 점령(1950.9)', lx: 340, ly: 340, cls: 'red' },
+    pocket_1950: { d: 'M456,430 L460,460 L460,483 L444,501 L424,511 L408,518 L388,520 L386,500 L396,470 L400,440 L425,415 Z', l: '낙동강 방어선', lx: 425, ly: 505, cls: 'blue' },
+    un_1950: { d: 'M296,300 L296,336 L308,368 L332,391 L344,414 L332,437 L348,460 L336,483 L332,511 L340,534 L372,529 L388,520 L408,518 L424,511 L444,501 L460,483 L460,460 L456,423 L448,396 L436,377 L420,354 L388,313 L385,285 L340,280 Z', l: '유엔군·국군(1950.10)', lx: 345, ly: 420, cls: 'blue' },
+    sliver_1950: { d: 'M256,276 L300,255 L360,215 L402,190 L408,212 L360,240 L300,270 L260,292 Z', l: '중국군·북한군 잔존', lx: 300, ly: 250, cls: 'red' },
+    red_1951: { d: 'M296,300 L296,336 L308,368 L332,391 L344,414 L452,410 L436,377 L420,354 L388,313 L385,285 L340,280 Z', l: '중국군·북한군(1951.1)', lx: 356, ly: 336, cls: 'red' },
+    south_1951: { d: 'M344,414 L452,410 L456,423 L460,460 L460,483 L444,501 L424,511 L408,518 L388,520 L372,529 L340,534 L332,511 L336,483 L348,460 L332,437 Z', l: '유엔군·국군', lx: 372, ly: 476, cls: 'blue' },
+    arm_north: { d: 'M296,300 L296,336 L308,368 L308,377 L348,377 L358,370 L362,363 L370,356 L378,352 L400,363 L410,366 L418,340 L420,330 L388,313 L385,285 L340,280 Z', l: '북한', lx: 350, ly: 318, cls: 'red' },
+    arm_south: { d: 'M308,377 L348,377 L358,370 L362,363 L370,356 L378,352 L400,363 L410,366 L418,340 L420,354 L436,377 L448,396 L456,423 L460,460 L460,483 L444,501 L424,511 L408,518 L388,520 L372,529 L340,534 L332,511 L336,483 L348,460 L332,437 L344,414 L332,391 L308,377 Z', l: '대한민국', lx: 362, ly: 452, cls: 'blue' }
+  },
+  lines: {
+    han_attack: { pts: '150,205 215,235 290,295', label: '한의 공격(기원전 109~108년)' },
+    japan_inv: { pts: '444,500 430,470 400,440 378,412 360,390', label: '일본군 침공(1592)' },
+    manchu_inv: { pts: '256,276 290,310 330,350 358,385', label: '청군 침입(1627·1636)' },
+    mongol: { pts: '120,125 215,185 285,265 335,352', label: '몽골군 침입(1231)' },
+    nk_south: { pts: '310,326 330,352 350,384 390,420 420,462 440,498', label: '북한군 남침(1950.6)' },
+    nk_south2: { pts: '380,300 398,345 386,392 415,440 432,480', label: '동해안 남하' },
+    incheon_up: { pts: '346,393 357,388 350,360 326,332 312,322 280,292', label: '인천상륙 → 서울 → 평양' },
+    china_enter: { pts: '330,120 358,175 398,248 380,300 350,345 335,370', label: '중국군 개입·남하(1950.10~1951.1)' },
+    un_again: { pts: '344,460 364,420 372,388 352,340 322,308', label: '유엔군 재진격(1951.1~1951.3)' }
+  },
+  markers: {
+    asadal: { x: 310, y: 320, n: '아사달(전승지)', yl: '기원전 2333년(전승)', kind: 'site', body: '단군왕검이 도읍했다는 아사달은 평양·개성(백악) 등 여러 곳이 전승지로 전해진다. 아사달의 실재 위치는 확정되지 않았다.', src: '『삼국유사』 고조선조' },
+    bronze: { x: 250, y: 172, n: '비파형 동검·고인돌 문화', yl: '기원전 10세기 무렵~', kind: 'site', body: '비파형 동검과 탑자식 고인돌은 요령 지역과 한반도 서북부에 퍼졌다. 고고학자들은 이 문화를 고조선과 연결해 본다.', src: '고고학 자료(문화권 범위는 개략)' },
+    wanggeom: { x: 310, y: 320, n: '왕검성', yl: '기원전 194년·108년', kind: 'site', body: '위만조선의 도읍. 기원전 108년 한 무제의 공성전 끝에 함락되어 낙랑군이 설치되었다.', src: '『사기』 조선열전' },
+    jolbon: { x: 300, y: 230, n: '졸본', yl: '기원전 37년(전승)', kind: 'site', body: '『삼국사기』가 전하는 고구려의 첫 도읍. 위치는 환인(통화) 일대로 추정된다.', src: '『삼국사기』 고구려본기' },
+    gugnae: { x: 328, y: 216, n: '국내성', yl: '서기 3년~427년', kind: 'site', body: '고구려가 졸본에서 옮긴 두 번째 도읍. 지금의 지안(집안) 일대이며 광개토대왕비가 있다.', src: '『삼국사기』, 광개토대왕비' },
+    pyongyang: { x: 310, y: 320, n: '평양', yl: '427년~668년', kind: 'site', body: '장수왕이 427년 천도한 고구려의 수도. 668년 나당연합군에 함락되었다.', src: '『삼국사기』' },
+    wiryeseong: { x: 360, y: 388, n: '위례성(한성)', yl: '기원전 18년(전승)~475년', kind: 'site', body: '백제의 첫 도읍. 『삼국사기』의 건국 연대는 전승이며, 한성 위치는 서울 풍납토성 등으로 추정된다.', src: '『삼국사기』 백제본기' },
+    hanseong: { x: 360, y: 388, n: '한성(백제 수도)', yl: '475년 함락', kind: 'battle', forces: '고구려군(장수왕) vs 백제 수비대', cmd: '고구려 장수왕 vs 백제 개로왕', res: '고구려 승 — 백제 한성 상실', body: '475년 고구려 장수왕이 한성을 함락하고 개로왕이 전사했다. 백제는 웅진으로 천도했다.', src: '『삼국사기』 개로왕 본기' },
+    ungjin: { x: 365, y: 439, n: '웅진(공주)', yl: '475년~538년', kind: 'site', body: '한성을 잃은 백제가 475년 옮긴 도읍. 538년 사비로 다시 천도했다.', src: '『삼국사기』' },
+    sabi: { x: 356, y: 447, n: '사비(부여)', yl: '538년~660년', kind: 'site', body: '성왕이 538년 천도한 백제의 마지막 도읍. 660년 나당연합군에 함락되었다.', src: '『삼국사기』' },
+    geumseong: { x: 449, y: 467, n: '금성(서라벌·경주)', yl: '기원전 57년(전승)~', kind: 'site', body: '『삼국사기』가 전하는 신라 건국지. 건국 연대(기원전 57년)는 전승이다.', src: '『삼국사기』 신라본기' },
+    gimhae: { x: 436, y: 495, n: '금관가야(김해)', yl: '서기 42년(전승)', kind: 'site', body: '낙동강 하류의 가야 연맹 맹주. 철기 생산과 해상 교역으로 번성했다. 532년 신라에 복속되었다.', src: '『삼국사기』, 『삼국유사』' },
+    salsu: { x: 288, y: 294, n: '살수(청천강) — 살수대첩', yl: '612년', kind: 'battle', forces: '수 30만 5천(『삼국사기』 — 사료·연구별 차이 큼) vs 고구려군', cmd: '을지문덕(고구려)', res: '고구려 대승', body: '을지문덕은 평양 인근에서 수군을 지치게 한 뒤 살수에서 요동으로 돌아가는 수군을 크게 꺾었다. 수의 병력 수치는 사료에 따라 크게 다르다.', src: '『삼국사기』 을지문덕 열전' },
+    ansiseong: { x: 196, y: 248, n: '안시성', yl: '645년', kind: 'battle', forces: '당 친정군(태종) vs 안시성 수비대', cmd: '당 태종 vs 안시성주(이름은 사료에 없음)', res: '고구려 방어 성공 — 당군 철수', body: '안시성은 88일간에 걸친 당군의 포위 공격을 버텨냈다. 성주를 ‘양만춘’이라 부르는 것은 후대의 기록이며 『삼국사기』에는 이름이 전하지 않는다.', src: '『삼국사기』, 『당서』' },
+    hwangsan: { x: 364, y: 455, n: '황산벌', yl: '660년', kind: 'battle', forces: '백제 결사대 5천(『삼국사기』) vs 신라군 5만', cmd: '계백(백제) vs 김유신(신라)', res: '신라 승 — 백제 멸망', body: '계백의 결사대가 황산벌에서 싸웠으나 패했고, 사비성이 함락되었다. 백제 부흥운동은 663년 백강 전투까지 이어졌다.', src: '『삼국사기』 계백 열전' },
+    gibeolpo: { x: 344, y: 460, n: '기벌포(금강 하구)', yl: '676년', kind: 'battle', forces: '신라군 vs 당 수군', cmd: '신라군 vs 당 설인귀 수군', res: '신라 승 — 삼국 통일', body: '676년 기벌포 해전에서 당 수군을 물리치고, 이어 매소성·천성에서 당군을 밀어냈다. 신라는 한반도 대부분을 아우르는 통일을 이루었다.', src: '『삼국사기』 문무왕 본기' },
+    dongmosan: { x: 464, y: 138, n: '동모산', yl: '698년', kind: 'site', body: '고구려 유민 대조영이 698년 동모산에서 발해를 세웠다. 713년 ‘발해’라는 이름을 받았다.', src: '『구당서』 발해말갈전' },
+    sanggyeong: { x: 440, y: 92, n: '상경(발해)', yl: '756년 천도', kind: 'site', body: '발해 문왕이 756년 천도한 수도. 9세기 선왕 때 발해는 최대 영토를 이루고 ‘해동성국’이라 불렸다.', src: '『신당서』 발해전' },
+    bulguksa: { x: 449, y: 470, n: '불국사·석굴암', yl: '751년~', kind: 'site', body: '통일 신라 경덕왕 때(751년~) 세운 불국사와 석굴암은 통일 신라 문화의 대표 유적이다.', src: '『삼국유사』, 유네스코 세계유산' },
+    cheonghaejin: { x: 348, y: 538, n: '청해진(완도)', yl: '828년', kind: 'site', body: '장보고가 828년 완도에 설치한 해상 기지. 서남해 교역을 장악했다.', src: '『삼국사기』 장보고 열전' },
+    wansan: { x: 366, y: 468, n: '완산주(전주)', yl: '900년', kind: 'site', body: '견훤이 900년 완산주에 후백제를 세웠다.', src: '『삼국사기』 견훤 열전' },
+    songak: { x: 342, y: 369, n: '개경(송악)', yl: '901년·918년', kind: 'site', body: '궁예의 고려(901년)와 왕건의 고려(918년)가 모두 송악을 도읍으로 삼았다. 고려의 수도 개경이다.', src: '『고려사』' },
+    illicheon: { x: 414, y: 455, n: '일리천', yl: '936년', kind: 'battle', forces: '고려군 8만 7천(『고려사』) vs 후백제군', cmd: '왕건(고려) vs 신검(후백제)', res: '고려 승 — 후삼국 통일', body: '936년 일리천에서 왕건이 후백제를 꺾어 후삼국을 통일했다.', src: '『고려사』 태조世家' },
+    gaegyeong: { x: 342, y: 369, n: '개경', yl: '고려 수도', kind: 'site', body: '고려의 수도. 1232년 몽골 침입으로 강화도로 천도할 때까지 수도였다.', src: '『고려사』' },
+    gwiju: { x: 276, y: 271, n: '귀주(구주) — 귀주대첩', yl: '1019년', kind: 'battle', forces: '고려 20만 8천(『고려사』) vs 거란 10만', cmd: '강감찬(고려) vs 소배압(거란)', res: '고려 대승', body: '거란 성종의 3차 침입 때 강감찬이 이끄는 고려군이 귀주에서 거란군을 크게 꺾었다. 이 승리로 거란과의 전쟁이 사실상 끝났다. 병력 수치는 사료에 따른 값이다.', src: '『고려사』 강감찬 열전' },
+    dongbuk9: { x: 455, y: 270, n: '동북 9성', yl: '1107년', kind: 'site', body: '윤관이 별무반으로 여진을 밀어내고 1107년 쌓은 9개의 성. 이듬해 대부분 여진에 돌려주었다.', src: '『고려사』 윤관 열전' },
+    ganghwa: { x: 340, y: 381, n: '강화도', yl: '1232년 천도', kind: 'site', body: '고려는 1232년 강화도로 천도해 28년간 몽골에 항전했다.', src: '『고려사』' },
+    jindo: { x: 332, y: 522, n: '진도', yl: '1270년', kind: 'site', body: '개경 환도에 반대한 삼별초가 1270년 진도로 옮겨 항전했다.', src: '『고려사』 삼별초' },
+    hangpadu: { x: 340, y: 570, n: '항파두리(제주)', yl: '1271~1273년', kind: 'site', body: '삼별초의 마지막 근거지. 1273년 여몽연합군에 함락되었다.', src: '『고려사』' },
+    wihwado: { x: 268, y: 285, n: '위화도', yl: '1388년', kind: 'site', body: '이성계가 1388년 요동 정벌 도중 위화도에서 회군해 최영을 물리치고 권력을 잡았다.', src: '『고려사』, 『태조실록』' },
+    hanyang: { x: 359, y: 388, n: '한양', yl: '1394년 천도', kind: 'site', body: '태조 이성계가 1394년 조선의 수도로 정하고 경복궁·종묘를 지었다.', src: '『조선왕조실록』' },
+    donghak: { x: 366, y: 468, n: '전주성(동학농민운동)', yl: '1894년', kind: 'site', body: '1894년 동학농민군이 전주성을 점령했다. 같은 해 갑오개혁이 시작되었다.', src: '『고종실록』' },
+    busanjin: { x: 442, y: 500, n: '부산진성', yl: '1592년 4월 13일(음력)', kind: 'battle', forces: '일본군 1군(고니시 유키나가) vs 부산진 수비대', cmd: '고니시 유키나가(일본) vs 정발(부산진 첨사)', res: '일본군 승 — 임진왜란 시작', body: '1592년 4월 13일(음력) 일본군이 부산포에 상륙해 부산진성을 함락했다. 정발은 전사했다.', src: '『선조실록』, 『징비록』' },
+    chungju: { x: 397, y: 415, n: '충주 탄금대', yl: '1592년 4월 28일(음력)', kind: 'battle', forces: '신립 휘하 약 8천(사료별 차이) vs 일본군', cmd: '신립(조선) vs 고니시 유키나가 등', res: '일본군 승 — 한양으로 가는 길 열림', body: '신립은 탄금대에서 배수진을 치고 싸웠으나 일본군의 조총 공격에 대패했다.', src: '『선조실록』' },
+    hansando: { x: 420, y: 515, n: '한산도 — 한산도대첩', yl: '1592년 음력 7월 8일', kind: 'battle', forces: '조선 수군 함대(이순신) vs 일본 수군', cmd: '이순신(조선) vs 와키자시·구키 요시타카 등', res: '조선 대승 — 학익진', body: '이순신은 견내량의 좁은 물길로 일본 수군을 유인해 한산도 앞바다에서 학익진으로 크게 이겼다. 일본 수군의 보급로가 끊겼다.', src: '『난중일기』, 『선조실록』' },
+    haengju: { x: 354, y: 386, n: '행주산성', yl: '1593년 음력 2월', kind: 'battle', forces: '조선 관군·의병 약 2천~3천 vs 일본군 약 3만', cmd: '권율(조선) vs 우키타 히데이에 등', res: '조선 승', body: '권율은 행주산성에서 일본군의 대공세를 막아냈다. 병력 수치는 사료에 따라 다르다.', src: '『선조실록』, 『난중잡록』' },
+    myeongnyang: { x: 332, y: 524, n: '명량(울돌목) — 명량대첩', yl: '1597년 음력 9월 16일', kind: 'battle', forces: '조선 수군 13척(사료상 13척) vs 일본 수군 133척', cmd: '이순신(조선) vs 구루시마 미치후사 등', res: '조선 대승', body: '이순신은 울돌목의 빠른 물살을 이용해 13척으로 일본 수군 133척을 막아냈다. 『난중일기』에 적힌 병력 수다.', src: '『난중일기』' },
+    noryang: { x: 396, y: 508, n: '노량해협 — 노량해전', yl: '1598년 11월 19일', kind: 'battle', forces: '조선·명 연합 함대 vs 일본 퇴각군', cmd: '이순신·진린(조선·명) vs 시마즈 요시히로(일본)', res: '연합군 승 — 이순신 전사', body: '도망치는 일본군을 추격하던 전투에서 이순신이 유탄에 맞아 전사했다. 임진왜란의 마지막 큰 해전이다.', src: '『난중일기』, 『선조실록』' },
+    namwon: { x: 376, y: 487, n: '남원성', yl: '1597년 8월', kind: 'battle', forces: '조선·명 수비대 vs 일본군', cmd: '—', res: '일본군 승 — 남원성 함락', body: '정유재란 때 일본군이 남원성을 함락했다.', src: '『선조실록』' },
+    samjeondo: { x: 364, y: 391, n: '삼전도', yl: '1637년 1월(음력)', kind: 'site', body: '병자호란 끝에 인조가 청 태종에게 항복한 곳. 남한산성에서 내려와 삼전도에서 항복 의식을 치렀다.', src: '『인조실록』, 『병자록』' },
+    tapgol: { x: 359, y: 389, n: '서울(탑골공원)', yl: '1919년 3월 1일', kind: 'site', body: '1919년 3월 1일 탑골공원에서 독립선언서가 낭독되고 만세운동이 전국으로 퍼졌다.', src: '독립선언서, 『삼일운동사』' },
+    cheongsanri: { x: 432, y: 168, n: '봉오동·청산리', yl: '1920년 6월·10월', kind: 'battle', forces: '대한독립군 vs 일본군', cmd: '홍범도(봉오동), 김좌진(청산리)', res: '독립군 승', body: '1920년 6월 홍범도의 봉오동 전투, 10월 김좌진의 청산리 전투에서 독립군이 큰 승리를 거두었다. 위치는 만주 길림 일대다.', src: '『한국독립운동사』' },
+    incheon_landing: { x: 346, y: 393, n: '인천상륙작전', yl: '1950년 9월 15일', kind: 'battle', forces: '유엔군 제10군단(미 제1해병사단 등) vs 북한군', cmd: '맥아더(유엔군사령관)', res: '유엔군 승 — 서울 수복의 발판', body: '인천에 상륙한 유엔군은 9월 28일 서울을 수복하고 10월 19일 평양에 들어갔다.', src: '미 국방부 전사, 『한국전쟁사』' },
+    seoul_1950: { x: 359, y: 388, n: '서울', yl: '1950~1951년 네 차례 함락·수복', kind: 'site', body: '서울은 1950년 6월 28일 북한군, 1951년 1월 4일 중국군·북한군에 함락되고, 1950년 9월 28일과 1951년 3월 14일 수복되었다.', src: '『한국전쟁사』' },
+    pyongyang_1950: { x: 310, y: 320, n: '평양 수복', yl: '1950년 10월 19일', kind: 'site', body: '유엔군과 국군이 1950년 10월 19일 평양을 수복했다. 중국군 개입으로 같은 해 12월 다시 후퇴했다.', src: '『한국전쟁사』' },
+    jangjin: { x: 368, y: 258, n: '장진호 전투', yl: '1950년 11월 27일 ~ 12월 13일', kind: 'battle', forces: '미 제1해병사단 등 vs 중국 인민지원군 제9병단', cmd: '스미스(미 제1해병사단) vs 쑹스룬(중국군)', res: '흥남 철수 — 양쪽 모두 큰 손실', body: '중국군의 포위 속에서 미 해병사단이 장진호에서 철수했다. 이어 흥남에서 대규모 철수가 이루어졌다.', src: '미 해병대 전사' },
+    heungnam: { x: 380, y: 285, n: '흥남 철수', yl: '1950년 12월', kind: 'site', body: '1950년 12월 유엔군과 피난민 약 10만 명이 흥남에서 배로 철수했다. 이른바 ‘크리스마스의 기적’이다.', src: '미 국방부 전사' },
+    dabu: { x: 416, y: 460, n: '다부동·낙동강 방어선', yl: '1950년 8~9월', kind: 'battle', forces: '국군·미 제8군 등 vs 북한군', cmd: '워커(미 제8군) 등', res: '방어 성공 — 인천상륙의 발판', body: '유엔군·국군은 낙동강 동쪽에 방어선을 치고 북한군의 공세를 막아냈다.', src: '『한국전쟁사』' },
+    gwangju: { x: 354, y: 498, n: '광주 — 5·18 민주화운동', yl: '1980년 5월', kind: 'site', body: '1980년 5월 광주에서 계엄 확대에 맞선 민주화 시위가 벌어졌고, 시민들이 계엄군에 맞섰다.', src: '5·18 민주화운동 기록' },
+    yeonpyeong: { x: 308, y: 384, n: '연평도 포격', yl: '2010년 11월 23일', kind: 'battle', forces: '북한군 포격 vs 연평도 해병 부대', cmd: '—', res: '민간인·군인 사망, 주민 대피', body: '2010년 11월 23일 북한군이 연평도에 포를 쏴 민간인과 군인이 숨졌다. 원본 지도의 종점 사건이다.', src: '국방부 발표, 언론 보도' }
+  },
+  kfs: [
+    { y: -2333, yl: '기원전 2333년', era: 0, t: '고조선 건국(전승)', x: '『삼국유사』는 단군왕검이 기원전 2333년 아사달에 고조선을 세웠다고 전한다. 전승 연대이며, 고고학으로는 기원전 10세기 무렵의 비파형 동검·탑자식 고인돌 문화가 고조선으로 이어진다.', m: ['asadal', 'bronze'] },
+    { y: -300, yl: '기원전 300년 무렵', era: 0, t: '고조선, 왕을 칭하고 서쪽을 잃다', x: '기원전 4세기 무렵 고조선은 왕을 칭할 만큼 성장했으나, 기원전 3세기 초 연의 진개에게 서쪽 땅을 빼앗겼다(『사기』 조선열전). 한반도 남부에는 진국·삼한의 정치체들이 있었다.', m: ['wanggeom'], l: ['han_attack'] },
+    { y: -194, yl: '기원전 194년', era: 1, t: '위만, 왕검성에 들어서다', x: '연에서 망명한 위만이 준왕을 몰아내고 왕검성에 도읍한 뒤 “왕”을 칭했다. 위만조선은 한과 흉노 사이에서 성장했다.', m: ['wanggeom'] },
+    { y: -108, yl: '기원전 108년', era: 1, t: '왕검성 함락 — 한사군 설치', x: '한 무제는 기원전 109년 육로·해로에서 위만조선을 공격했고, 1년 남짓의 공성 끝에 기원전 108년 왕검성이 함락되었다. 한은 낙랑·현도·임둔·진번의 한사군을 두었다.', m: ['wanggeom'], l: ['han_attack'] },
+    { y: -57, yl: '기원전 57년(전승)', era: 2, t: '신라 건국(전승) — 박혁거세, 서라벌', x: '『삼국사기』는 박혁거세가 기원전 57년 서라벌에서 나라를 세웠다고 전한다. 이 무렵 한반도 남부에는 진한의 여러 소국이 있었다. 삼국 건국 연대는 모두 후대에 정리된 전승이다.', m: ['geumseong'] },
+    { y: -37, yl: '기원전 37년(전승)', era: 2, t: '고구려 건국(전승) — 주몽, 졸본', x: '『삼국사기』는 주몽이 기원전 37년 졸본에서 고구려를 세웠다고 전한다. 고구려는 뒤에 국내성으로 도읍을 옮기고 만주와 한반도 북부로 세력을 넓혔다.', m: ['jolbon'] },
+    { y: -18, yl: '기원전 18년(전승)', era: 2, t: '백제 건국(전승) — 온조, 위례성', x: '온조가 기원전 18년 위례성(한성)에 백제를 세웠다는 전승이 전한다. 백제는 4세기 근초고왕 때 전성기를 맞았다.', m: ['wiryeseong'] },
+    { y: 42, yl: '서기 42년', era: 2, t: '가야 연맹 — 금관가야', x: '김수로가 금관가야를 세웠다는 전승이 전한다. 가야는 낙동강 하류의 여러 소국 연맹으로, 562년 신라에 멸망할 때까지 철기·토기·가야금의 독자 문화를 남겼다.', m: ['gimhae'] },
+    { y: 427, yl: '427년', era: 2, t: '고구려, 평양으로 천도', x: '장수왕은 427년 수도를 국내성에서 평양으로 옮겨 남진 정책을 폈다.', m: ['gugnae', 'pyongyang'] },
+    { y: 475, yl: '475년', era: 2, t: '한성 함락 — 백제, 웅진으로', x: '고구려 장수왕이 475년 한성을 함락하고 개로왕이 전사했다. 백제는 웅진(공주)으로, 다시 538년 사비(부여)로 천도했다.', m: ['hanseong', 'ungjin'] },
+    { y: 562, yl: '562년', era: 2, t: '가야 멸망', x: '신라 진흥왕은 532년 금관가야에 이어 562년 대가야를 정복하고 낙동강 유역을 차지했다.', m: ['gimhae'] },
+    { y: 612, yl: '612년', era: 2, t: '살수대첩 — 을지문덕', x: '수 양제의 대군이 고구려를 침공했다. 을지문덕은 평양 인근에서 수군을 지치게 한 뒤 살수(청천강)에서 크게 이겼다. 수의 병력은 『삼국사기』에 30만 5천으로 적혀 있으나 사료와 연구에 따라 차이가 크다.', m: ['salsu', 'pyongyang'] },
+    { y: 645, yl: '645년', era: 2, t: '안시성 전투', x: '당 태종의 대군이 요동을 공격했다. 안시성은 88일간의 포위를 버텨 당군을 물러나게 했다. 성주를 ‘양만춘’이라 적은 것은 후대 기록이며 『삼국사기』에는 이름이 없다.', m: ['ansiseong'] },
+    { y: 660, yl: '660년', era: 2, t: '황산벌 전투·백제 멸망', x: '나당연합군이 660년 백제를 공격했다. 계백의 결사대가 황산벌에서 싸웠으나 패했고 사비성이 함락되어 백제는 멸망했다(부흥운동은 663년 백강 전투까지).', m: ['hwangsan', 'sabi'] },
+    { y: 668, yl: '668년', era: 2, t: '평양 함락 — 고구려 멸망', x: '나당연합군이 668년 평양성을 함락했다. 보장왕은 항복하고 당은 평양에 안동도호부를 두었다.', m: ['pyongyang'] },
+    { y: 676, yl: '676년', era: 2, t: '기벌포 해전 — 신라의 삼국 통일', x: '676년 기벌포(금강 하구) 해전에서 신라가 당 수군을 물리치고, 이어 매소성·천성에서 당군을 밀어냈다. 신라는 한반도 대부분을 아우르는 통일을 이루었다.', m: ['gibeolpo'] },
+    { y: 698, yl: '698년', era: 3, t: '발해 건국 — 대조영, 동모산', x: '고구려 유민 대조영이 698년 동모산에서 발해를 세웠다. 713년 ‘발해’라는 이름을 받았다.', m: ['dongmosan'] },
+    { y: 756, yl: '756년', era: 3, t: '발해 상경 천도', x: '발해 문왕은 756년 상경(영안)으로 수도를 옮겼다. 9세기 선왕 때 최대 영토를 이루어 ‘해동성국’이라 불렸다.', m: ['sanggyeong'] },
+    { y: 828, yl: '828년', era: 3, t: '장보고, 청해진 설치', x: '통일 신라 문성왕 때 장보고가 완도에 청해진을 두고 서남해 해상권을 장악했다. 751년에는 불국사·석굴암이 경주에 세워졌다.', m: ['cheonghaejin', 'bulguksa'] },
+    { y: 900, yl: '900년', era: 4, t: '견훤, 완산주에 후백제', x: '견훤이 900년 완산주(전주)에 후백제를 세웠다. 신라는 지방 호족들이 난립하며 후삼국 시대가 열렸다.', m: ['wansan'] },
+    { y: 901, yl: '901년', era: 4, t: '궁예, 후고구려 건국', x: '궁예가 901년 송악(개성)에 도읍을 정하고 고려를 세웠다(후고구려).', m: ['songak'] },
+    { y: 918, yl: '918년', era: 4, t: '왕건, 고려 건국', x: '918년 왕건은 궁예를 몰아내고 고려를 세웠다. 935년 신라 경순왕이 항복하고 936년 일리천에서 후백제를 꺾었다.', m: ['songak'] },
+    { y: 936, yl: '936년', era: 5, t: '일리천 전투 — 후삼국 통일', x: '왕건은 936년 일리천 전투에서 후백제를 꺾고 후삼국을 통일했다.', m: ['illicheon'] },
+    { y: 958, yl: '958년', era: 5, t: '고려, 과거제 실시', x: '광종은 958년 쌍기의 건의로 과거제를 시행해 유교 경전과 문학으로 관리를 뽑았다.', m: ['gaegyeong'] },
+    { y: 1019, yl: '1019년', era: 5, t: '귀주대첩 — 강감찬', x: '거란 성종의 3차 침입 때 강감찬이 이끄는 고려군이 1019년 귀주에서 거란군을 크게 꺾었다. 『고려사』에는 고려군 20만 8천, 거란군 10만으로 적혀 있다.', m: ['gwiju'] },
+    { y: 1107, yl: '1107년', era: 5, t: '윤관, 동북 9성 축조', x: '윤관은 별무반으로 여진을 밀어내고 1107년 동북 9성을 쌓았다. 그러나 여진의 반격으로 이듬해 대부분 돌려주었다.', m: ['dongbuk9'] },
+    { y: 1170, yl: '1170년', era: 5, t: '무신정변 — 무신 정권 100년', x: '정중부 등 무신들이 정변을 일으켜 문신 정권을 뒤엎었다. 최충헌·최씨 정권까지 무신 집권기가 이어졌다.', m: ['gaegyeong'] },
+    { y: 1231, yl: '1231년', era: 5, t: '몽골 1차 침입', x: '1231년 몽골 사타리가 고려를 침공했다. 고려는 이듬해 강화도로 도읍을 옮겨 장기 항전했다.', m: ['gaegyeong'], l: ['mongol'] },
+    { y: 1232, yl: '1232년', era: 5, t: '고려, 강화 천도', x: '고려는 1232년 강화도로 천도해 28년간 몽골에 맞섰다.', m: ['ganghwa'] },
+    { y: 1270, yl: '1270~1273년', era: 5, t: '삼별초 항쟁 (진도·제주)', x: '개경 환도에 반대한 삼별초는 진도로, 이어 제주 항파두리로 옮겨 1273년까지 항전했다.', m: ['jindo', 'hangpadu'] },
+    { y: 1388, yl: '1388년', era: 5, t: '위화도 회군', x: '요동 정벌에 나선 이성계는 1388년 위화도에서 회군해 최영을 물리치고 권력을 잡았다.', m: ['wihwado'] },
+    { y: 1392, yl: '1392년', era: 6, t: '조선 건국 — 이성계', x: '1392년 이성계가 왕위에 올라 조선을 세웠다. 1394년 한양으로 천도했다.', m: ['hanyang'] },
+    { y: 1394, yl: '1394년', era: 6, t: '한양 천도', x: '태조 이성계는 1394년 수도를 한양으로 옮기고 경복궁·종묘를 지었다.', m: ['hanyang'] },
+    { y: 1446, yl: '1446년', era: 6, t: '훈민정음 반포', x: '세종은 1443년 훈민정음을 창제하고 1446년 반포했다.', m: ['hanyang'] },
+    { y: 1498, yl: '1498년', era: 6, t: '무오사화', x: '연산군 때 훈구와 사림의 갈등이 무오사화로 번져 사림이 크게 화를 입었다.', m: ['hanyang'] },
+    { y: 1592.32, yl: '1592년 4월 13일(음력)', era: 7, t: '임진왜란 발발 — 부산진·동래성', x: '1592년 4월 13일(음력) 일본군이 부산포에 상륙해 부산진·동래성을 함락하고 충주로 북상했다. 음력 날짜라 양력과 차이가 있다.', m: ['busanjin', 'chungju'], l: ['japan_inv'] },
+    { y: 1592.42, yl: '1592년 5월 2일(음력)', era: 7, t: '한양 함락 — 선조 피난', x: '선조는 한양을 버리고 의주로 피난했고, 일본군이 한양에 들어왔다. 전쟁 초기 조선군은 연이어 패했으나 의병이 각지에서 일어났다.', m: ['hanyang'], l: ['japan_inv'] },
+    { y: 1592.52, yl: '1592년 7~8월(음력)', era: 7, t: '한산도대첩 — 이순신', x: '이순신 수군은 옥포·당포·사천에 이어 음력 7월 8일 한산도 앞바다에서 학익진으로 일본 수군을 크게 이겼다. 일본 수군의 보급로가 끊겼다.', m: ['hansando'] },
+    { y: 1593.13, yl: '1593년 2월(음력)', era: 7, t: '행주대첩 — 권율', x: '권율이 행주산성에서 일본군의 대공세를 막아냈다. 병력 수치는 사료에 따라 다르다.', m: ['haengju'] },
+    { y: 1597.7, yl: '1597년 9월 16일(음력)', era: 7, t: '명량대첩 — 이순신', x: '정유재란 중 파직되었다 돌아온 이순신은 13척으로 울돌목 물길을 이용해 일본 수군 133척을 막아냈다. “12척의 배로 133척을”이라 회자되는 전투다.', m: ['myeongnyang', 'namwon'] },
+    { y: 1598.88, yl: '1598년 11월 19일', era: 7, t: '노량해전 — 이순신 전사', x: '도망치는 일본군을 추격하던 노량해협 전투에서 이순신이 유탄에 맞아 전사했다. 같은 해 일본군이 모두 물러났다.', m: ['noryang'] },
+    { y: 1627, yl: '1627년', era: 7, t: '정묘호란', x: '후금의 아민이 조선을 침공했다. 정봉수·이립 등이 의병으로 맞서 강화 조약을 맺었다.', m: ['samjeondo'], l: ['manchu_inv'] },
+    { y: 1637, yl: '1637년 1월(음력)', era: 7, t: '병자호란·삼전도 항복', x: '청 태종의 침입으로 인조가 남한산성에서 45일간 버티다 삼전도에서 항복했다. 조선과 청은 군신 관계를 맺었다.', m: ['samjeondo'], l: ['manchu_inv'] },
+    { y: 1894, yl: '1894년', era: 8, t: '동학농민운동·갑오개혁', x: '동학농민군이 전주성을 점령하고 정부와 화약을 맺었다. 같은 해 갑오개혁이 시작되었다.', m: ['donghak'] },
+    { y: 1897, yl: '1897년 10월', era: 8, t: '대한제국 선포', x: '고종이 황제로 즉위하고 대한제국을 선포했다. 연호는 광무(光武)였다.', m: ['hanyang'] },
+    { y: 1904, yl: '1904년', era: 8, t: '러일전쟁', x: '러시아와 일본이 조선과 만주를 두고 싸웠다. 일본이 이기며 조선에 대한 영향력을 키웠다.', m: ['hanyang'] },
+    { y: 1905, yl: '1905년 11월', era: 8, t: '을사늑약', x: '을사조약으로 대한제국의 외교권을 일본이 빼앗았다. 이어 통감부가 설치되었다.', m: ['hanyang'] },
+    { y: 1907, yl: '1907년', era: 8, t: '헤이그 특사', x: '고종은 헤이그 만국평화회의에 특사를 보내 을사늑약의 무효를 주장했으나 큰 성과를 얻지 못했다.', m: ['hanyang'] },
+    { y: 1909, yl: '1909년 10월 26일', era: 8, t: '안중근, 이토 히로부미 저격', x: '안중근이 하얼빈역에서 이토 히로부미를 저격했다. 하얼빈은 이 지도 범위 밖(북동쪽 만주)이다.', m: ['hanyang'] },
+    { y: 1910, yl: '1910년 8월 29일', era: 9, t: '한일병합 — 일제강점기 시작', x: '한일병합조약으로 대한제국은 일본에 강제 병합되었다. 조선총독부가 설치되었다.', m: ['hanyang'] },
+    { y: 1919.22, yl: '1919년 3월 1일', era: 9, t: '3·1운동', x: '3월 1일 탑골공원에서 독립선언서가 낭독되고 만세운동이 전국으로 이어졌다. 같은 해 상하이에서 대한민국 임시정부가 수립되었다.', m: ['tapgol'] },
+    { y: 1920.6, yl: '1920년', era: 9, t: '봉오동·청산리 전투', x: '6월 홍범도의 봉오동 전투, 10월 김좌진의 청산리 전투에서 대한독립군이 일본군에 큰 승리를 거두었다.', m: ['cheongsanri'] },
+    { y: 1937.54, yl: '1937년', era: 9, t: '중일전쟁과 민족 말살 정책', x: '중일전쟁이 시작되자 일제는 창씨개명·황국신민화·징용 등으로 조선인을 동원했다.', m: ['tapgol'] },
+    { y: 1945.62, yl: '1945년 8월 15일', era: 10, t: '광복', x: '일본의 항복으로 35년간의 식민 통치가 끝났다. 같은 해 38선을 경계로 미군과 소련군이 남북에 들어왔다.', m: ['tapgol'] },
+    { y: 1948.28, yl: '1948년 4월', era: 10, t: '제주 4·3', x: '1948년 4월 3일 남로당 무장대의 봉기에 대한 토벌이 이어지며 제주 주민들이 큰 피해를 입었다.', m: ['jeju'] },
+    { y: 1948.6, yl: '1948년 8월~9월', era: 10, t: '정부 수립 — 38선', x: '1948년 8월 15일 대한민국 정부, 9월 9일 조선민주주의인민공화국 정부가 수립되었다. 38선이 남북을 갈랐다.', m: ['seoul_1950'] },
+    { y: 1950.48, yl: '1950년 6월 25일', era: 11, t: '6·25 전쟁 발발', x: '1950년 6월 25일 북한군이 38선을 넘어 남침을 시작했다. 6월 28일 서울이 함락되었다.', m: ['seoul_1950'], l: ['nk_south', 'nk_south2'], a: ['div_north', 'div_south'] },
+    { y: 1950.74, yl: '1950년 9월 15일', era: 11, t: '인천상륙작전', x: '유엔군이 9월 15일 인천에 상륙해 9월 28일 서울을 수복했다. 북한군은 후퇴하며 여세를 몰아 10월 19일 평양을 수복했으나, 10월 말 중국군이 개입했다.', m: ['incheon_landing', 'seoul_1950'], l: ['incheon_up'], a: ['nk_1950', 'pocket_1950'] },
+    { y: 1950.8, yl: '1950년 10월 19일', era: 11, t: '평양 수복', x: '유엔군과 국군이 1950년 10월 19일 평양을 수복했다. 그러나 10월 말 중국 인민지원군이 개입해 전세가 바뀌었다.', m: ['pyongyang_1950'], a: ['un_1950', 'sliver_1950'] },
+    { y: 1950.92, yl: '1950년 11월 27일 ~ 12월 13일', era: 11, t: '장진호 전투·흥남 철수', x: '중국군 제9병단의 포위 속에서 미 제1해병사단이 장진호에서 철수했고, 12월 흥남에서 유엔군과 피난민 약 10만 명이 배로 빠져나왔다.', m: ['jangjin', 'heungnam'], l: ['china_enter'], a: ['div_north', 'div_south'] },
+    { y: 1951.01, yl: '1951년 1월 4일', era: 11, t: '서울 재함락', x: '중국군과 북한군이 1951년 1월 4일 다시 서울을 점령했다. 유엔군은 남쪽으로 후퇴했다.', m: ['seoul_1950'], l: ['china_enter'], a: ['red_1951', 'south_1951'] },
+    { y: 1951.2, yl: '1951년 3월 14일', era: 11, t: '서울 수복 — 유엔군 재진격', x: '유엔군이 1951년 3월 14일 서울을 다시 수복하고 38선 부근까지 올라갔다.', m: ['seoul_1950'], l: ['un_again'], a: ['div_north', 'div_south'] },
+    { y: 1951.52, yl: '1951년 7월', era: 11, t: '정전 협상 개시', x: '1951년 7월 개성에서 정전 협상이 시작되어 2년 가까이 이어졌다. 전선은 38선 부근에서 오가며 교착되었다.', m: ['seoul_1950'], a: ['div_north', 'div_south'] },
+    { y: 1953.58, yl: '1953년 7월 27일', era: 12, t: '정전협정 — 오늘의 분단', x: '1953년 7월 27일 판문점에서 정전협정이 맺어졌다. 사실상의 군사분계선(휴전선)이 남북을 갈랐다.', m: ['seoul_1950'], a: ['arm_north', 'arm_south'] },
+    { y: 1960.3, yl: '1960년 4월 19일', era: 12, t: '4·19 혁명', x: '3·15 부정선거에 항의하는 학생·시민 시위가 전국으로 퍼져 이승만 대통령이 하야했다.', m: ['seoul_1950'] },
+    { y: 1961.36, yl: '1961년 5월 16일', era: 12, t: '5·16 군사정변', x: '박정희 장군 등 군부가 정변을 일으켜 정권을 잡았다.', m: ['seoul_1950'] },
+    { y: 1980.37, yl: '1980년 5월', era: 12, t: '5·18 민주화운동', x: '광주에서 계엄 확대에 맞선 시민들이 민주화를 요구하며 계엄군에 맞섰다.', m: ['gwangju'] },
+    { y: 1987.44, yl: '1987년 6월', era: 12, t: '6월 민주항쟁', x: '박종철 고문 치사 사건과 4·13 호헌 조치에 반대하는 전국 시위가 이어져 대통령 직선제 개헌을 이끌어냈다.', m: ['seoul_1950'] },
+    { y: 1988.7, yl: '1988년 9~10월', era: 12, t: '서울 올림픽', x: '서울에서 하계 올림픽이 열렸다. 대한민국은 종합 4위를 기록했다.', m: ['seoul_1950'] },
+    { y: 1997.85, yl: '1997년 11월', era: 12, t: 'IMF 외환위기', x: '외환위기로 한국은 IMF에 구제금융을 요청했다. 이듬해 김대중 정부가 출범했다.', m: ['seoul_1950'] },
+    { y: 2000.45, yl: '2000년 6월', era: 12, t: '남북 정상회담', x: '김대중 대통령과 김정일 국방위원장이 평양에서 첫 남북 정상회담을 열었다.', m: ['pyongyang_1950'] },
+    { y: 2010.88, yl: '2010년 11월 23일', era: 12, t: '연평도 포격', x: '북한군이 연평도에 포격을 가해 민간인과 군인이 숨졌다. 원본 한국사 지도의 마지막 사건이다.', m: ['yeonpyeong'] }
+  ]
+};
+
+/* 6·25 전쟁 해외 파병국 — 원본에서 국기 글자가 겹쳐 보이던 북한 측 표기를 바르게 정리한 목록 */
+const KOREA625 = {
+  un: {
+    title: '대한민국을 도운 나라 · 23개국',
+    combat: [['🇺🇸', '미국'], ['🇬🇧', '영국'], ['🇨🇦', '캐나다'], ['🇹🇷', '튀르키예'], ['🇦🇺', '호주'], ['🇵🇭', '필리핀'], ['🇹🇭', '태국'], ['🇳🇱', '네덜란드'], ['🇨🇴', '콜롬비아'], ['🇬🇷', '그리스'], ['🇳🇿', '뉴질랜드'], ['🇪🇹', '에티오피아'], ['🇧🇪', '벨기에'], ['🇫🇷', '프랑스'], ['🇿🇦', '남아프리카 공화국'], ['🇱🇺', '룩셈부르크']],
+    medical: [['🇸🇪', '스웨덴'], ['🇮🇳', '인도'], ['🇩🇰', '덴마크'], ['🇳🇴', '노르웨이'], ['🇮🇹', '이탈리아'], ['🇩🇪', '독일']],
+    other: [['🇯🇵', '일본']]
+  },
+  north: {
+    title: '북한을 도운 나라 · 9개국',
+    combat: [['🇨🇳', '중국'], ['🇸🇺', '소련']],
+    medical: [['🇭🇺', '헝가리'], ['🇷🇴', '루마니아'], ['🇧🇬', '불가리아'], ['🇨🇿', '체코슬로바키아'], ['🇵🇱', '폴란드'], ['🇩🇩', '동독']],
+    other: [['🇲🇳', '몽골']]
+  },
+  note: '유엔군 쪽 전투 파병 16개국과 의료 지원 6개국, 비밀리에 배를 보낸 일본, 북한 쪽 나라를 함께 실었다. 물자 지원국은 국가기록원 명단에서 서독을 뺀 38개국 기준이다(39개국·40여 개국·63개국·67개국으로 세는 자료도 있다). 병력과 손실은 집계 기준에 따라 차이가 있다.',
+  fixNote: '원본 지도에서 국기 글자가 겹쳐 보이던 북한 측 참전국 표기를 바르게 정리했다 — 전투 부대 「소련」, 의료 지원 「동독」.'
+};
+
+/* ── 탭3. 그리스·소아시아 심화 아틀라스 ── */
+const GP = GGEO.places;
+GP.actium = GP.actium || [9.8, 90.8];
+GP.jerusalem = GP.jerusalem || [212.8, 198];
+const GREECE = {
+  title: '그리스·소아시아 심화 아틀라스',
+  subtitle: '기원전 1600년 미노아·미케네부터 기원전 30년 헬레니즘의 끝까지 — 에게 해·소아시아·페르시아 지도 위에서 원정로와 전투를 따라갑니다.',
+  eraViewDefault: 'aegean',
+  eras: [
+    { name: '에게 문명', range: '기원전 1600년 – 기원전 1100년', view: 'aegean',
+      summary: '크레타의 미노아 궁전과 그리스 본토의 미케네 왕국이 에게 해를 누볐다. 동쪽에는 히타이트와 이집트, 헬레스폰토스 입구에는 트로이가 있었다. 기원전 1200년 무렵 청동기 문명이 무너졌다.' },
+    { name: '암흑시대·폴리스', range: '기원전 1100년 – 기원전 800년', view: 'aegean',
+      summary: '궁전과 문자가 사라진 암흑 시대를 지나 도시국가(폴리스)가 자리 잡았다. 호메로스의 서사시가 이 무렵 정리되었다.' },
+    { name: '식민지·동방 왕국', range: '기원전 800년 – 기원전 550년', view: 'aegean',
+      summary: '그리스인들이 지중해와 흑해 연안에 식민시를 세웠고, 아테네에서는 솔론·클레이스테네스의 개혁으로 민주정이 자랐다.' },
+    { name: '페르시아 제국', range: '기원전 550년 – 기원전 500년', view: 'aegean',
+      summary: '키루스 2세가 세운 아케메네스 페르시아가 서쪽으로 뻗어 소아시아의 그리스 도시들을 지배 아래 두었다. 기원전 499년 이오니아가 반란을 일으켰다.' },
+    { name: '페르시아 전쟁', range: '기원전 500년 – 기원전 479년', view: 'central',
+      summary: '다레이오스 1세와 크세르크세스 1세의 두 차례 침공을 그리스 도시국가 연합이 막아냈다. 마라톤(BC 490), 테르모필레·살라미스(BC 480), 플라타이아이·미칼레(BC 479)가 핵심 전투다.' },
+    { name: '아테네 황금기', range: '기원전 479년 – 기원전 431년', view: 'aegean',
+      summary: '페르시아 전쟁 뒤 델로스 동맹을 이끈 아테네가 민주정과 문화의 전성기를 누렸다. 파르테논이 세워지고 페리클레스가 이끌었다.' },
+    { name: '펠로폰네소스 전쟁', range: '기원전 431년 – 기원전 404년', view: 'aegean',
+      summary: '아테네 중심의 델로스 동맹과 스파르타 중심의 펠로폰네소스 동맹이 27년간 싸웠다. 아테네의 시칠리아 원정 실패 끝에 기원전 404년 아테네가 항복했다.' },
+    { name: '스파르타·테베 패권', range: '기원전 404년 – 기원전 359년', view: 'aegean',
+      summary: '스파르타가 패자가 되었으나 테베가 레욱트라(BC 371)에서 이를 꺾었다. 폴리스 사이의 다툼은 끝이 없었다.' },
+    { name: '필리포스 2세', range: '기원전 359년 – 기원전 336년', view: 'aegean',
+      summary: '마케도니아의 필리포스 2세가 군대를 개혁하고 카이로네이아(BC 338)에서 아테네·테베 연합을 꺾어 그리스의 패권을 잡았다.' },
+    { name: '알렉산드로스 원정', range: '기원전 336년 – 기원전 323년', view: 'full',
+      summary: '알렉산드로스 대왕이 페르시아 제국을 무너뜨리고 인더스강까지 진격했다. 그라니코스·이수스·가우가멜라 전투와 히다스페스 전투가 대표적이다.' },
+    { name: '후계자 전쟁', range: '기원전 323년 – 기원전 281년', view: 'full',
+      summary: '알렉산드로스 사후 장군들이 제국을 나누고 싸웠다. 입소스(BC 301)와 코루페디온(BC 281)을 거쳐 헬레니즘 왕국들이 자리 잡았다.' },
+    { name: '헬레니즘 왕국', range: '기원전 281년 – 기원전 146년', view: 'full',
+      summary: '프톨레마이오스(이집트)·셀레우코스(시리아)·안티고노스(마케도니아) 왕국이 그리스 문화를 퍼뜨렸다. 로마가 서쪽에서 다가왔다.' },
+    { name: '로마 정복과 끝', range: '기원전 146년 – 기원전 30년', view: 'aegean',
+      summary: '로마가 마케도니아·그리스를 정복하고(BC 146), 셀레우코스 왕조를 끝냈으며(BC 63), 기원전 30년 이집트를 합병해 헬레니즘 시대가 막을 내렸다.' }
+  ],
+  routes: [
+    { id: 'datis', name: '다티스·아르타페르네스 원정', range: '기원전 490년', color: '#9f1239' },
+    { id: 'xerxes', name: '크세르크세스 침공', range: '기원전 480~479년', color: '#b45309' },
+    { id: 'alex', name: '알렉산드로스 동방 원정', range: '기원전 334~323년', color: '#1d4ed8' }
+  ],
+  markers: {
+    knossos: { x: GP.knossos[0], y: GP.knossos[1], n: '크노소스(크레타)', yl: '미노아', kind: 'city', body: '크레타의 미노아 궁전 도시. 1900년 아서 에번스가 발굴했고, 선형문자 A와 미노아 벽화가 나왔다.', src: '고고학 자료' },
+    mycenae: { x: GP.mycenae[0], y: GP.mycenae[1], n: '미케네', yl: '기원전 1600~1200년', kind: 'city', body: '그리스 본토의 미케네 궁전 왕국. ‘사자 문’과 황금 가면(발굴자 슐리만이 아가멤논의 것으로 추정)이 유명하다.', src: '고고학 자료' },
+    troy: { x: GP.troy[0], y: GP.troy[1], n: '트로이', yl: '기원전 1184년(전설)', kind: 'site', body: '호메로스가 노래한 트로이 전쟁의 무대. 트로이 유적에서는 실제로 청동기 시대의 파괴층이 발굴되었으나, 전쟁의 실재 여부와 시기는 확정되지 않았다.', src: '『일리아스』, 트로이 유적 발굴' },
+    athens: { x: GP.athens[0], y: GP.athens[1], n: '아테네', yl: '민주정·델로스 동맹', kind: 'city', nx: 8, ny: -4, body: '기원전 508년 클레이스테네스 개혁 이후 시민 총회의 권한이 커졌다. 페르시아 전쟁 뒤 델로스 동맹을 이끌고 펠로폰네소스 전쟁에서 스파르타에 맞섰다.', src: '헤로도토스, 아리스토텔레스 《아테네 헌법》' },
+    sparta: { x: GP.sparta[0], y: GP.sparta[1], n: '스파르타', yl: '펠로폰네소스 동맹', kind: 'city', body: '강력한 중장보병과 교육으로 유명한 폴리스. 펠로폰네소스 동맹의 맹주로 아테네와 싸웠다.', src: '플루타르코스, 크세노폰' },
+    pella: { x: GP.pella[0], y: GP.pella[1], n: '펠라(마케도니아 수도)', yl: '기원전 4세기', kind: 'city', body: '마케도니아 왕국의 수도. 필리포스 2세와 알렉산드로스 대왕이 이곳에서 자랐다.', src: '고고학 자료' },
+    thebes: { x: GP.thebes[0], y: GP.thebes[1], n: '테베', yl: '기원전 371년 패권', kind: 'city', body: '레욱트라 전투(BC 371)에서 스파르타를 꺾고 잠시 그리스의 패권을 잡았다.', src: '크세노폰 《헬레니카》' },
+    corinth: { x: GP.corinth[0], y: GP.corinth[1], n: '코린토스', yl: '기원전 146년 파괴', kind: 'city', body: '두 바다를 잇는 무역 도시. 기원전 146년 로마가 파괴했다.', src: '폴리비오스' },
+    delos: { x: GP.delos[0], y: GP.delos[1], n: '델로스', yl: '기원전 477년 동맹', kind: 'site', body: '델로스 동맹의 본거지이자 아폴론 성역이 있던 섬. 기원전 490년 다티스의 원정군이 점령하고 신전을 불태웠다는 기록이 있다.', src: '헤로도토스' },
+    naxos: { x: GP.naxos[0], y: GP.naxos[1], n: '낙소스', yl: '기원전 490년 공격', kind: 'site', body: '기원전 490년 다티스·아르타페르네스의 원정군이 가장 먼저 공격한 섬.', src: '헤로도토스' },
+    eretria: { x: GP.eretria[0], y: GP.eretria[1], n: '에레트리아(에우보이아)', yl: '기원전 490년 함락', kind: 'site', nx: -7, ny: -3, body: '마라톤으로 가는 길에 있던 도시. 원정군이 함락하고 주민을 잡아갔다.', src: '헤로도토스' },
+    artemision: { x: GP.artemision[0], y: GP.artemision[1], n: '아르테미시온 해전', yl: '기원전 480년 8월', kind: 'battle', nx: -1, ny: -6, forces: '그리스 연합 함대 vs 페르시아 함대', cmd: '—', res: '폭풍과 해전 끝에 양쪽 모두 큰 손실, 페르시아 함대는 남하', body: '테르모필레와 같은 시기 에우보이아 북쪽 아르테미시온 곶에서 있었던 해전이다. 페르시아 육군의 진로와 상관없이 그리스 연합함대가 진을 쳤다.', src: '헤로도토스 《역사》 8권' },
+    /* 페르시아 전쟁 핵심 5대 전투 */
+    marathon: { x: GP.marathon[0], y: GP.marathon[1], n: '마라톤', yl: '기원전 490년 9월(추정)', kind: 'battle', forces: '아테네·플라타이아이 약 1만(현대 추정) / 페르시아 약 2만~2만5천(사료·연구별 차이)', cmd: '밀티아데스(아테네) vs 다티스·아르타페르네스(페르시아)', res: '그리스 승 — 페르시아 1차 원정 좌절', body: '다티스와 아르타페르네스가 이끄는 페르시아 원정군이 낙소스·에레트리아를 함락하고 마라톤 평원에 상륙했다. 아테네군은 좌우익을 두껍게, 중앙을 얇게 한 진형으로 싸워 페르시아군을 바다로 밀어냈다. 헤로도토스는 아테네 손실 192명, 페르시아 손실 6,400명이라 적었다. 승리를 알리려 달렸다는 필리피데스 이야기는 후대 전승이다.', src: '헤로도토스 《역사》 6권 105~117장' },
+    thermopylae: { x: GP.thermopylae[0], y: GP.thermopylae[1], n: '테르모필레', yl: '기원전 480년 8월', kind: 'battle', nx: -5, ny: 2, forces: '그리스 연합 약 7천(스파르타 정예 300 포함) / 페르시아 대군(수는 사료마다 크게 다름)', cmd: '스파르타 왕 레오니다스 1세 vs 크세르크세스 1세', res: '페르시아 통과 — 그리스 연합 정예 전사', body: '그리스군은 좁은 해안 협곡에서 사흘간 페르시아군을 막았다. 배신자 에피알테스가 산길을 알려 주자 포위된 레오니다스와 스파르타 300명, 테스피아이·테베 병사들이 끝까지 싸우다 전사했다. 이 지연으로 아테네 함대는 살라미스에서 모일 시간을 벌었다.', src: '헤로도토스 《역사》 7권 201~228장' },
+    salamis: { x: GP.salamis[0], y: GP.salamis[1], n: '살라미스 해전', yl: '기원전 480년 9월', kind: 'battle', nx: -2, ny: 8, below: true, forces: '그리스 연합 약 378척(아테네 약 180척) / 페르시아 함대(사료별 차이: 수백 척~1200여 척)', cmd: '테미스토클레스(아테네) vs 크세르크세스 1세', res: '그리스 대승', body: '테미스토클레스는 함대를 살라미스의 좁은 해협으로 끌어들여 수가 많은 페르시아 함대가 제대로 움직이지 못하게 했다. 그리스 함대가 이를 격파하자 크세르크세스는 아시아로 철수했다.', src: '헤로도토스 《역사》 8권, 아이스킬로스 《페르시아인들》' },
+    plataea: { x: GP.plataea[0], y: GP.plataea[1], n: '플라타이아이', yl: '기원전 479년 8월', kind: 'battle', nx: -8, ny: 5, below: true, forces: '그리스 연합(스파르타·아테네 등) / 페르시아 지상군(마르도니오스)', cmd: '스파르타 섭정 파우사니아스 vs 마르도니오스', res: '그리스 승 — 페르시아 지상군 궤멸', body: '마르도니오스의 페르시아군이 플라타이아이 근처에 진을 쳤다. 그리스 연합군이 12일 넘게 대치하다 싸움을 걸어 마르도니오스를 전사시키고 페르시아군을 무찔렀다.', src: '헤로도토스 《역사》 9권 25~89장' },
+    mycale: { x: GP.mycale[0], y: GP.mycale[1], n: '미칼레', yl: '기원전 479년 8월 말', kind: 'battle', forces: '그리스 연합 함대·상륙군 / 페르시아군과 이오니아 함대', cmd: '스파르타 왕 레오티키데스와 아테네의 크산티포스 vs 페르시아 지휘부', res: '그리스 승 — 이오니아 도시 반란', body: '그리스 연합군은 페르시아 함대가 끌어올린 배를 미칼레 해변에 상륙시켜 공격했다. 페르시아군이 패하자 이오니아 도시들이 다시 반란을 일으켰다. 페르시아 전쟁의 실질적 종결로 본다.', src: '헤로도토스 《역사》 9권 90~107장' },
+    granicus: { x: GP.granicus[0], y: GP.granicus[1], n: '그라니코스', yl: '기원전 334년', kind: 'battle', forces: '알렉산드로스군 vs 페르시아 소아시아 총독 연합군', cmd: '알렉산드로스 vs 페르시아 총독들', res: '마케도니아 승', body: '헬레스폰토스를 건넌 알렉산드로스가 그라니코스 강에서 페르시아군을 꺾고 소아시아로 들어갔다.', src: '아리아노스 《알렉산드로스 원정기》' },
+    issus: { x: GP.issus[0], y: GP.issus[1], n: '이수스', yl: '기원전 333년 11월', kind: 'battle', forces: '알렉산드로스군 vs 다레이오스 3세의 대군', cmd: '알렉산드로스 vs 다레이오스 3세', res: '마케도니아 승', body: '좁은 해안 평야에서 알렉산드로스가 다레이오스 3세의 대군을 꺾었다. 다레이오스는 가족을 남기고 달아났다.', src: '아리아노스 《알렉산드로스 원정기》' },
+    gaugamela: { x: GP.gaugamela[0], y: GP.gaugamela[1], n: '가우가멜라', yl: '기원전 331년 10월 1일', kind: 'battle', forces: '알렉산드로스군 약 4만~5만 vs 페르시아 다레이오스 3세의 대군(수는 사료별 차이)', cmd: '알렉산드로스 vs 다레이오스 3세', res: '마케도니아 대승 — 아케메네스 제국 붕괴의 결정전', body: '알렉산드로스는 평평한 벌판에서 다레이오스 3세의 대군을 다시 꺾었다. 이 승리로 바빌론·수사·페르세폴리스가 차례로 길을 열었다.', src: '아리아노스 《알렉산드로스 원정기》' },
+    hydaspes: { x: GP.hydaspes[0], y: GP.hydaspes[1], n: '히다스페스', yl: '기원전 326년 5월', kind: 'battle', forces: '알렉산드로스군 vs 포로스 왕의 인도군', cmd: '알렉산드로스 vs 포로스', res: '마케도니아 승 — 인도 원정의 끝', body: '알렉산드로스는 몬순의 강을 건너 포로스 왕의 전투 코끼리 부대를 꺾었다. 그러나 지친 군대가 더 나아가기를 거부해 돌아섰다.', src: '아리아노스 《알렉산드로스 원정기》' },
+    sardis: { x: GP.sardis[0], y: GP.sardis[1], n: '사르디스', yl: '기원전 546년 함락', kind: 'city', body: '리디아 왕국의 수도. 기원전 546년 키루스 2세가 함락했고, 그 뒤 페르시아의 서부 총독 관할이 되었다.', src: '헤로도토스 《역사》 1권' },
+    ephesus: { x: GP.ephesus[0], y: GP.ephesus[1], n: '에페소스', yl: '이오니아 도시', kind: 'city', body: '이오니아의 대표 도시. 알렉산드로스 원정 뒤에도 번성했고, 그 뒤 로마의 아시아 속주 중심 도시가 되었다.', src: '헤로도토스, 아리아노스' },
+    miletus: { x: GP.miletus[0], y: GP.miletus[1], n: '밀레토스', yl: '기원전 494년 라데 해전', kind: 'battle', forces: '이오니아 반란 도시 연합 vs 페르시아 함대', cmd: '—', res: '페르시아 승 — 밀레토스 파괴', body: '이오니아 반란의 중심 도시. 기원전 494년 앞바다 라데 해전에서 패한 뒤 페르시아군이 도시를 파괴했다.', src: '헤로도토스 《역사》 6권' },
+    halicarnassus: { x: GP.halicarnassus[0], y: GP.halicarnassus[1], n: '할리카르나소스', yl: '기원전 334년 공방전', kind: 'site', body: '알렉산드로스가 오랜 공방 끝에 함락한 카리아의 도시. 역사가 헤로도토스의 고향이자 마우솔로스 무덤이 있던 곳이다.', src: '아리아노스' },
+    gordion: { x: GP.gordion[0], y: GP.gordion[1], n: '고르디온', yl: '기원전 333년', kind: 'site', body: '프리기아의 옛 수도. “고르디우스의 매듭”을 자른 알렉산드로스 이야기로 유명하다.', src: '아리아노스, 플루타르코스' },
+    tarsus: { x: GP.tarsus[0], y: GP.tarsus[1], n: '타르수스', yl: '기원전 333년', kind: 'city', body: '킬리키아의 도시. 알렉산드로스가 이수스로 가기 전 병이 나 쉬어 간 곳이다.', src: '아리아노스' },
+    tyre: { x: GP.tyre[0], y: GP.tyre[1], n: '티레', yl: '기원전 332년 7월', kind: 'battle', forces: '알렉산드로스군 vs 티레 수비대', cmd: '알렉산드로스', res: '마케도니아 승 — 7개월 공성 끝 함락', body: '섬 위에 있던 페니키아 도시 티레를 알렉산드로스가 땅을 메워 공격해 함락했다.', src: '아리아노스' },
+    gaza: { x: GP.gaza[0], y: GP.gaza[1], n: '가자', yl: '기원전 332년', kind: 'battle', forces: '알렉산드로스군 vs 가자 수비대', cmd: '알렉산드로스', res: '마케도니아 승', body: '이집트로 가는 길목의 가자를 공성전으로 함락했다.', src: '아리아노스' },
+    pelusium: { x: GP.pelusium[0], y: GP.pelusium[1], n: '펠루시움', yl: '기원전 332년', kind: 'site', body: '이집트 동쪽 관문. 페르시아 수비대가 저항 없이 항복해 알렉산드로스가 이집트에 들어갔다.', src: '아리아노스' },
+    alexandria: { x: GP.alexandria[0], y: GP.alexandria[1], n: '알렉산드리아', yl: '기원전 331년 창건', kind: 'city', body: '알렉산드로스가 나일강 어귀에 세운 도시. 뒤에 프톨레마이오스 왕조의 수도이자 헬레니즘 세계의 학문 중심지가 되었다.', src: '아리아노스, 플루타르코스' },
+    memphis: { x: GP.memphis[0], y: GP.memphis[1], n: '멤피스', yl: '기원전 332년', kind: 'city', body: '이집트 고대 왕국의 수도. 알렉산드로스는 이곳 신전에서 파라오로 인정받았다.', src: '아리아노스' },
+    siwa: { x: GP.siwa[0], y: GP.siwa[1], n: '시와 오아시스', yl: '기원전 331년', kind: 'site', body: '사막 오아시스의 암몬 신전. 알렉산드로스는 이곳에서 신탁을 받고 자기 자신을 신의 아들로 여겼다.', src: '플루타르코스' },
+    babylon: { x: GP.babylon[0], y: GP.babylon[1], n: '바빌론', yl: '기원전 331년·323년', kind: 'city', body: '기원전 331년 알렉산드로스가 무혈로 들어왔고, 기원전 323년 이곳에서 32세의 나이로 죽었다.', src: '아리아노스' },
+    susa: { x: GP.susa[0], y: GP.susa[1], n: '수사', yl: '기원전 331년', kind: 'city', body: '페르시아 제국의 겨울 수도이자 행정 중심지. 알렉산드로스가 보물을 차지했다.', src: '아리아노스' },
+    persepolis: { x: GP.persepolis[0], y: GP.persepolis[1], n: '페르세폴리스', yl: '기원전 330년', kind: 'city', body: '아케메네스 왕조의 의식 수도. 알렉산드로스가 불태워 파괴했다.', src: '아리아노스, 디오도로스' },
+    ecbatana: { x: GP.ecbatana[0], y: GP.ecbatana[1], n: '엑바타나', yl: '기원전 330년', kind: 'city', body: '메디아의 수도. 다레이오스 3세가 박트리아로 달아나기 전 머물렀다.', src: '아리아노스' },
+    bactra: { x: GP.bactra[0], y: GP.bactra[1], n: '박트라', yl: '기원전 329~327년', kind: 'city', body: '박트리아의 중심 도시. 알렉산드로스가 오랜 항전을 거쳐 장악하고 스피타메네스의 반란을 진압했다.', src: '아리아노스' },
+    taxila: { x: GP.taxila[0], y: GP.taxila[1], n: '택실라', yl: '기원전 326년', kind: 'city', body: '인더스강 상류의 도시. 알렉산드로스에게 길을 열어 주었다.', src: '아리아노스' },
+    indus: { x: GP.indus[0], y: GP.indus[1], n: '인더스강 하구', yl: '기원전 325년', kind: 'site', body: '알렉산드로스는 함대(네아르코스)를 인더스강 하구에서 페르시아만으로 보내고, 육로로 게드로시아 사막을 건넜다.', src: '아리아노스' },
+    carmania: { x: GP.carmania[0], y: GP.carmania[1], n: '카르마니아 사막', yl: '기원전 325~324년', kind: 'site', body: '게드로시아 사막을 건너온 군대가 다시 만난 곳. 많은 병사가 탈진과 굶주림으로 죽었다.', src: '아리아노스' },
+    damascus: { x: GP.damascus[0], y: GP.damascus[1], n: '다마스쿠스', yl: '기원전 64년', kind: 'city', body: '폼페이우스가 기원전 64~63년 시리아를 로마 속주로 편입했다.', src: '플루타르코스' },
+    jerusalem: { x: GP.jerusalem[0], y: GP.jerusalem[1], n: '예루살렘', yl: '기원전 63년', kind: 'city', body: '폼페이우스가 기원전 63년 예루살렘을 함락하고 유대를 로마의 영향 아래 두었다.', src: '플라비우스 요세푸스' },
+    actium: { x: GP.actium[0], y: GP.actium[1], n: '악티움', yl: '기원전 31년', kind: 'battle', forces: '옥타비아누스·아그리파 함대 vs 안토니우스·클레오파트라 함대', cmd: '아그리파(옥타비아누스) vs 안토니우스', res: '옥타비아누스 승', body: '그리스 서쪽 북서 해안의 악티움 앞바다에서 옥타비아누스의 함대가 안토니우스와 클레오파트라를 꺾었다. 이 승리로 옥타비아누스가 로마의 유일한 지배자가 되었다.', src: '플루타르코스, 디오 카시우스' }
+  },
+  kfs: [
+    { y: -1600, yl: '기원전 1600년', era: 0, view: 'aegean', t: '미노아 전성기와 미케네의 시작', x: '크레타의 미노아 궁전들이 에게 해를 누볐고, 그리스 본토에서는 미케네 궁전 문화가 열렸다. 이 무렵 테라(산토리니) 화산이 대폭발했는데, 연대는 기원전 1600년 무렵설과 기원전 1620~1500년대설 등 논쟁이 있다.', m: ['knossos', 'mycenae'] },
+    { y: -1450, yl: '기원전 1450년', era: 0, view: 'aegean', t: '미케네인, 크노소스를 차지하다', x: '크레타의 궁전들이 불타고 미케네인이 크노소스를 다스렸다. 선형문자 B로 적은 궁전 기록이 남았다.', m: ['knossos'] },
+    { y: -1250, yl: '기원전 1250년', era: 0, view: 'aegean', t: '트로이 전쟁(전설)과 미케네 전성기', x: '호메로스의 《일리아스》가 노래한 트로이 전쟁은 전설이다. 에라토스테네스는 함락을 기원전 1184년으로 계산했고, 미케네는 ‘사자 문’과 필로스 궁전의 전성기를 누렸다.', m: ['troy', 'mycenae'] },
+    { y: -1184, yl: '기원전 1184년(전설)', era: 0, view: 'aegean', t: '전설의 트로이 함락', x: '고대 연대기의 전승에 따른 함락 연대다. 트로이 유적에서는 청동기 시대의 파괴층이 실제로 발굴되었으나, 전쟁의 실재 여부와 시기는 확정되지 않았다.', m: ['troy'] },
+    { y: -1177, yl: '기원전 1177년 무렵', era: 0, view: 'aegean', t: '청동기 문명의 붕괴', x: '히타이트가 멸망하고 ‘바다 민족’이 동지중해를 휩쓸었다. 이집트 람세스 3세가 침입을 막았지만 미케네 궁전 세계도 무너졌다.', m: ['mycenae'] },
+    { y: -1100, yl: '기원전 1100년 무렵', era: 1, view: 'aegean', t: '암흑 시대', x: '궁전과 문자가 사라진 뒤 촌락 사회로 물러났다. 인구가 줄고 해외 교역도 끊겼다.', m: ['mycenae'] },
+    { y: -900, yl: '기원전 900년 무렵', era: 1, view: 'aegean', t: '폴리스의 탄생과 호메로스', x: '도시국가(폴리스)가 자리 잡고, 《일리아스》《오디세이아》가 지금의 모습으로 정리되었다.', m: ['athens', 'sparta'] },
+    { y: -776, yl: '기원전 776년(전통 연대)', era: 1, view: 'aegean', t: '첫 올림픽', x: '전승에 따르면 기원전 776년 올림피아에서 첫 올림픽이 열렸다. 실제 기원은 이보다 이르거나 다를 수 있다.', m: ['athens'] },
+    { y: -750, yl: '기원전 750년 무렵', era: 2, view: 'aegean', t: '식민지 시대', x: '그리스인들이 이탈리아 남부·시칠리아·흑해 연안에 식민시를 세웠다. 시칠리아와 남이탈리아는 ‘대그리스’라 불렸다(지도 범위 서쪽).', m: ['athens', 'sparta'] },
+    { y: -621, yl: '기원전 621년', era: 2, view: 'aegean', t: '드라콘의 법전', x: '아테네가 아르콘 드라콘에게 엄격한 성문법을 맡겼다.', m: ['athens'] },
+    { y: -594, yl: '기원전 594년', era: 2, view: 'aegean', t: '솔론의 개혁', x: '솔론이 빚을 탕감하고 시민을 재산 등급으로 나눠 참정권을 넓혔다.', m: ['athens'] },
+    { y: -508, yl: '기원전 508년', era: 2, view: 'aegean', t: '클레이스테네스의 민주정 개혁', x: '아테네에서 참주정이 끝나고 시민 총회의 권한이 커졌다.', m: ['athens'] },
+    { y: -546, yl: '기원전 546년', era: 3, view: 'aegean', t: '키루스 2세, 리디아 정복', x: '페르시아 아케메네스 왕조가 리디아를 정복하고 이오니아의 그리스 도시들을 지배 아래 두었다.', m: ['sardis'] },
+    { y: -522, yl: '기원전 522년', era: 3, view: 'aegean', t: '다레이오스 1세 즉위', x: '다레이오스 1세가 왕도를 정비하고 도로·역참 제도를 갖추었다.', m: ['sardis'] },
+    { y: -513, yl: '기원전 513년', era: 3, view: 'aegean', t: '다레이오스의 스키타이 원정', x: '다레이오스 1세가 스키타이를 원정했으나 큰 소득 없이 돌아왔다.', m: ['sardis'] },
+    { y: -499, yl: '기원전 499년', era: 3, view: 'aegean', t: '이오니아 반란', x: '밀레토스를 중심으로 이오니아 도시들이 페르시아에 반란을 일으켰다. 아테네가 배 20척을 보냈다.', m: ['miletus', 'sardis'] },
+    { y: -494, yl: '기원전 494년', era: 3, view: 'aegean', t: '라데 해전 — 이오니아 반란 진압', x: '페르시아 함대가 밀레토스 앞바다 라데에서 이오니아 함대를 격파하고 밀레토스를 파괴했다.', m: ['miletus'] },
+    { y: -492, yl: '기원전 492년', era: 4, view: 'aegean', t: '마르도니오스의 1차 원정 — 아토스 곶에서 좌초', x: '마르도니오스의 원정군은 트라키아를 지나 마케도니아를 복속시켰으나, 아토스 곶에서 폭풍으로 큰 손실을 입고 돌아갔다.', m: ['sardis'] },
+    { y: -490, yl: '기원전 490년 9월(추정)', era: 4, view: 'central', t: '마라톤 전투 — 다티스·아르타페르네스 원정', x: '다레이오스 1세가 보낸 다티스와 아르타페르네스의 원정군이 낙소스·에레트리아를 함락하고 아티카의 마라톤 평원에 상륙했다. 아테네와 플라타이아이 연합군이 밀티아데스의 지휘로 좌우익을 두껍게 한 진형으로 페르시아군을 꺾었다.', m: ['marathon', 'eretria'], r: ['datis'] },
+    { y: -480, yl: '기원전 480년 8~9월', era: 4, view: 'central', t: '테르모필레와 살라미스', x: '크세르크세스 1세가 대군으로 그리스를 침공했다. 레오니다스의 그리스 연합군이 테르모필레 협곡을 사흘간 막다가 배신자 에피알테스가 알려 준 산길로 포위되어 전멸했다. 그러나 테미스토클레스의 작전으로 페르시아 함대를 살라미스의 좁은 해협으로 끌어들여 격파했다.', m: ['thermopylae', 'artemision', 'salamis', 'athens'], r: ['xerxes'] },
+    { y: -479, yl: '기원전 479년 8월', era: 4, view: 'central', t: '플라타이아이와 미칼레', x: '스파르타 섭정 파우사니아스가 플라타이아이에서 마르도니오스의 페르시아 지상군을 꺾었고, 같은 달 미칼레에서 그리스 연합군이 페르시아군을 무찔렀다. 페르시아 전쟁이 사실상 끝났다.', m: ['plataea', 'mycale'], r: ['xerxes', 'datis'] },
+    { y: -477, yl: '기원전 477년', era: 5, view: 'aegean', t: '델로스 동맹', x: '아테네를 중심으로 에게 해 도시들이 페르시아에 대항할 동맹을 맺었다.', m: ['delos', 'athens'] },
+    { y: -447, yl: '기원전 447년', era: 5, view: 'aegean', t: '파르테논 건설 시작', x: '페리클레스 시기에 아크로폴리스에 파르테논이 세워졌다(기원전 447~432년).', m: ['athens'] },
+    { y: -431, yl: '기원전 431년', era: 5, view: 'aegean', t: '펠로폰네소스 전쟁 직전', x: '아테네 중심의 델로스 동맹과 스파르타 중심의 펠로폰네소스 동맹이 충돌했다.', m: ['athens', 'sparta', 'corinth'] },
+    { y: -431.1, yl: '기원전 431년', era: 6, view: 'aegean', t: '펠로폰네소스 전쟁 발발', x: '아테네와 스파르타의 전쟁이 시작되어 27년간 이어졌다. 페리클레스의 전략으로 아테네는 성벽 안에 틀어박혔다.', m: ['athens', 'sparta'] },
+    { y: -415, yl: '기원전 415년', era: 6, view: 'aegean', t: '아테네의 시칠리아 원정', x: '아테네는 시칠리아의 시라쿠사 원정을 시작했으나 원정군이 거의 전멸했다. 시칠리아는 이 지도 범위 밖(서쪽)에 있다.', m: ['athens'] },
+    { y: -405, yl: '기원전 405년', era: 6, view: 'aegean', t: '아이곱포타미 해전', x: '스파르타 함대가 헬레스폰토스의 아이곱포타미에서 아테네 함대를 격파했다.', m: ['athens'] },
+    { y: -404, yl: '기원전 404년', era: 6, view: 'aegean', t: '아테네 항복 — 전쟁 종결', x: '아테네가 항복하고 스파르타가 그리스의 패자가 되었다.', m: ['athens', 'sparta'] },
+    { y: -395, yl: '기원전 395년', era: 7, view: 'aegean', t: '코린토스 전쟁', x: '스파르타에 맞서 아테네·테베·코린토스가 연합했고 페르시아도 개입했다.', m: ['athens', 'sparta', 'corinth'] },
+    { y: -371, yl: '기원전 371년', era: 7, view: 'aegean', t: '레욱트라 전투 — 테베의 승리', x: '에파미논다스의 테베군이 스파르타군을 꺾고 테베가 패권을 잡았다.', m: ['sparta', 'thebes'] },
+    { y: -362, yl: '기원전 362년', era: 7, view: 'aegean', t: '만티네이아 전투', x: '테베가 스파르타·아테네 연합을 이겼으나 에파미논다스가 전사했다.', m: ['sparta', 'thebes'] },
+    { y: -359, yl: '기원전 359년', era: 8, view: 'aegean', t: '필리포스 2세 즉위', x: '마케도니아의 필리포스 2세가 긴 창을 쓰는 밀집 보병대를 만들고 나라를 강국으로 키웠다.', m: ['pella'] },
+    { y: -338, yl: '기원전 338년', era: 8, view: 'aegean', t: '카이로네이아 전투', x: '필리포스 2세가 아테네·테베 연합군을 꺾고 그리스 전역의 패권을 잡았다. 알렉산드로스가 기병대를 이끌고 승리에 기여했다.', m: ['pella', 'thebes', 'athens'] },
+    { y: -336, yl: '기원전 336년', era: 8, view: 'aegean', t: '필리포스 암살, 알렉산드로스 즉위', x: '필리포스 2세가 암살되고 20세의 알렉산드로스가 왕위에 올랐다.', m: ['pella'] },
+    { y: -334, yl: '기원전 334년', era: 9, view: 'full', t: '그라니코스 전투 — 아시아 상륙', x: '알렉산드로스가 헬레스폰토스를 건너 그라니코스 강에서 페르시아군을 꺾었다.', m: ['granicus', 'pella', 'sardis'], r: ['alex'] },
+    { y: -333, yl: '기원전 333년 11월', era: 9, view: 'full', t: '이수스 전투', x: '알렉산드로스가 이수스에서 다레이오스 3세의 대군을 꺾었다. 다레이오스는 가족을 남기고 달아났다.', m: ['issus', 'tarsus'], r: ['alex'] },
+    { y: -332, yl: '기원전 332년', era: 9, view: 'full', t: '티레·가자 공방전과 이집트 진입', x: '알렉산드로스는 섬 도시 티레를 7개월 공방 끝에 함락하고 가자를 거쳐 이집트에 들어갔다. 이집트는 그를 파라오로 받아들였다.', m: ['tyre', 'gaza', 'pelusium'], r: ['alex'] },
+    { y: -331, yl: '기원전 331년', era: 9, view: 'full', t: '가우가멜라 전투와 알렉산드리아 창건', x: '알렉산드로스는 알렉산드리아를 세우고(기원전 331년), 메소포타미아 북부 가우가멜라에서 다시 다레이오스 3세를 꺾었다.', m: ['alexandria', 'gaugamela', 'memphis'], r: ['alex'] },
+    { y: -330, yl: '기원전 330년', era: 9, view: 'full', t: '페르세폴리스 함락, 다레이오스 3세 피살', x: '알렉산드로스는 바빌론·수사를 거쳐 페르세폴리스에 들어갔다. 도망치던 다레이오스 3세는 박트리아 총독 베수스에게 살해되었다.', m: ['babylon', 'susa', 'persepolis', 'ecbatana'], r: ['alex'] },
+    { y: -326, yl: '기원전 326년', era: 9, view: 'full', t: '히다스페스 전투 — 인도 원정의 끝', x: '알렉산드로스는 인더스강 유역에서 포로스 왕과 싸워 이겼으나, 지친 군대가 더 나아가기를 거부해 돌아섰다.', m: ['taxila', 'hydaspes', 'bactra'], r: ['alex'] },
+    { y: -323, yl: '기원전 323년 6월 11일(전승)', era: 9, view: 'full', t: '알렉산드로스, 바빌론에서 사망', x: '게드로시아 사막을 거쳐 돌아온 알렉산드로스는 바빌론에서 32세의 나이로 죽었다. 제국은 후계자들의 싸움에 놓였다.', m: ['babylon', 'indus', 'carmania'], r: ['alex'] },
+    { y: -321, yl: '기원전 321년', era: 10, view: 'full', t: '트리파라디소스 약정', x: '후계자 전쟁이 이어지며 제국은 마케도니아·시리아·이집트 등으로 나뉘어 갔다. 안티파트로스가 섭정이 되었다.', m: ['babylon'] },
+    { y: -301, yl: '기원전 301년', era: 10, view: 'full', t: '입소스 전투', x: '셀레우코스와 리시마코스 연합이 안티고노스 1세를 꺾었다. 이로써 헬레니즘 왕국의 틀이 잡혔다.', m: ['gordion'] },
+    { y: -281, yl: '기원전 281년', era: 10, view: 'full', t: '코루페디온 전투', x: '셀레우코스 1세가 리시마코스를 꺾었으나 곧 암살되었다. 헬레니즘 왕국들이 굳어졌다.', m: ['sardis'] },
+    { y: -168, yl: '기원전 168년', era: 11, view: 'aegean', t: '피드나 전투 — 마케도니아 왕국 멸망', x: '로마가 피드나에서 마케도니아를 꺾고 왕국을 멸망시켰다.', m: ['pella'] },
+    { y: -146, yl: '기원전 146년', era: 11, view: 'aegean', t: '코린토스 파괴 — 그리스 정복', x: '로마는 마케도니아·그리스를 정복하고 코린토스를 파괴했다. 같은 해 카르타고도 멸망했다.', m: ['corinth', 'athens'] },
+    { y: -133, yl: '기원전 133년', era: 12, view: 'aegean', t: '페르가몬 유증 — 아시아 속주', x: '페르가몬의 아탈로스 3세가 로마에 나라를 넘기면서 로마는 소아시아 서부에 발을 붙였다.', m: ['ephesus', 'gordion'] },
+    { y: -88, yl: '기원전 88년', era: 12, view: 'aegean', t: '미트리다테스 전쟁과 술라', x: '폰투스의 미트리다테스 6세가 아시아를 침공했고, 로마의 술라가 그리스를 거쳐 동방으로 진격했다.', m: ['athens', 'ephesus'] },
+    { y: -63, yl: '기원전 63년', era: 12, view: 'full', t: '폼페이우스의 동방 정리', x: '폼페이우스가 셀레우코스 왕조를 끝내고 시리아·유대를 로마에 편입했다.', m: ['damascus', 'jerusalem'] },
+    { y: -31, yl: '기원전 31년 9월', era: 12, view: 'aegean', t: '악티움 해전', x: '옥타비아누스의 함대가 안토니우스와 클레오파트라를 악티움에서 꺾었다.', m: ['actium'] },
+    { y: -30, yl: '기원전 30년', era: 12, view: 'full', t: '클레오파트라 7세 자살 — 헬레니즘의 끝', x: '옥타비아누스가 알렉산드리아를 함락하고 클레오파트라 7세가 자살하면서 마지막 헬레니즘 왕국인 이집트가 로마의 속주가 되었다.', m: ['alexandria'] }
+  ],
+  notes: [
+    '페르시아 전쟁의 병력·함선 수는 헤로도토스 등 고대 사료에 따른 값이며, 현대 연구에 따라 차이가 크다.',
+    '테르모필레의 “300명”은 스파르타 정예의 수이고, 전체 그리스 연합군은 약 7천 명이었다는 기록이 있다.',
+    '트로이 전쟁은 전설이다. 트로이 유적과 파괴층은 실재하지만 전쟁의 실재 여부와 시기는 학술적 논쟁이 있다.',
+    '테라(산토리니) 화산 폭발 연대는 기원전 1600년 무렵설과 기원전 1620~1500년대설 등 논쟁이 있다.',
+    '알렉산드로스의 원정 경로는 요약한 개략선이며 실제 행군로와 다를 수 있다.',
+    '원본 지도에 잘못 적혀 있던 페르시아 사령관 이름을 표준 표기 「아르타페르네스」(Artaphernes)로 바로잡았다.',
+    '지도 위 해안선·경계는 위치를 이해하기 위한 개략 도식이다.'
+  ]
+};
+
+/* ── 탭4. 로마 영토 확장 심화 아틀라스 ── */
+const RP = Object.assign({}, RGEO.places, {
+  philippi: [465, 224], edessa260: [662, 278], palmyra: [655, 314], nicomedia: [541, 227],
+  adrianople: [496, 214], catalaunum: [194, 114], hadrianwall: [102, 28], veii: [301, 209]
+});
+const ROME = {
+  title: '로마 영토 확장 심화 아틀라스',
+  subtitle: '기원전 753년 건국 전설부터 서기 476년 서로마 멸망까지 — 지중해 지도 위에서 영토 확장 단계와 핵심 전투를 따라갑니다.',
+  views: { med: [0, 0, 760, 460], italy: [228, 128, 185, 185], east: [430, 120, 330, 300], west: [0, 30, 420, 330] },
+  generals: [
+    { id: 'scipio', name: '스키피오', ys: [-202] },
+    { id: 'marius', name: '마리우스', ys: [-102] },
+    { id: 'sulla', name: '술라', ys: [-82] },
+    { id: 'caesar', name: '카이사르', ys: [-58, -52, -49, -48, -44] },
+    { id: 'augustus', name: '아우구스투스', ys: [-31, -30, -27, 9] },
+    { id: 'trajan', name: '트라야누스', ys: [101, 117] }
+  ],
+  eras: [
+    { name: '건국과 왕정', range: '기원전 753년 – 기원전 509년', view: 'italy',
+      summary: '테베레 강가 언덕 위의 작은 마을에서 시작해 일곱 왕이 다스렸다. 북쪽의 에트루리아 문명에게서 도시 건설과 종교를 배웠다.' },
+    { name: '공화정과 라티움', range: '기원전 509년 – 기원전 343년', view: 'italy',
+      summary: '왕정을 몰아내고 집정관을 뽑는 공화정이 시작되었다. 갈리아인의 로마 약탈(BC 390)을 겪으며 라티움을 굳게 지켰다.' },
+    { name: '이탈리아 통일', range: '기원전 343년 – 기원전 264년', view: 'italy',
+      summary: '삼니움·라티움 도시들과 싸우고 피로스 왕을 물리쳐 이탈리아 반도를 통일했다. 아피아 가도가 깔렸다.' },
+    { name: '포에니 전쟁', range: '기원전 264년 – 기원전 146년', view: 'med',
+      summary: '카르타고와 세 차례 전쟁을 벌였다. 한니발의 알프스 횡단과 칸나이의 참패를 겪고도 스키피오가 자마에서 이겼으며, 기원전 146년 카르타고를 파괴했다.' },
+    { name: '지중해의 패자', range: '기원전 146년 – 기원전 133년', view: 'med',
+      summary: '카르타고와 코린토스를 꺾은 로마가 지중해의 지배자가 되었다. 페르가몬 유증으로 아시아 속주가 생겼다.' },
+    { name: '공화정 말기와 폼페이우스', range: '기원전 133년 – 기원전 59년', view: 'med',
+      summary: '마리우스·술라의 내전과 스파르타쿠스의 반란을 거쳤다. 폼페이우스가 동방을 정리했다.' },
+    { name: '카이사르의 갈리아 전쟁', range: '기원전 58년 – 기원전 50년', view: 'med',
+      summary: '카이사르가 갈리아를 정복하고 라인강을 건넜다. 베르킹게토릭스의 반란을 알레시아에서 꺾었다.' },
+    { name: '카이사르의 내전', range: '기원전 49년 – 기원전 44년', view: 'med',
+      summary: '루비콘을 건넌 카이사르가 폼페이우스를 파르살루스에서 꺾고 독재관이 되었다. 기원전 44년 암살되었다.' },
+    { name: '안토니우스와 옥타비아누스', range: '기원전 44년 – 기원전 27년', view: 'med',
+      summary: '제2차 삼두정치 뒤 옥타비아누스가 악티움(BC 31)에서 안토니우스와 클레오파트라를 꺾고 이집트를 합병했다.' },
+    { name: '아우구스투스·드루수스·티베리우스', range: '기원전 27년 – 서기 14년', view: 'med',
+      summary: '아우구스투스의 원수정이 시작되었다. 알프스·다뉴브 방면을 넓혔으나 서기 9년 테우토부르크 숲에서 게르만에 패했다.' },
+    { name: '제국의 전성기', range: '서기 14년 – 서기 180년', view: 'med',
+      summary: '브리타니아 정복(43), 예루살렘 함락(70), 트라야누스의 다키아·메소포타미아 원정(101~117)으로 영토가 가장 넓어졌다.' },
+    { name: '수비와 위기의 3세기', range: '서기 180년 – 서기 284년', view: 'med',
+      summary: '군인 황제들이 잇따랐고, 발레리아누스가 포로가 되는 등 위기가 이어졌다. 아우렐리아누스가 다키아를 포기하고 방벽을 쌓았다.' },
+    { name: '재통합과 분열', range: '서기 284년 – 서기 395년', view: 'med',
+      summary: '디오클레티아누스의 4두정치, 콘스탄티누스의 밀라노 칙령(313)과 콘스탄티노폴리스 천도(330), 테오도시우스 사후 동서 분할(395).' },
+    { name: '서로마의 몰락', range: '서기 395년 – 서기 476년', view: 'med',
+      summary: '반달·서고트 등 게르만 부족이 서로마로 들어왔다. 410년 로마 약탈, 455년 반달의 약탈을 거쳐 476년 서로마의 마지막 황제가 폐위되었다.' }
+  ],
+  markers: {
+    rome: { x: RP.rome[0], y: RP.rome[1], n: '로마', yl: '기원전 753년(전설)~', kind: 'city', body: '테베레 강가 팔라티누스 언덕의 도시. 전설의 건국 연대는 기원전 753년이며, 고고학으로는 기원전 8세기 무렵 마을 흔적이 확인된다.', src: '리비우스 《로마사》 1권, 고고학 자료' },
+    veii: { x: RP.veii[0], y: RP.veii[1], n: '베이', yl: '기원전 396년', kind: 'site', body: '로마 북쪽의 에트루리아 도시. 10년 공성 끝에 기원전 396년 로마가 함락했다.', src: '리비우스 《로마사》 5권' },
+    capua: { x: RP.capua[0], y: RP.capua[1], n: '카푸아', yl: '기원전 4세기', kind: 'city', body: '캄파니아의 중심 도시. 아피아 가도가 이곳을 지나 뻗었다.', src: '리비우스' },
+    tarentum: { x: RP.tarentum[0], y: RP.tarentum[1], n: '타렌툼', yl: '기원전 272년', kind: 'city', body: '남이탈리아의 그리스 도시. 피로스 왕을 불러들였으나 기원전 272년 로마에 함락되었다.', src: '플루타르코스 《피로스전》' },
+    messana: { x: RP.messana[0], y: RP.messana[1], n: '메시나', yl: '기원전 264년', kind: 'city', body: '시칠리아 동쪽 끝 도시. 이곳을 두고 로마와 카르타고가 제1차 포에니 전쟁을 시작했다.', src: '폴리비오스' },
+    aegates: { x: RP.aegates[0], y: RP.aegates[1], n: '아이갸테스 제도', yl: '기원전 241년 3월', kind: 'battle', nx: 5, ny: 9, below: true, forces: '로마 함대(가이우스 루타티우스 카툴루스) vs 카르타고 함대', cmd: '루타티우스 카툴루스(로마)', res: '로마 승 — 제1차 포에니 전쟁 종결', body: '기원전 241년 시칠리아 서쪽 아이갸테스 섬 앞바다에서 로마 함대가 카르타고 함대를 꺾었다. 카르타고는 시칠리아를 넘겼다.', src: '폴리비오스 《역사》 1권' },
+    lilybaeum: { x: RP.lilybaeum[0], y: RP.lilybaeum[1], n: '릴리바이움', yl: '기원전 250년 공성전', kind: 'site', nx: -8, ny: -4, body: '시칠리아 서쪽의 카르타고 요새. 로마가 오래 포위했으나 끝내 함락하지 못했다.', src: '폴리비오스' },
+    saguntum: { x: RP.saguntum[0], y: RP.saguntum[1], n: '사군툼', yl: '기원전 219년', kind: 'site', body: '로마의 동맹 도시. 한니발이 함락하고 8개월을 버티다 무너졌다.', src: '리비우스 《로마사》 21권' },
+    cannae: { x: RP.cannae[0], y: RP.cannae[1], n: '칸나이', yl: '기원전 216년 8월 2일(전통)', kind: 'battle', forces: '로마군 약 5만~8만(연구별 차이) / 한니발군 약 5만', cmd: '가이우스 테렌티우스 바로·루키우스 아이밀리우스 파울루스 vs 한니발', res: '카르타고 대승', body: '한니발은 중앙을 볼록하게 내밀고 양익에 정예를 둬 로마군을 포위 섬멸했다. 리비우스는 로마군 전사자를 4만~5만 명으로 적었다(수치는 사료별 차이).', src: '리비우스 《로마사》 22권, 폴리비오스 3권' },
+    zama: { x: RP.zama[0], y: RP.zama[1], n: '자마', yl: '기원전 202년', kind: 'battle', forces: '로마·누미디아 연합 vs 카르타고군', cmd: '스키피오 아프리카누스 vs 한니발', res: '로마 승 — 제2차 포에니 전쟁 종결', body: '스키피오가 북아프리카 자마에서 한니발을 꺾었다. 카르타고는 막대한 배상과 함대 축소를 받아들였다.', src: '리비우스 《로마사》 30권' },
+    carthage: { x: RP.carthage[0], y: RP.carthage[1], n: '카르타고', yl: '기원전 146년 / 서기 439년', kind: 'city', body: '지중해 서부의 패권을 다투던 카르타고. 기원전 146년 제3차 포에니 전쟁에서 스키피오 아이밀리아누스가 파괴했다. 뒤에 로마의 아프리카 속주 수도가 되었고, 서기 439년 반달족이 점령했다.', src: '리비우스, 아피아노스' },
+    alesia: { x: RP.alesia[0], y: RP.alesia[1], n: '알레시아', yl: '기원전 52년 9월', kind: 'battle', forces: '로마군 약 5만(추정) vs 갈리아 수비대와 구원군', cmd: '카이사르 vs 베르킹게토릭스', res: '로마 승 — 갈리아 정복 완성', body: '카이사르는 도시 주위에 안쪽과 바깥쪽의 이중 포위벽을 쌓아 구원군까지 막아냈다. 베르킹게토릭스가 항복했다.', src: '카이사르 《갈리아 전기》 7권' },
+    rubicon: { x: RP.rubicon[0], y: RP.rubicon[1], n: '루비콘 강', yl: '기원전 49년 1월', kind: 'site', body: '속주와 이탈리아의 경계. 카이사르가 이 강을 건너 내전을 일으켰다.', src: '플루타르코스 《카이사르전》' },
+    pharsalus: { x: RP.pharsalus[0], y: RP.pharsalus[1], n: '파르살루스', yl: '기원전 48년 8월 9일', kind: 'battle', forces: '카이사르군 약 2만~3만 vs 폼페이우스군 약 4만~5만(사료별 차이)', cmd: '카이사르 vs 폼페이우스', res: '카이사르 승', body: '카이사르가 파르살루스에서 폼페이우스의 대군을 꺾었다. 폼페이우스는 이집트로 달아났다가 암살되었다.', src: '플루타르코스 《카이사르전》' },
+    alexandria: { x: RP.alexandria[0], y: RP.alexandria[1], n: '알렉산드리아', yl: '기원전 47년·30년', kind: 'city', body: '카이사르가 클레오파트라를 왕위에 올린 곳. 기원전 30년 옥타비아누스가 함락하고 이집트는 로마의 속주가 되었다.', src: '플루타르코스' },
+    thapsus: { x: RP.thapsus[0], y: RP.thapsus[1], n: '탑수스', yl: '기원전 46년 4월', kind: 'battle', forces: '카이사르군 vs 폼페이우스파(메텔루스 스키피오)', cmd: '카이사르 vs 퀸투스 카이킬리우스 메텔루스 피우스 스키피오', res: '카이사르 승', body: '북아프리카 탑수스에서 카이사르가 폼페이우스파를 꺾었다.', src: '플루타르코스' },
+    philippi: { x: RP.philippi[0], y: RP.philippi[1], n: '필리피', yl: '기원전 42년', kind: 'battle', forces: '옥타비아누스·안토니우스군 vs 브루투스·카시우스군', cmd: '옥타비아누스·안토니우스 vs 브루투스·카시우스', res: '제2차 삼두정치 승', body: '카이사르 암살범 브루투스와 카시우스가 필리피에서 패해 스스로 목숨을 끊었다.', src: '플루타르코스 《브루투스전》' },
+    actium: { x: RP.actium[0], y: RP.actium[1], n: '악티움', yl: '기원전 31년 9월 2일', kind: 'battle', forces: '옥타비아누스·아그리파 함대 vs 안토니우스·클레오파트라 함대', cmd: '아그리파(옥타비아누스) vs 안토니우스', res: '옥타비아누스 승', body: '그리스 서해안 악티움 앞바다에서 옥타비아누스의 함대가 안토니우스를 꺾었다. 옥타비아누스가 로마의 유일한 지배자가 되었다.', src: '플루타르코스 《안토니우스전》' },
+    teutoburg: { x: RP.teutoburg[0], y: RP.teutoburg[1], n: '테우토부르크 숲', yl: '서기 9년 가을', kind: 'battle', forces: '로마 3개 군단 약 1만 5천~2만 vs 게르만 연합', cmd: '푸블리우스 퀸틸리우스 바루스 vs 아르미니우스', res: '게르만 대승 — 로마 라인강 동쪽 포기', body: '로마 군단이 숲길에서 매복을 당해 궤멸했다. 로마는 라인강을 국경으로 삼았다.', src: '타키투스 《연대기》 1권, 카시우스 디오' },
+    londinium: { x: RP.londinium[0], y: RP.londinium[1], n: '런디니움(런던)', yl: '서기 43년', kind: 'city', body: '클라우디우스 황제 때 로마가 브리타니아 남부를 정복하고 세운 도시.', src: '타키투스 《농업지》' },
+    jerusalem: { x: RP.jerusalem[0], y: RP.jerusalem[1], n: '예루살렘', yl: '서기 70년', kind: 'battle', forces: '로마군(티투스) vs 유대 반란군', cmd: '티투스(로마)', res: '로마 승 — 성전 파괴', body: '서기 70년 티투스가 예루살렘을 함락하고 성전을 불태웠다.', src: '요세푸스 《유대전쟁사》' },
+    sarmizegetusa: { x: RP.sarmizegetusa[0], y: RP.sarmizegetusa[1], n: '사르미제게투사', yl: '서기 101~106년', kind: 'city', body: '다키아의 수도. 트라야누스가 두 차례 전쟁 끝에 정복하고 다키아를 속주로 만들었다.', src: '카시우스 디오 《로마사》' },
+    ctesiphon: { x: RP.ctesiphon[0], y: RP.ctesiphon[1], n: '크테시폰', yl: '서기 115~116년', kind: 'city', body: '파르티아의 수도. 트라야누스가 함락했으나 그의 사후 로마는 메소포타미아에서 물러났다.', src: '카시우스 디오' },
+    edessa260: { x: RP.edessa260[0], y: RP.edessa260[1], n: '에데사 (발레리아누스 포로)', yl: '서기 260년', kind: 'battle', forces: '로마군(발레리아누스) vs 사산 페르시아군(샤푸르 1세)', cmd: '발레리아누스 vs 샤푸르 1세', res: '페르시아 대승 — 황제 포로', body: '발레리아누스 황제가 사산 페르시아에 포로로 잡힌 큰 수치였다.', src: '역사 기록' },
+    palmyra: { x: RP.palmyra[0], y: RP.palmyra[1], n: '팔미라', yl: '서기 272~273년', kind: 'city', body: '시리아 사막의 오아시스 도시. 여왕 제노비아가 동방을 장악했으나 아우렐리아누스가 서기 272~273년에 진압했다.', src: '히스토리아 아우구스타' },
+    nicomedia: { x: RP.nicomedia[0], y: RP.nicomedia[1], n: '니코메디아', yl: '서기 293년', kind: 'city', body: '4두정치 때 디오클레티아누스가 동방의수를 둔 도시.', src: '락탄티우스' },
+    milvian: { x: RP.milvian[0], y: RP.milvian[1], n: '밀비우스 다리', yl: '서기 312년 10월 28일', kind: 'battle', forces: '콘스탄티누스군 vs 막센티우스군', cmd: '콘스탄티누스 vs 막센티우스', res: '콘스탄티누스 승', body: '밀비우스 다리 북쪽에서 콘스탄티누스가 막센티우스를 꺾었다. 막센티우스는 테베레 강에 빠져 죽었다.', src: '에우세비우스, 락탄티우스' },
+    milan: { x: RP.milan[0], y: RP.milan[1], n: '밀라노', yl: '서기 313년', kind: 'city', body: '밀라노 칙령으로 기독교가 관용되었다.', src: '락탄티우스' },
+    adrianople: { x: RP.adrianople[0], y: RP.adrianople[1], n: '아드리아노폴리스', yl: '서기 378년 8월 9일', kind: 'battle', forces: '동로마군 vs 고트 반란군', cmd: '발렌스 황제 vs 프리티게르니', res: '고트 승 — 황제 전사', body: '고트 전사들이 발렌스 황제를 포함한 동로마군을 꺾었다.', src: '암미아누스 마르켈리누스' },
+    constantinople: { x: RP.constantinople[0], y: RP.constantinople[1], n: '콘스탄티노폴리스', yl: '서기 330년 천도', kind: 'city', body: '콘스탄티누스가 비잔티움을 고쳐 새 수도로 삼았다. 서기 395년 이후 동로마의 수도가 되었다.', src: '동시대 기록' },
+    catalaunum: { x: RP.catalaunum[0], y: RP.catalaunum[1], n: '카탈라우눔 평원', yl: '서기 451년', kind: 'battle', forces: '로마·서고트 연합(아에티우스) vs 훈족(아틸라)', cmd: '아에티우스 vs 아틸라', res: '연합군 승 — 훈족의 서진 저지', body: '갈리아 동북부에서 로마·서고트 연합군이 아틸라의 훈족을 막았다.', src: '요르다네스' },
+    rome410: { x: RP.rome[0], y: RP.rome[1], n: '로마 약탈(410)', yl: '서기 410년 8월', kind: 'battle', forces: '알라리크의 서고트군 vs 로마', cmd: '알라리크', res: '서고트의 로마 약탈', body: '서고트 왕 알라리크가 로마를 약탈했다. 800년 만에 외적에게 로마가 함락된 사건이다.', src: '아우구스티누스, 요르다네스' },
+    rome455: { x: RP.rome[0], y: RP.rome[1], n: '반달의 로마 약탈(455)', yl: '서기 455년 6월', kind: 'battle', forces: '반달군(가이세리크) vs 로마', cmd: '가이세리크', res: '반달의 로마 약탈', body: '반달 왕 가이세리크가 로마를 약탈했다.', src: '요르다네스' }
+  },
+  kfs: [
+    { y: -753, yl: '기원전 753년', era: 0, view: 'italy', t: '로물루스의 건국(전설)', x: '로마인들은 로물루스가 팔라티누스 언덕에 로마를 세웠다고 전했다. 고고학으로는 기원전 8세기 무렵 팔라티누스 언덕에 마을이 있었다는 흔적이 확인된다. 건국 연대 자체는 전설이다.', m: ['rome'], e: ['latium0'] },
+    { y: -616, yl: '기원전 616년', era: 0, view: 'italy', t: '에트루리아 왕조', x: '타르퀴니우스 왕조가 로마를 다스리며 포룸과 하수도(클로아카 막시마)를 만들었다.', m: ['rome'], e: ['latium0'] },
+    { y: -509, yl: '기원전 509년', era: 0, view: 'italy', t: '왕정 몰락, 공화정 수립', x: '마지막 왕 타르퀴니우스 수페르부스가 추방되고 두 집정관을 뽑는 공화정이 시작되었다. 전설에 따르면 원인은 루크레티아 사건이었다.', m: ['rome'], e: ['latium0'] },
+    { y: -496, yl: '기원전 496년', era: 1, view: 'italy', t: '레기루스 호수 전투(전설)', x: '로마와 라티움 도시 연합의 전설적 전투다. 로마가 이겨 라티움의 맹주가 되었다고 전한다.', m: ['rome'], e: ['latium'] },
+    { y: -396, yl: '기원전 396년', era: 1, view: 'italy', t: '베이 점령', x: '로마는 10년 공성 끝에 에트루리아 도시 베이를 함락했다.', m: ['veii'], e: ['latium'] },
+    { y: -390, yl: '기원전 390년', era: 1, view: 'italy', t: '갈리아인의 로마 약탈', x: '브레누스가 이끄는 갈리아인이 알리아 강에서 로마군을 꺾고 로마에 들어가 약탈했다. 로마는 몸값을 내고 물러나게 했다.', m: ['rome'], e: ['latium'] },
+    { y: -340, yl: '기원전 340년', era: 2, view: 'italy', t: '라티움 전쟁', x: '라티움 도시들이 로마에 반란했으나 로마가 이겨 라티움을 장악했다.', m: ['rome'], e: ['latium', 'campania'] },
+    { y: -321, yl: '기원전 321년', era: 2, view: 'italy', t: '카우디움 굴욕', x: '로마군이 삼니움의 카우디움 협곡에서 포위되어 굴욕적인 조건으로 물러났다.', m: ['capua'], e: ['latium', 'campania'] },
+    { y: -312, yl: '기원전 312년', era: 2, view: 'italy', t: '아피아 가도 착공', x: '감시관 아피우스 클라우디우스가 로마에서 카푸아로 가는 첫 군사 가도를 냈다.', m: ['rome', 'capua'], e: ['latium', 'campania'] },
+    { y: -295, yl: '기원전 295년', era: 2, view: 'italy', t: '센티눔 전투', x: '로마가 갈리아·삼니움·에트루리아 연합을 꺾고 중부 이탈리아를 장악했다.', m: ['rome'], e: ['latium', 'campania', 'samnium'] },
+    { y: -280, yl: '기원전 280년', era: 2, view: 'italy', t: '피로스 전쟁 — 헤라클레아', x: '에페이로스 왕 피로스가 남이탈리아 그리스 도시를 도우러 와 로마군을 이겼으나 손실이 컸다.', m: ['tarentum'], e: ['latium', 'campania', 'samnium'] },
+    { y: -272, yl: '기원전 272년', era: 2, view: 'italy', t: '타렌툼 함락 — 이탈리아 반도 통일', x: '로마는 피로스를 물리치고 기원전 272년 타렌툼을 차지해 이탈리아 반도 남부까지 손에 넣었다.', m: ['tarentum'], e: ['italy'] },
+    { y: -264, yl: '기원전 264년', era: 2, view: 'italy', t: '제1차 포에니 전쟁 발발', x: '시칠리아의 메시나를 두고 로마와 카르타고가 싸우기 시작했다.', m: ['messana'], e: ['italy'] },
+    { y: -241, yl: '기원전 241년', era: 3, view: 'med', t: '아이갸테스 해전 — 시칠리아 확보', x: '로마 함대가 시칠리아 서쪽 아이갸테스 앞바다에서 카르타고를 꺾고 시칠리아를 차지했다.', m: ['aegates', 'lilybaeum'], e: ['italy', 'sicily', 'sardinia'] },
+    { y: -218, yl: '기원전 218년', era: 3, view: 'med', t: '한니발, 알프스를 넘다', x: '한니발은 스페인에서 갈리아를 거쳐 코끼리와 함께 알프스를 넘어 이탈리아로 들어왔다.', m: ['saguntum'], e: ['italy', 'sicily', 'sardinia', 'spain_east'] },
+    { y: -216, yl: '기원전 216년 8월', era: 3, view: 'med', t: '칸나이 전투', x: '한니발은 칸나이에서 로마군을 포위 섬멸했다. 로마는 하루에 수만 명이 전사한 대패를 당했다(수치는 사료별 차이).', m: ['cannae'], e: ['italy', 'sicily', 'sardinia', 'spain_east'] },
+    { y: -202, yl: '기원전 202년', era: 3, view: 'med', t: '자마 전투 — 스키피오의 승리', x: '스키피오 아프리카누스가 북아프리카 자마에서 한니발을 꺾었다. 제2차 포에니 전쟁이 끝났다.', m: ['zama'], e: ['italy', 'sicily', 'sardinia', 'spain_east', 'spain_south'] },
+    { y: -146, yl: '기원전 146년', era: 3, view: 'med', t: '카르타고 멸망·코린토스 파괴', x: '스키피오 아이밀리아누스가 3년간의 포위 끝에 카르타고를 파괴했고, 같은 해 로마는 코린토스도 파괴해 그리스 지배를 굳혔다.', m: ['carthage', 'corinth'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia'] },
+    { y: -146.5, yl: '기원전 146년 이후', era: 4, view: 'med', t: '지중해의 패자', x: '두 라이벌을 꺾은 로마는 지중해를 지배하는 힘이 되었다.', m: ['carthage'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia'] },
+    { y: -133, yl: '기원전 133년', era: 4, view: 'med', t: '페르가몬 유증과 그라쿠스 형제', x: '페르가몬 왕이 로마에 나라를 넘겨 아시아 속주가 생겼고, 같은 해 티베리우스 그라쿠스가 개혁을 내놓고 죽었다.', m: ['ephesus'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'asia'] },
+    { y: -121, yl: '기원전 121년', era: 5, view: 'med', t: '남부 갈리아 속주 설치', x: '로마는 지중해 연안의 남부 갈리아에 속주를 만들었다.', m: ['massilia'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'asia'] },
+    { y: -105, yl: '기원전 105년', era: 5, view: 'med', t: '아라우시오 참패', x: '킴브리·테우토니 부족에게 로마군이 패해 8만에 가까운 손실을 입었다는 기록이 있다.', m: ['massilia'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'asia'] },
+    { y: -102, yl: '기원전 102년', era: 5, view: 'med', t: '마리우스의 반격', x: '마리우스는 갈리아 남부에서 게르만 부족을 격파해 위기를 넘겼다.', m: ['massilia'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'asia'] },
+    { y: -91, yl: '기원전 91년', era: 5, view: 'med', t: '동맹시 전쟁', x: '이탈리아 동맹 도시들이 로마 시민권을 요구하며 전쟁을 벌였다. 로마는 시민권을 넓혀 갈등을 잠재웠다.', m: ['rome'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'asia'] },
+    { y: -82, yl: '기원전 82년', era: 5, view: 'med', t: '술라의 독재', x: '술라가 내전에서 이기고 무기한 독재관이 되었다.', m: ['rome'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'asia'] },
+    { y: -73, yl: '기원전 73년', era: 5, view: 'med', t: '스파르타쿠스의 반란', x: '검투사 스파르타쿠스가 이끄는 노예군이 이탈리아를 휩쓸었으나 크라수스에게 진압되었다.', m: ['capua'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'asia'] },
+    { y: -63, yl: '기원전 63년', era: 5, view: 'med', t: '폼페이우스의 동방 정리', x: '폼페이우스가 미트리다테스를 꺾고 시리아·유대 등 동방을 정리했다. 같은 해 로마에서는 카틸리나의 음모가 적발되었다.', m: ['jerusalem'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus'] },
+    { y: -58, yl: '기원전 58년', era: 6, view: 'med', t: '카이사르, 갈리아로', x: '집정관을 마친 카이사르는 갈리아 총독이 되어 헬베티족과 게르만족을 상대로 전쟁을 벌였다.', m: ['alesia'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul'] },
+    { y: -52, yl: '기원전 52년', era: 6, view: 'med', t: '게르고비아와 알레시아', x: '카이사르는 갈리아 연합 반란을 이끈 베르킹게토릭스를 게르고비아에서 물린 뒤 알레시아에서 포위망을 쌓아 항복시켰다.', m: ['alesia'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul'] },
+    { y: -49, yl: '기원전 49년 1월', era: 7, view: 'med', t: '루비콘 강을 건너다', x: '카이사르는 루비콘 강을 건너 내전을 일으켰다.', m: ['rubicon'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul'] },
+    { y: -48, yl: '기원전 48년 8월', era: 7, view: 'med', t: '파르살루스 전투', x: '카이사르가 파르살루스에서 폼페이우스의 대군을 꺾었다. 폼페이우스는 이집트로 달아났다가 암살되었다.', m: ['pharsalus'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul'] },
+    { y: -47, yl: '기원전 47년', era: 7, view: 'med', t: '알렉산드리아와 젤라', x: '카이사르는 이집트에서 클레오파트라를 왕위에 올린 뒤 “왔노라, 보았노라, 이겼노라”라는 말과 함께 젤라 전투를 마쳤다.', m: ['alexandria'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt'] },
+    { y: -46, yl: '기원전 46년', era: 7, view: 'med', t: '탑수스 전투', x: '카이사르가 북아프리카 탑수스에서 폼페이우스파를 꺾었다.', m: ['thapsus'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt'] },
+    { y: -44, yl: '기원전 44년 3월 15일', era: 7, view: 'med', t: '카이사르 암살', x: '카이사르가 원로원에서 브루투스 등에게 암살되었다.', m: ['rome'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt'] },
+    { y: -43, yl: '기원전 43년', era: 8, view: 'med', t: '제2차 삼두정치', x: '옥타비아누스·안토니우스·레피두스가 공동 집정을 시작했다.', m: ['rome'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt'] },
+    { y: -42, yl: '기원전 42년', era: 8, view: 'med', t: '필리피 전투', x: '옥타비아누스와 안토니우스가 필리피에서 브루투스·카시우스를 꺾었다.', m: ['philippi'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt'] },
+    { y: -31, yl: '기원전 31년 9월 2일', era: 8, view: 'med', t: '악티움 해전', x: '아그리파의 지휘 아래 옥타비아누스 함대가 안토니우스·클레오파트라 연합 함대를 꺾었다.', m: ['actium'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt'] },
+    { y: -30, yl: '기원전 30년', era: 8, view: 'med', t: '알렉산드리아 함락', x: '안토니우스와 클레오파트라가 자살하고 이집트가 로마에 합병되었다.', m: ['alexandria'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt'] },
+    { y: -27, yl: '기원전 27년 1월', era: 8, view: 'med', t: '아우구스투스와 원수정', x: '옥타비아누스가 “아우구스투스” 칭호를 받고 원수정을 시작했다.', m: ['rome'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt'] },
+    { y: -15, yl: '기원전 15년', era: 9, view: 'med', t: '알프스·라에티아 정복', x: '드루수스와 티베리우스가 알프스 동쪽 라에티아를 정복했다.', m: ['milan'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt', 'raetia'] },
+    { y: -9, yl: '기원전 9년', era: 9, view: 'med', t: '드루수스의 게르마니아 원정', x: '드루수스가 엘베강까지 이르렀다. 이듬해 다뉴브 남쪽 판노니아가 속주가 되었다.', m: ['teutoburg'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt', 'raetia', 'pannonia'] },
+    { y: 9, yl: '서기 9년 가을', era: 9, view: 'med', t: '테우토부르크 숲 전투', x: '바루스가 이끄는 로마 3개 군단이 아르미니우스의 게르만 연합에 매복으로 궤멸했다. 로마는 라인강 동쪽으로 나아가지 않았다.', m: ['teutoburg'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt', 'raetia', 'pannonia'] },
+    { y: 14, yl: '서기 14년 8월', era: 9, view: 'med', t: '아우구스투스 사망, 티베리우스 즉위', x: '아우구스투스가 죽고 티베리우스가 황위를 이었다.', m: ['rome'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt', 'raetia', 'pannonia'] },
+    { y: 43, yl: '서기 43년', era: 10, view: 'med', t: '클라우디우스, 브리타니아 정복', x: '클라우디우스 황제 때 로마가 브리타니아 남부를 정복했다.', m: ['londinium'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt', 'raetia', 'pannonia', 'mauretania', 'britain'] },
+    { y: 70, yl: '서기 70년', era: 10, view: 'med', t: '예루살렘 함락', x: '티투스가 예루살렘을 함락하고 성전을 불태웠다.', m: ['jerusalem'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt', 'raetia', 'pannonia', 'mauretania', 'britain'] },
+    { y: 101, yl: '서기 101~106년', era: 10, view: 'med', t: '트라야누스의 다키아 전쟁', x: '트라야누스가 두 차례 전쟁 끝에 다키아를 정복했다.', m: ['sarmizegetusa'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt', 'raetia', 'pannonia', 'mauretania', 'britain', 'dacia'] },
+    { y: 117, yl: '서기 117년', era: 10, view: 'med', t: '제국 최대 영토 — 메소포타미아까지', x: '트라야누스 때 로마 영토가 가장 넓어졌다. 브리타니아·다키아·아르메니아·메소포타미아까지 들어갔다.', m: ['ctesiphon'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt', 'raetia', 'pannonia', 'mauretania', 'britain', 'dacia', 'armenia', 'mesopotamia', 'arabia'] },
+    { y: 122, yl: '서기 122년', era: 10, view: 'med', t: '하드리아누스 방벽', x: '하드리아누스가 메소포타미아에서 물러나고 브리타니아에 방벽을 쌓았다.', m: ['hadrianwall'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt', 'raetia', 'pannonia', 'mauretania', 'britain', 'dacia', 'arabia'] },
+    { y: 166, yl: '서기 166년', era: 10, view: 'med', t: '마르쿠스 아우렐리우스와 마르코마니 전쟁', x: '다뉴브강 북쪽의 마르코마니족이 침입해 전쟁이 길어졌다. 로마에는 큰 역병이 돌았다.', m: ['sarmizegetusa'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt', 'raetia', 'pannonia', 'mauretania', 'britain', 'dacia', 'arabia'] },
+    { y: 235, yl: '서기 235년', era: 11, view: 'med', t: '군인 황제 시대', x: '세베루스 왕조가 끝나고 군대가 황제를 세우고 죽이는 시대가 열렸다.', m: ['rome'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt', 'raetia', 'pannonia', 'mauretania', 'britain', 'dacia', 'arabia'] },
+    { y: 260, yl: '서기 260년', era: 11, view: 'med', t: '발레리아누스 포로, 갈리아 제국', x: '발레리아누스 황제가 페르시아에 포로로 잡히고 서쪽에는 갈리아 제국이 따로 섰다.', m: ['edessa260'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt', 'raetia', 'pannonia', 'mauretania', 'britain', 'dacia', 'arabia'] },
+    { y: 271, yl: '서기 271~275년', era: 11, view: 'med', t: '다키아 철수·아우렐리아누스 방벽', x: '아우렐리아누스가 다키아를 포기하고 로마에 방벽을 쌓았다.', m: ['rome'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt', 'raetia', 'pannonia', 'mauretania', 'britain', 'arabia'] },
+    { y: 274, yl: '서기 274년', era: 11, view: 'med', t: '팔미라 정복', x: '아우렐리아누스가 동방의 팔미라 세력을 꺾어 제국을 다시 하나로 묶었다.', m: ['palmyra'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt', 'raetia', 'pannonia', 'mauretania', 'britain', 'arabia'] },
+    { y: 284, yl: '서기 284년', era: 11, view: 'med', t: '디오클레티아누스 즉위', x: '디오클레티아누스가 황위에 올라 제국을 다시 세우기 시작했다.', m: ['nicomedia'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt', 'raetia', 'pannonia', 'mauretania', 'britain', 'arabia'] },
+    { y: 293, yl: '서기 293년', era: 12, view: 'med', t: '4두정치', x: '디오클레티아누스가 제국을 동방과 서방으로 나눠 두 명의 정제와 두 명의 부제가 다스리는 4두정치를 시작했다.', m: ['nicomedia', 'milan'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt', 'raetia', 'pannonia', 'mauretania', 'britain', 'arabia'] },
+    { y: 312, yl: '서기 312년 10월 28일', era: 12, view: 'med', t: '밀비우스 다리 전투', x: '콘스탄티누스가 밀비우스 다리에서 막센티우스를 꺾었다.', m: ['milvian'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt', 'raetia', 'pannonia', 'mauretania', 'britain', 'arabia'] },
+    { y: 313, yl: '서기 313년', era: 12, view: 'med', t: '밀라노 칙령', x: '콘스탄티누스와 리키니우스가 기독교를 관용하는 밀라노 칙령을 내렸다.', m: ['milan'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt', 'raetia', 'pannonia', 'mauretania', 'britain', 'arabia'] },
+    { y: 324, yl: '서기 324년', era: 12, view: 'med', t: '콘스탄티누스의 단독 지배', x: '콘스탄티누스가 리키니우스를 꺾고 제국의 유일한 황제가 되었다.', m: ['constantinople'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt', 'raetia', 'pannonia', 'mauretania', 'britain', 'arabia'] },
+    { y: 330, yl: '서기 330년 5월', era: 12, view: 'med', t: '콘스탄티노폴리스 천도', x: '콘스탄티누스가 비잔티움을 새 수도 콘스탄티노폴리스로 삼았다.', m: ['constantinople'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt', 'raetia', 'pannonia', 'mauretania', 'britain', 'arabia'] },
+    { y: 378, yl: '서기 378년 8월 9일', era: 12, view: 'med', t: '아드리아노폴리스 전투', x: '고트 반란군이 아드리아노폴리스에서 동로마군을 꺾고 발렌스 황제를 죽였다.', m: ['adrianople'], e: ['italy', 'sicily', 'sardinia', 'spain_all', 'africa', 'macedonia', 'anatolia', 'levant', 'cyrenaica', 'cyprus', 'gaul', 'egypt', 'raetia', 'pannonia', 'mauretania', 'britain', 'arabia'] },
+    { y: 395, yl: '서기 395년 1월', era: 12, view: 'med', t: '테오도시우스 사망 — 동서 분할', x: '테오도시우스 1세가 죽고 제국은 아르카디우스의 동로마와 호노리우스의 서로마로 나뉘어 다시는 하나가 되지 못했다.', m: ['constantinople'], split: { w: ['italy', 'sicily', 'sardinia', 'gaul', 'britain', 'spain_all', 'mauretania', 'africa', 'pannonia', 'raetia'], e: ['macedonia', 'thrace', 'anatolia', 'levant', 'egypt', 'cyrenaica', 'cyprus', 'arabia'] } },
+    { y: 406, yl: '서기 406년 12월', era: 13, view: 'med', t: '반달족 등 라인강 도하', x: '반달·수에비·알란족이 라인강을 건너 갈리아로 들어왔다.', m: [], split: { w: ['italy', 'sicily', 'sardinia', 'gaul', 'britain', 'spain_all', 'mauretania', 'africa', 'pannonia', 'raetia'], e: ['macedonia', 'thrace', 'anatolia', 'levant', 'egypt', 'cyrenaica', 'cyprus', 'arabia'] } },
+    { y: 410, yl: '서기 410년 8월', era: 13, view: 'med', t: '서고트의 로마 약탈', x: '알라리크의 서고트군이 로마를 약탈했다. 800년 만의 함락이었다.', m: ['rome410'], split: { w: ['italy', 'sicily', 'sardinia', 'gaul', 'spain_all', 'mauretania', 'africa', 'pannonia'], e: ['macedonia', 'thrace', 'anatolia', 'levant', 'egypt', 'cyrenaica', 'cyprus', 'arabia'] } },
+    { y: 439, yl: '서기 439년 10월', era: 13, view: 'med', t: '반달족의 카르타고 점령', x: '반달 왕 가이세리크가 카르타고를 차지하고 함대를 만들었다.', m: ['carthage'], split: { w: ['italy', 'sicily', 'sardinia', 'gaul', 'spain_all', 'mauretania', 'pannonia'], e: ['macedonia', 'thrace', 'anatolia', 'levant', 'egypt', 'cyrenaica', 'cyprus', 'arabia'] } },
+    { y: 451, yl: '서기 451년 6월', era: 13, view: 'med', t: '카탈라우눔 평원 전투', x: '로마의 아에티우스와 서고트 연합군이 아틸라의 훈족을 막았다.', m: ['catalaunum'], split: { w: ['italy', 'gaul', 'pannonia'], e: ['macedonia', 'thrace', 'anatolia', 'levant', 'egypt', 'cyrenaica', 'cyprus', 'arabia'] } },
+    { y: 455, yl: '서기 455년 6월', era: 13, view: 'med', t: '반달의 로마 약탈', x: '반달 왕 가이세리크가 로마를 약탈했다.', m: ['rome455'], split: { w: ['italy', 'gaul'], e: ['macedonia', 'thrace', 'anatolia', 'levant', 'egypt', 'cyrenaica', 'cyprus', 'arabia'] } },
+    { y: 476, yl: '서기 476년 9월', era: 13, view: 'med', t: '서로마 멸망 — 오도아케르', x: '게르만 장군 오도아케르가 로물루스 아우구스툴루스 황제를 폐위했다. 서로마 제국은 끝나고 동로마만 남았다.', m: ['rome'], split: { w: [], e: ['macedonia', 'thrace', 'anatolia', 'levant', 'egypt', 'cyrenaica', 'cyprus', 'arabia'] } }
+  ],
+  notes: [
+    '건국 연대(기원전 753년)는 로마의 전설이며, 고고학적 흔적은 기원전 8세기 무렵부터 확인된다.',
+    '전투별 병력·피해 수치는 고대 사료(리비우스·폴리비오스·카이사르 등)에 따른 것이고 현대 연구에 따라 차이가 크다.',
+    '영토 표시는 각 시대의 대략적인 범위를 도식으로 나타낸 것이며 실제 행정 구역 경계와 다르다.',
+    '서기 395년 이후 지도는 서로마(남색)와 동로마(자주색)를 나눠 색으로 구분했다.'
+  ]
+};
+
+/* ── 탭5. 동시대 세계사 비교 · 탭6. 퀴즈 ── */
+const COMPARE_COLS = [
+  { id: 'kr', name: '한국사', color: '#9f1239' },
+  { id: 'cn', name: '중국·유라시아', color: '#b45309' },
+  { id: 'eu', name: '그리스·로마·유럽', color: '#1d4ed8' },
+  { id: 'am', name: '아메리카·기타', color: '#166534' }
+];
+const COMPARE = [
+  { y: '기원전 2333년', tag: '전승 연대', items: {
+    kr: [{ t: '고조선 건국(전승)', d: '『삼국유사』는 단군왕검이 기원전 2333년 아사달에 고조선을 세웠다고 전한다. 고고학으로는 기원전 10세기 무렵 비파형 동검·고인돌 문화와 이어진다.' }],
+    cn: [{ t: '중국 신석기 후기', d: '용산 문화 무렵(기원전 3000~1900년). 삼황오제·요순우는 후대에 정리된 전설이다.' }],
+    eu: [{ t: '미노아 문명 성장기', d: '크레타의 궁전 문화가 자라난 시기. 유럽 대부분은 청동기 시대였다.' }],
+    am: [{ t: '이집트 고왕국', d: '제5~6왕조 무렵으로 피라미드 시대라 불린다. 아메리카에서는 옥수수 농경이 퍼지고 있었다.' }]
+  } },
+  { y: '기원전 500년', tag: '', items: {
+    kr: [{ t: '고조선의 청동기 문화', d: '비파형 동검·탑자식 고인돌 문화가 요령 지역과 한반도 서북부에 퍼졌다. 한반도 남부는 무문토기·목기 사회였다.' }],
+    cn: [{ t: '춘추 시대', d: '주 왕실이 약해지고 제후국들이 패권을 다퉜다. 공자(BC 551~479)가 살았다.' }],
+    eu: [{ t: '그리스 폴리스와 아케메네스 페르시아', d: '아테네는 클레이스테네스 개혁(BC 508)을 앞두고 있었다. 로마는 공화정 초기, 유럽은 철기(라텐) 문화.' }],
+    am: [{ t: '올멕 문명', d: '멕시코 만 연안의 올멕이 거대한 돌머리 조각을 남겼다. 인도는 십육대국·후기 베다 시대, 이집트는 페르시아에 넘어가기 직전.' }]
+  } },
+  { y: '기원전 480년', tag: '페르시아 전쟁', items: {
+    kr: [{ t: '고조선, 철기 수용', d: '중국 연·제와 접촉하며 철기 문화를 받아들였다. 한반도 남부에는 소국들이 자리 잡아 갔다.' }],
+    cn: [{ t: '춘추 말기 — 전국시대 직전', d: '오·월이 다투었고 공자는 기원전 479년에 세상을 떠났다.' }],
+    eu: [{ t: '테르모필레·살라미스 해전', d: '크세르크세스 1세의 페르시아 침공을 그리스 연합이 막았다(BC 480). 로마는 공화정 초기.' }],
+    am: [{ t: '올멕 · 마가다 · 페르시아령 이집트', d: '인도에서는 붓다·마하비라가 활동하던 시기. 이집트는 페르시아 제27왕조 아래에 있었다.' }]
+  } },
+  { y: '기원전 200년', tag: '', items: {
+    kr: [{ t: '위만조선', d: '위만이 준왕을 몰아내고 왕검성에 도읍했다(BC 194). 한반도 남부에는 진국·삼한이 있었다.' }],
+    cn: [{ t: '전한 초기와 흉노', d: '한 고조 유방이 전한을 세웠고(BC 202), 흉노 묵돌 선우에게 백등산에서 포위되기도 했다(BC 200).' }],
+    eu: [{ t: '제2차 포에니 전쟁', d: '한니발이 알프스를 넘어 로마를 위협했고(BC 218), 스키피오가 자마에서 이겼다(BC 202). 헬레니즘 왕국들이 동방을 나눠 가졌다.' }],
+    am: [{ t: '마우리아 왕조 · 마야 선고전기', d: '인도는 아소카 왕(BC 268~232) 때 번성했다. 아메리카에서는 마야 초기 도시들과 호프웰 문화가 자랐다.' }]
+  } },
+  { y: '서기 1년', tag: '', items: {
+    kr: [{ t: '삼국의 건국 전승 무렵', d: '고구려·백제·신라가 자리 잡아 갔다(건국 연대는 전승). 낙랑군이 평양 일대에 있었다.' }],
+    cn: [{ t: '전한 말기 — 왕망의 등장 직전', d: '평제 원시 원년. 외척 왕씨가 권력을 쥐고 있었다.' }],
+    eu: [{ t: '아우구스투스의 로마 제국', d: '원수정 아래 ‘로마의 평화’가 이어졌다. 게르마니아 원정이 진행 중이었다.' }],
+    am: [{ t: '테오티우아칸 · 쿠샨', d: '멕시코의 테오티우아칸이 성장하고 있었다. 인도에서는 쿠샨·사타바하나 세력이 일어났다.' }]
+  } },
+  { y: '서기 375년', tag: '', items: {
+    kr: [{ t: '고구려 소수림왕', d: '불교를 받아들이고(372) 태학을 세웠다. 백제 근초고왕은 평양성을 공격했고(371), 신라는 미추왕 때였다.' }],
+    cn: [{ t: '동진과 전진', d: '화북의 전진(부견)이 세력을 넓혔다. 훈족의 서진이 시작되었다.' }],
+    eu: [{ t: '훈족의 이동과 고트족', d: '고트족이 다뉴브강을 건너 로마 영역으로 들어왔다(376). 로마는 기독교화되어 갔다.' }],
+    am: [{ t: '마야 고전기 시작 · 굽타 제국', d: '티칼과 칼라크물이 패권을 다퉜다. 인도의 굽타 제국이 전성기를 향했다.' }]
+  } },
+  { y: '서기 668년', tag: '', items: {
+    kr: [{ t: '고구려 멸망 — 나당연합군 평양 함락', d: '보장왕이 항복하고 당은 안동도호부를 두었다. 신라 문무왕 때였다.' }],
+    cn: [{ t: '당 고종', d: '당이 고구려를 정복하고 서돌궐을 평정했다.' }],
+    eu: [{ t: '동로마와 이슬람', d: '비잔티움은 콘스탄티노폴리스 공방전(674~678)을 앞두고 있었다. 서유럽은 프랑크 메로빙거 왕조.' }],
+    am: [{ t: '마야 고전 전성기 · 우마이야', d: '마야 도시들이 번성하고, 이슬람 우마이야 왕조가 정복을 넓혔다.' }]
+  } },
+  { y: '서기 1270년', tag: '', items: {
+    kr: [{ t: '삼별초 항쟁', d: '고려 원종이 개경으로 환도한 뒤 삼별초가 진도(1270)와 제주(1271~1273)에서 항전했다.' }],
+    cn: [{ t: '원의 남송 정벌', d: '쿠빌라이의 원이 남송을 압박했다(1276 함락·1279 멸망). 몽골 제국은 네 칸국으로 나뉘어 있었다.' }],
+    eu: [{ t: '동로마의 콘스탄티노폴리스 수복', d: '미카엘 8세가 1261년 수도를 되찾았다. 프랑스 루이 9세는 십자군 원정 중 튀니지에서 사망했다(1270).' }],
+    am: [{ t: '아스테카 이전 · 맘루크 · 델리 술탄국', d: '멕시코 계곡에 멕시카가 자리 잡아 갔다. 이집트는 맘루크, 인도는 델리 술탄국이 다스렸다.' }]
+  } },
+  { y: '서기 1453년', tag: '', items: {
+    kr: [{ t: '조선 계유정난', d: '문종이 죽고 어린 단종이 즉위한 뒤, 수양대군이 정권을 장악했다.' }],
+    cn: [{ t: '명 — 경태제', d: '명이 몽골 오이라트 세력과 맞섰다. 모스크바 대공국이 힘을 키웠다.' }],
+    eu: [{ t: '콘스탄티노폴리스 함락', d: '오스만 제국의 메흐메트 2세가 1453년 5월 29일 도시를 함락해 동로마 제국이 멸망했다. 백년전쟁도 같은 해 끝났다.' }],
+    am: [{ t: '아스테카·잉카·비자야나가라', d: '멕시코의 아스테카 제국과 안데스의 잉카 제국이 번성했다. 인도 남부는 비자야나가라 왕국.' }]
+  } },
+  { y: '서기 1592년', tag: '임진왜란', items: {
+    kr: [{ t: '임진왜란 발발', d: '4월 13일(음력) 일본군이 부산포에 상륙해 한양을 함락했다. 이순신 수군이 한산도대첩으로 보급로를 끊었다.' }],
+    cn: [{ t: '명 만력 연간', d: '명은 조선에 원군을 보내기 시작했다. 도요토미 히데요시의 일본이 조선을 침공했다.' }],
+    eu: [{ t: '오스만 제국 · 앙리 4세', d: '오스만이 계속 발칸으로 뻗었고, 프랑스는 앙리 4세가 즉위해 종교전쟁을 수습했다.' }],
+    am: [{ t: '스페인령 아메리카 · 무굴 제국', d: '잉카 멸망 뒤 스페인이 페루 부왕령을 다스렸다. 인도는 악바르의 무굴 제국.' }]
+  } },
+  { y: '서기 1776년', tag: '', items: {
+    kr: [{ t: '정조 즉위', d: '영조가 세상을 떠나고 정조가 왕위에 올라 규장각을 세웠다.' }],
+    cn: [{ t: '청 건륭제 재위', d: '청은 최전성기를 누렸고, 러시아는 예카테리나 2세 때였다.' }],
+    eu: [{ t: '산업혁명과 애덤 스미스', d: '영국에서 산업혁명이 진행되었다. 《국부론》이 이 해에 나왔다.' }],
+    am: [{ t: '미국 독립선언', d: '7월 4일 미국이 독립선언을 발표했다. 스페인령 아메리카는 여전히 식민지였다.' }]
+  } },
+  { y: '서기 1910년', tag: '', items: {
+    kr: [{ t: '한일병합', d: '8월 29일 한일병합조약으로 대한제국이 강제 병합되고 조선총독부가 설치되었다.' }],
+    cn: [{ t: '청 멸망 직전', d: '이듬해 신해혁명(1911)으로 청이 무너졌다. 러시아는 급속히 산업화했다.' }],
+    eu: [{ t: '1차 세계대전 전야', d: '유럽 열강의 동맹이 대립했다. 오스만은 청년튀르크 혁명 뒤였다.' }],
+    am: [{ t: '멕시코 혁명 · 아프리카 분할', d: '멕시코에서 혁명이 일어나 디아스 독재가 무너졌다. 아프리카는 열강이 나눠 가졌다.' }]
+  } },
+  { y: '서기 1950년', tag: '6·25', items: {
+    kr: [{ t: '6·25 전쟁', d: '6월 25일 북한군이 남침했다. 인천상륙작전(9.15)과 평양 수복(10.19), 중국군 개입이 이어졌다.' }],
+    cn: [{ t: '중화인민공화국 수립(1949) 직후', d: '마오쩌둥의 중국이 한국전에 참전했고, 소련은 스탈린 체제였다.' }],
+    eu: [{ t: '냉전 시작', d: '마셜 플랜으로 유럽이 재건되었고 NATO가 창설되었다(1949).' }],
+    am: [{ t: '인도 공화국 · 이스라엘', d: '인도가 1947년 독립해 1950년 공화국이 되었다. 이스라엘 건국(1948), 아프리카 독립이 시작되었다.' }]
+  } },
+  { y: '서기 2025년', tag: '', items: {
+    kr: [{ t: '대한민국', d: '이재명 대통령 취임(2025년 6월) 이후 새 정부가 출범했다. 수도권 중심의 인구·경제 집중이 이어졌다.' }],
+    cn: [{ t: '중국·러시아', d: '중국은 미국과 무역·관세 갈등을 겪었고, 러시아는 우크라이나 전쟁(2022~)을 이어 갔다.' }],
+    eu: [{ t: '유럽연합', d: 'EU는 우크라이나 지원과 난민·경제 문제를 안고 있었다.' }],
+    am: [{ t: '미국 트럼프 2기 행정부', d: '2025년 1월 출범한 트럼프 행정부가 관세 정책을 밀어붙였다. 아프리카·남아시아는 인구 성장이 이어졌다.' }]
+  } }
+];
+
+const QUIZ = [
+  { tag: '한국사', q: '『삼국유사』가 전하는 고조선의 건국 연도는?', opts: ['기원전 2333년', '기원전 194년', '기원전 108년', '기원전 57년'], a: 0, exp: '『삼국유사』는 단군왕검이 기원전 2333년 고조선을 세웠다고 전합니다. 전승 연대이며, 고고학으로는 기원전 10세기 무렵 비파형 동검·고인돌 문화와 이어집니다.' },
+  { tag: '한국사', q: '612년 수의 대군을 살수에서 물리친 인물은?', opts: ['강감찬', '을지문덕', '김유신', '신립'], a: 1, exp: '을지문덕이 살수(청천강)에서 수군을 크게 꺾었습니다. 수의 병력은 『삼국사기』에 30만 5천으로 적혀 있으나 사료·연구별 차이가 큽니다.' },
+  { tag: '한국사', q: '1597년 이순신이 13척으로 일본 수군 133척을 막은 해전은?', opts: ['한산도대첩', '행주대첩', '명량대첩', '노량해전'], a: 2, exp: '음력 1597년 9월 16일 울돌목의 빠른 물살을 이용한 명량대첩입니다. 한산도대첩은 1592년, 노량해전은 이순신이 전사한 1598년 전투입니다.' },
+  { tag: '한국사', q: '1019년 거란을 무찌른 귀주대첩의 지휘자는?', opts: ['윤관', '정중부', '강감찬', '최영'], a: 2, exp: '강감찬이 귀주(구주)에서 거란 소배압군을 꺾었습니다. 『고려사』에는 고려군 20만 8천, 거란군 10만으로 적혀 있습니다.' },
+  { tag: '한국사', q: '6·25 전쟁 때 북한을 도운 나라를 바르게 짝지은 것은?', opts: ['중국·소련 / 헝가리·루마니아·폴란드 (3개국만)', '중국·소련 / 헝가리·루마니아·불가리아·체코슬로바키아·폴란드·동독', '중국·소련 / 미국·영국·프랑스', '중국·몽골 / 폴란드·일본'], a: 1, exp: '전투 부대는 중국·소련 2개국, 의료 지원은 헝가리·루마니아·불가리아·체코슬로바키아·폴란드·동독 6개국입니다. 원본 지도에서 국기 글자가 겹쳐 보이던 북한 측 표기를 각각 소련·동독으로 바로잡았습니다.' },
+  { tag: '그리스', q: '기원전 490년 페르시아 원정군을 이끈 두 사령관의 표준 표기는?', opts: ['아르타크세르크세스와 다티스', '아르타페르네스와 다티스', '아르타페르네스와 크세르크세스', '마르도니오스와 다티스'], a: 1, exp: '다티스와 아르타페르네스(Artaphernes)입니다. 원본 지도에 잘못 적혀 있던 이름을 표준 표기로 고쳤습니다.' },
+  { tag: '그리스', q: '기원전 490년 아테네가 페르시아의 1차 원정을 막아 낸 전투는?', opts: ['마라톤 전투', '테르모필레 전투', '플라타이아이 전투', '살라미스 해전'], a: 0, exp: '마라톤 전투입니다. 밀티아데스가 이끄는 아테네·플라타이아이 연합군이 좌우익을 두껍게 한 진형으로 페르시아군을 꺾었습니다.' },
+  { tag: '그리스', q: '기원전 480년 스파르타의 레오니다스와 300명이 협곡을 막은 전투는?', opts: ['마라톤', '테르모필레', '살라미스', '미칼레'], a: 1, exp: '테르모필레 전투입니다. 전체 그리스 연합군은 약 7천 명이었고, 배신자 에피알테스가 산길을 알려 주어 포위되었습니다.' },
+  { tag: '그리스', q: '기원전 480년 살라미스 해전에서 아테네를 이끈 인물은?', opts: ['밀티아데스', '테미스토클레스', '파우사니아스', '레오티키데스'], a: 1, exp: '테미스토클레스입니다. 페르시아 함대를 살라미스의 좁은 해협으로 끌어들여 격파했습니다.' },
+  { tag: '그리스', q: '기원전 331년 알렉산드로스가 다레이오스 3세를 다시 꺾은 전투는?', opts: ['이수스 전투', '그라니코스 전투', '가우가멜라 전투', '히다스페스 전투'], a: 2, exp: '가우가멜라 전투입니다(기원전 331년). 이 승리로 바빌론·수사·페르세폴리스가 길을 열었습니다.' },
+  { tag: '로마', q: '기원전 216년 한니발에게 로마군이 포위 섬멸된 전투는?', opts: ['자마 전투', '칸나이 전투', '알레시아 전투', '파르살루스 전투'], a: 1, exp: '칸나이 전투입니다. 한니발은 중앙을 내밀고 양익에 정예를 두어 로마군을 포위했습니다. 자마(BC 202)는 반대로 스키피오가 한니발을 꺾은 전투입니다.' },
+  { tag: '로마', q: '서기 9년 로마의 3개 군단이 게르만 연합에게 궤멸된 곳은?', opts: ['테우토부르크 숲', '아드리아노폴리스', '밀비우스 다리', '알레시아'], a: 0, exp: '테우토부르크 숲 전투입니다. 바루스의 3개 군단이 아르미니우스의 매복에 궤멸되어 로마는 라인강 동쪽으로 나아가지 않았습니다.' },
+  { tag: '로마', q: '기원전 31년 옥타비아누스가 안토니우스와 클레오파트라를 꺾은 해전은?', opts: ['살라미스', '악티움', '아이갸테스', '밀비우스 다리'], a: 1, exp: '악티움 해전입니다(기원전 31년 9월 2일). 아그리파가 지휘한 옥타비아누스 함대의 승리로 옥타비아누스가 로마의 유일한 지배자가 되었습니다.' },
+  { tag: '세계사', q: '1453년 오스만 제국이 함락시켜 동로마 제국을 멸망시킨 도시는?', opts: ['아테네', '알렉산드리아', '콘스탄티노폴리스', '안티오키아'], a: 2, exp: '콘스탄티노폴리스입니다. 메흐메트 2세가 1453년 5월 29일 함락했고 동로마(비잔티움) 제국이 멸망했습니다.' },
+  { tag: '세계사', q: '476년 서로마 제국의 마지막 황제를 폐위한 인물은?', opts: ['알라리크', '아틸라', '오도아케르', '가이세리크'], a: 2, exp: '오도아케르입니다. 로물루스 아우구스툴루스 황제를 폐위해 서로마 제국이 끝났습니다. 알라리크는 410년 로마를 약탈한 서고트 왕입니다.' }
+];
+
+/* ────────────────────────────────────────────────
+   역사 지형도 · 세계사 아틀라스 — 앱 로직
+   ──────────────────────────────────────────────── */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var LS = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, String(v)); } catch (e) { } },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) { } }
+  };
+  var SS = {
+    get: function (k, d) { try { var v = sessionStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+    set: function (k, v) { try { sessionStorage.setItem(k, String(v)); } catch (e) { } }
+  };
+
+  /* ══════════════ 1. 탭 ══════════════ */
+  var TAB_NAMES = ['hub', 'korea', 'greece', 'rome', 'compare', 'quiz'];
+  var currentTab = 'hub';
+  var DEEPS = {};
+  function showTab(name, keepScroll) {
+    if (TAB_NAMES.indexOf(name) < 0) name = 'hub';
+    currentTab = name;
+    SS.set('hmm_tab', name);
+    $$('.tab').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === name;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $$('.panel').forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + name); });
+    ['korea', 'greece', 'rome'].forEach(function (k) { if (DEEPS[k] && k !== name) DEEPS[k].pause(); });
+    if (name === 'compare') renderCompare();
+    if (name === 'quiz') ensureQuizHome();
+    if (!keepScroll) { try { window.scrollTo(0, 0); } catch (e) { } }
+  }
+  $('#tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('.tab'); if (!b) return;
+    showTab(b.getAttribute('data-tab'));
+  });
+
+  /* ══════════════ 2. 허브 ══════════════ */
+  var HUB = { region: 'all', q: '', favOnly: false, favs: {} };
+  var REGION_NAME = {}; REGIONS.forEach(function (r) { REGION_NAME[r.id] = r.name; });
+  function loadFavs() { for (var i = 1; i <= 18; i++) HUB.favs[i] = LS.get('hmm_fav_' + i, '0') === '1'; }
+  function hubStats() {
+    var battles = 0, events = 0, nb = 0, ne = 0;
+    MAPS.forEach(function (m) { if (m.battles) { battles += m.battles; nb++; } if (m.events) { events += m.events; ne++; } });
+    var el = $('#hub-stats');
+    el.innerHTML =
+      '<span class="st">수록 지도 <b>18</b>개</span>' +
+      '<span class="st">전투·학살 기록 <b>' + battles.toLocaleString('ko-KR') + '</b>건 (' + nb + '개 지도)</span>' +
+      '<span class="st">사건·연표 <b>' + events.toLocaleString('ko-KR') + '</b>개 (' + ne + '개 지도)</span>' +
+      '<span class="st">심화 인터랙티브 <b>3</b>종 — 한국사·그리스·로마</span>';
+  }
+  function renderHubRegions() {
+    var counts = { all: MAPS.length };
+    MAPS.forEach(function (m) { counts[m.region] = (counts[m.region] || 0) + 1; });
+    $('#hub-regions').innerHTML = REGIONS.map(function (r) {
+      return '<button class="chip' + (HUB.region === r.id ? ' active' : '') + '" type="button" role="tab" data-region="' + r.id + '">' + esc(r.name) + '<span class="cnt">' + (counts[r.id] || 0) + '</span></button>';
+    }).join('');
+  }
+  var QUICKS = ['1592', '기원전 490', '마라톤', '고려', '알렉산드로스', '임진왜란', '6·25', '잉카'];
+  function renderHubQuick() {
+    $('#hub-quick').innerHTML = '<button class="chip fav' + (HUB.favOnly ? ' active' : '') + '" type="button" data-favonly="1">⭐ 즐겨찾기만</button>' +
+      QUICKS.map(function (q) { return '<button class="chip" type="button" data-quick="' + esc(q) + '">🔎 ' + esc(q) + '</button>'; }).join('');
+  }
+  function parseQuery(q) {
+    var s = q.trim();
+    if (!s) return null;
+    var m = s.match(/^(?:기원전|bc|b\.c\.?)\s*(\d{1,6})\s*년?$/i);
+    if (m) return { year: -Math.abs(+m[1]), rest: '' };
+    m = s.match(/^(?:서기|ad|a\.d\.?)?\s*(\d{1,6})\s*년?$/i);
+    if (m && !/·/.test(s)) { var y = +m[1]; if (y >= 1 && y <= 2100) return { year: y, rest: '' }; }
+    m = s.match(/^(-?\d{1,6})$/);
+    if (m) return { year: +m[1], rest: '' };
+    var m2 = s.match(/(?:기원전|bc)\s*(\d{1,5})|(\d{3,5})/i);
+    if (m2 && !/·/.test(s)) {
+      var yy = m2[1] ? -Math.abs(+m2[1]) : +m2[2];
+      var rest = s.replace(m2[0], '').trim();
+      if (yy >= -70000 && yy <= 2100 && rest !== s) return { year: yy, rest: rest };
+    }
+    return null;
+  }
+  function cardHay(m) {
+    return [m.title, m.desc, m.period, m.base, m.kw, m.stats.join(' '), REGION_NAME[m.region] || ''].join(' ').toLowerCase();
+  }
+  function filteredMaps() {
+    var q = HUB.q.trim();
+    var pq = parseQuery(q);
+    var tokens = (pq ? pq.rest : q).toLowerCase().split(/\s+/).filter(Boolean);
+    var list = MAPS.filter(function (m) {
+      if (HUB.region !== 'all' && m.region !== HUB.region) return false;
+      if (HUB.favOnly && !HUB.favs[m.n]) return false;
+      if (pq) {
+        if (pq.year < m.from || pq.year > m.to) return false;
+        if (tokens.length) { var h = cardHay(m); for (var i = 0; i < tokens.length; i++) if (h.indexOf(tokens[i]) < 0) return false; }
+        return true;
+      }
+      if (tokens.length) { var hh = cardHay(m); for (var j = 0; j < tokens.length; j++) if (hh.indexOf(tokens[j]) < 0) return false; }
+      return true;
+    });
+    return { list: list, pq: pq };
+  }
+  function cardHtml(m) {
+    var coreBtn = '';
+    if (m.core) coreBtn = '<button class="btn primary" type="button" data-open="' + m.core + '">심화 지도 열기 →</button>';
+    var fav = HUB.favs[m.n];
+    var baseCls = m.baseNote ? 'base alt' : 'base';
+    return '<article class="card' + (m.core ? ' core' : '') + '" data-n="' + m.n + '">' +
+      '<div class="card-top"><span class="num">' + m.n + '</span>' +
+      '<span class="rtag">' + esc(REGION_NAME[m.region]) + '</span>' +
+      (m.core ? '<span class="coretag">앱 내 심화</span>' : '') +
+      '<button class="fav-btn' + (fav ? ' on' : '') + '" type="button" data-fav="' + m.n + '" aria-pressed="' + (fav ? 'true' : 'false') + '" aria-label="' + esc(m.title) + ' 즐겨찾기">' + (fav ? '★' : '☆') + '</button></div>' +
+      '<h3>' + esc(m.title) + '</h3>' +
+      '<p class="desc">' + esc(m.desc) + '</p>' +
+      '<div class="badges">' +
+      '<span class="badge period">📅 수록 기간 · ' + esc(m.period) + '</span>' +
+      '<span class="badge ' + baseCls + '">🧭 ' + esc(m.base) + (m.baseNote ? '<small>' + esc(m.baseNote) + '</small>' : '') + '</span>' +
+      '</div>' +
+      '<div class="statrow">' + m.stats.map(function (s) { return '<span class="stat">' + esc(s) + '</span>'; }).join('') + '</div>' +
+      '<div class="card-actions">' + coreBtn +
+      '<a class="btn' + (m.core ? '' : ' navy') + '" href="' + esc(m.url) + '" target="_blank" rel="noopener">원본 지도 열기 ↗</a></div>' +
+      '</article>';
+  }
+  function renderHub() {
+    var f = filteredMaps();
+    var res = $('#hub-result');
+    var txt = '지도 <b>' + f.list.length + '</b> / 18개';
+    if (f.pq) txt += ' · <b>' + (f.pq.year < 0 ? '기원전 ' + Math.abs(f.pq.year) : '서기 ' + f.pq.year) + '년</b>을 수록한 지도';
+    if (f.pq && f.pq.rest) txt += ' · 키워드 “' + esc(f.pq.rest) + '”';
+    else if (!f.pq && HUB.q.trim()) txt += ' · 검색어 “' + esc(HUB.q.trim()) + '”';
+    if (HUB.region !== 'all') txt += ' · 권역 ' + esc(REGION_NAME[HUB.region]);
+    if (HUB.favOnly) txt += ' · ⭐ 즐겨찾기만';
+    res.innerHTML = txt;
+    var grid = $('#hub-grid');
+    if (!f.list.length) {
+      grid.innerHTML = '<div class="empty"><b>해당하는 지도가 없습니다.</b><br>연도를 바꾸거나 키워드를 지워 보세요. (예: 1592 · 기원전 490 · 마라톤 · 고려)</div>';
+    } else {
+      grid.innerHTML = f.list.map(cardHtml).join('');
+    }
+  }
+  function toggleFav(n) {
+    HUB.favs[n] = !HUB.favs[n];
+    LS.set('hmm_fav_' + n, HUB.favs[n] ? '1' : '0');
+    renderHub();
+  }
+  function initHub() {
+    loadFavs(); hubStats(); renderHubRegions(); renderHubQuick(); renderHub();
+    $('#hub-q').addEventListener('input', function (e) { HUB.q = e.target.value; renderHub(); });
+    $('#hub-clear').addEventListener('click', function () { HUB.q = ''; $('#hub-q').value = ''; renderHub(); $('#hub-q').focus(); });
+    $('#hub-regions').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-region]'); if (!b) return;
+      HUB.region = b.getAttribute('data-region'); renderHubRegions(); renderHub();
+    });
+    $('#hub-quick').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-quick]');
+      if (b) { HUB.q = b.getAttribute('data-quick'); $('#hub-q').value = HUB.q; renderHub(); return; }
+      var fo = e.target.closest('[data-favonly]');
+      if (fo) { HUB.favOnly = !HUB.favOnly; renderHubQuick(); renderHub(); }
+    });
+    $('#hub-grid').addEventListener('click', function (e) {
+      var fb = e.target.closest('[data-fav]');
+      if (fb) { toggleFav(+fb.getAttribute('data-fav')); return; }
+      var ob = e.target.closest('[data-open]');
+      if (ob) { showTab(ob.getAttribute('data-open')); }
+    });
+  }
+
+  /* ══════════════ 3. 심화 아틀라스 공통 ══════════════ */
+  var KIND_LABEL = { battle: '전투·해전', city: '도시·거점', site: '유적·사건' };
+
+  var G_LABELS = [
+    { x: 2, y: 116, t: '그리스', c: 'region' }, { x: 34, y: 50, t: '마케도니아', c: 'region' }, { x: 72, y: 58, t: '트라키아', c: 'region' },
+    { x: 82, y: 90, t: '에게 해', c: 'sea' }, { x: 72, y: 161, t: '크레타', c: 'region' },
+    { x: 188, y: 100, t: '소아시아(아나톨리아)', c: 'region' }, { x: 168, y: 42, t: '흑해', c: 'sea' }, { x: 233, y: 167, t: '키프로스', c: 'region' },
+    { x: 150, y: 258, t: '지중해', c: 'sea' }, { x: 160, y: 292, t: '이집트', c: 'region' }, { x: 62, y: 300, t: '리비아', c: 'region' },
+    { x: 248, y: 204, t: '시리아', c: 'region' }, { x: 310, y: 208, t: '메소포타미아', c: 'region' },
+    { x: 420, y: 248, t: '페르시아', c: 'region' }, { x: 640, y: 156, t: '박트리아', c: 'region' }, { x: 585, y: 148, t: '소그디아나', c: 'region' },
+    { x: 716, y: 228, t: '인도', c: 'region' }, { x: 252, y: 318, t: '아라비아', c: 'region' }
+  ];
+  var R_LABELS = [
+    { x: 216, y: 122, t: '갈리아', c: 'region' }, { x: 96, y: 292, t: '히스파니아', c: 'region' }, { x: 140, y: 58, t: '브리타니아', c: 'region' },
+    { x: 286, y: 62, t: '게르마니아', c: 'region' }, { x: 452, y: 146, t: '다키아', c: 'region' }, { x: 436, y: 274, t: '그리스', c: 'region' },
+    { x: 548, y: 248, t: '소아시아', c: 'region' }, { x: 612, y: 316, t: '시리아', c: 'region' }, { x: 688, y: 300, t: '메소포타미아', c: 'region' },
+    { x: 560, y: 396, t: '이집트', c: 'region' }, { x: 356, y: 364, t: '아프리카', c: 'region' }, { x: 150, y: 334, t: '마우레타니아', c: 'region' },
+    { x: 332, y: 306, t: '지중해', c: 'sea' }, { x: 582, y: 188, t: '흑해', c: 'sea' }, { x: 20, y: 190, t: '대서양', c: 'sea' }, { x: 168, y: 44, t: '북해', c: 'sea' }
+  ];
+  if (RGEO && RGEO.paths) {
+    RGEO.paths.germania = 'M81,119 L81,56 L156,28 L244,25 L326,35 L421,31 L482,56 L461,112 L414,133 L319,147 L237,168 L190,189 L115,189 Z';
+  }
+  var R_LAND = ['italy', 'sicily', 'sardinia', 'spain_all', 'gaul', 'britain', 'germania', 'macedonia', 'thrace', 'anatolia', 'levant', 'cyprus', 'egypt', 'africa', 'mauretania', 'cyrenaica', 'dacia', 'pannonia', 'raetia', 'armenia', 'mesopotamia', 'arabia'];
+  var G_LAND = ['greece', 'euboea', 'crete', 'anatolia', 'cyprus', 'levant', 'egypt', 'libya', 'persia', 'india', 'arabia', 'balkans', 'scythia'];
+
+  function DEFS(p) {
+    return '<defs><pattern id="hatch_' + p + '" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#9f1239" stroke-width="2" opacity=".5"/></pattern></defs>';
+  }
+  function ptsToD(pts) {
+    return 'M' + pts.trim().replace(/\s*L\s*/g, ' ').split(/\s+/).filter(Boolean).map(function (p) { return p.replace(',', ' '); }).join(' L');
+  }
+  function svgKorea(kf, era, view) {
+    var vx = view[0], vy = view[1], vw = view[2], vh = view[3];
+    var areaIds = kf.a || era.areas || [];
+    var s = '<svg class="map" viewBox="' + view.join(' ') + '" role="img" aria-label="한국사 시대별 도식 지도 — ' + esc(kf.yl) + '">' + DEFS('k');
+    s += '<rect class="sea" x="' + (vx - 20) + '" y="' + (vy - 20) + '" width="' + (vw + 40) + '" height="' + (vh + 40) + '"/>';
+    s += '<path class="land" d="' + KGEO.land + '"/>';
+    s += KGEO.islands.map(function (i) { return i.t === 'e' ? '<ellipse class="isl" cx="' + i.cx + '" cy="' + i.cy + '" rx="' + i.rx + '" ry="' + i.ry + '"/>' : '<path class="isl" d="' + i.d + '"/>'; }).join('');
+    s += KGEO.rivers.map(function (p) { return '<polyline class="river" points="' + p + '"/>'; }).join('');
+    areaIds.forEach(function (id) {
+      var a = KOREA.areas[id]; if (!a) return;
+      var cls = a.cls === 'terr2' ? 'terr2' : a.cls === 'terr3' ? 'terr3' : a.cls === 'hatch' ? 'terr hatch' : a.cls === 'red' ? 'red' : a.cls === 'blue' ? 'blue' : 'terr';
+      s += '<path class="' + cls + '" d="' + a.d + '"/>';
+    });
+    (kf.l || []).forEach(function (id) { var ln = KOREA.lines[id]; if (ln) s += '<path class="invline" d="' + ptsToD(ln.pts) + '"/>'; });
+    areaIds.forEach(function (id) { var a = KOREA.areas[id]; if (a && a.l) s += '<text class="alabel" x="' + a.lx + '" y="' + a.ly + '" text-anchor="middle">' + esc(a.l) + '</text>'; });
+    KGEO.labels.forEach(function (l) { s += '<text class="mlabel ' + (l.sea ? 'sea' : 'region') + '" x="' + l.x + '" y="' + l.y + '" text-anchor="middle">' + esc(l.t) + '</text>'; });
+    return s + '</svg>';
+  }
+  function svgGreece(kf, era, view, st) {
+    var vx = view[0], vy = view[1], vw = view[2], vh = view[3];
+    var s = '<svg class="map" viewBox="' + view.join(' ') + '" role="img" aria-label="그리스·소아시아 도식 지도 — ' + esc(kf.yl) + '">' + DEFS('g');
+    s += '<rect class="sea" x="' + (vx - 30) + '" y="' + (vy - 30) + '" width="' + (vw + 60) + '" height="' + (vh + 60) + '"/>';
+    G_LAND.forEach(function (k) { if (GGEO.paths[k]) s += '<path class="land" d="' + GGEO.paths[k] + '"/>'; });
+    Object.keys(GGEO.isl).forEach(function (k) { var p = GGEO.isl[k]; s += '<ellipse class="isl" cx="' + p[0] + '" cy="' + p[1] + '" rx="3.4" ry="2.6"/>'; });
+    G_LABELS.forEach(function (l) { s += '<text class="mlabel ' + l.c + '" x="' + l.x + '" y="' + l.y + '" text-anchor="middle">' + esc(l.t) + '</text>'; });
+    var rids = st.route ? (st.route === 'xerxes' ? ['xerxes', 'xerxes2'] : [st.route]) : (kf.r || []);
+    rids.forEach(function (id) {
+      var pts = GGEO.routes[id]; if (!pts) return;
+      var col = id === 'xerxes' || id === 'xerxes2' ? '#b45309' : id === 'alex' ? '#1d4ed8' : '#9f1239';
+      s += '<path class="route" d="' + ptsToD(pts) + '" style="stroke:' + col + '"/>';
+    });
+    return s + '</svg>';
+  }
+  function svgRome(kf, era, view) {
+    var vx = view[0], vy = view[1], vw = view[2], vh = view[3];
+    var s = '<svg class="map" viewBox="' + view.join(' ') + '" role="img" aria-label="로마 영토 확장 도식 지도 — ' + esc(kf.yl) + '">' + DEFS('r');
+    s += '<rect class="sea" x="' + (vx - 40) + '" y="' + (vy - 40) + '" width="' + (vw + 80) + '" height="' + (vh + 80) + '"/>';
+    R_LAND.forEach(function (k) { if (RGEO.paths[k]) s += '<path class="land" d="' + RGEO.paths[k] + '"/>'; });
+    if (kf.split) {
+      (kf.split.w || []).forEach(function (id) { var p = RGEO.paths[id]; if (p) s += '<path class="west" d="' + p + '"/>'; });
+      (kf.split.e || []).forEach(function (id) { var p = RGEO.paths[id]; if (p) s += '<path class="east" d="' + p + '"/>'; });
+    } else {
+      (kf.e || []).forEach(function (id) { var p = RGEO.paths[id]; if (p) s += '<path class="terr" d="' + p + '"/>'; });
+    }
+    R_LABELS.forEach(function (l) { s += '<text class="mlabel ' + l.c + '" x="' + l.x + '" y="' + l.y + '" text-anchor="middle">' + esc(l.t) + '</text>'; });
+    return s + '</svg>';
+  }
+  function markersHtml(kf, view, st, data) {
+    var ids = (kf.m || []).filter(function (id) { return data.markers[id]; });
+    var vx = view[0], vy = view[1], vw = view[2], vh = view[3];
+    var many = ids.length > 7;
+    return ids.map(function (id) {
+      var m = data.markers[id];
+      var px = m.x + (m.nx || 0), py = m.y + (m.ny || 0);
+      if (px < vx - 1 || px > vx + vw + 1 || py < vy - 1 || py > vy + vh + 1) return '';
+      var l = (px - vx) / vw * 100, t = (py - vy) / vh * 100;
+      var kind = m.kind || 'site';
+      var sel = st.marker === id;
+      var minor = !sel && many && kind !== 'battle';
+      var cls = ['mk', kind];
+      if (sel) cls.push('sel');
+      if (minor) cls.push('minor');
+      return '<button class="' + cls.join(' ') + '" type="button" data-id="' + id + '" style="left:' + l.toFixed(2) + '%;top:' + t.toFixed(2) + '%" aria-label="' + esc(m.n) + ' 상세 보기">' +
+        '<span class="dot"></span><span class="lbl' + (m.below ? ' below' : '') + '">' + esc(m.n) + '</span></button>';
+    }).join('');
+  }
+  function flagEl(f) { return '<span class="flag"><span class="em">' + f[0] + '</span>' + esc(f[1]) + '</span>'; }
+  function p625col(cls, g) {
+    return '<div class="p625-col ' + cls + '"><h4>' + esc(g.title) + '</h4>' +
+      '<p class="p625-sub">전투 부대 ' + g.combat.length + '개국</p><div class="flags">' + g.combat.map(flagEl).join('') + '</div>' +
+      '<p class="p625-sub">의료 지원 ' + g.medical.length + '개국</p><div class="flags">' + g.medical.map(flagEl).join('') + '</div>' +
+      '<p class="p625-sub">그 밖의 지원 ' + g.other.length + '개국</p><div class="flags">' + g.other.map(flagEl).join('') + '</div></div>';
+  }
+
+  function makeDeep(cfg) {
+    var P = cfg.prefix, data = cfg.data;
+    var el = {
+      play: $('#' + P + '-play'), slider: $('#' + P + '-slider'), speed: $('#' + P + '-speed'),
+      year: $('#' + P + '-year'), kft: $('#' + P + '-kft'), chips: $('#' + P + '-chips'), wrap: $('#' + P + '-mapwrap'),
+      legend: $('#' + P + '-legend'), ctx: $('#' + P + '-context'), text: $('#' + P + '-text'), detail: $('#' + P + '-detail'),
+      all: $('#' + P + '-all'), notes: $('#' + P + '-notes')
+    };
+    var st = { i: 0, marker: null, route: null, gen: null, zoom: false, playing: false, timer: null };
+
+    function firstKfOfEra(idx) { for (var i = 0; i < data.kfs.length; i++) if (data.kfs[i].era === idx) return i; return -1; }
+
+    el.chips.innerHTML = data.eras.map(function (e, idx) {
+      return '<button class="chip" type="button" role="tab" data-era="' + idx + '"><span class="no">' + (idx + 1) + '.</span>' + esc(e.name) + '</button>';
+    }).join('');
+    el.chips.addEventListener('click', function (e) {
+      var b = e.target.closest('.chip'); if (!b) return;
+      pause(); var k = firstKfOfEra(+b.getAttribute('data-era'));
+      if (k >= 0) { st.i = k; st.marker = null; st.route = null; st.gen = null; st.zoom = false; render(); }
+    });
+    el.slider.max = String(data.kfs.length - 1);
+    el.slider.addEventListener('input', function () {
+      pause(); st.i = +el.slider.value; st.marker = null; st.gen = null; st.zoom = false; render();
+    });
+    el.play.addEventListener('click', function () { if (st.playing) pause(); else start(); });
+    el.speed.addEventListener('change', function () { if (st.playing) { pause(); start(); } });
+    el.wrap.addEventListener('click', function (e) {
+      var b = e.target.closest('.mk'); if (!b) return;
+      st.marker = (st.marker === b.getAttribute('data-id')) ? null : b.getAttribute('data-id');
+      render();
+    });
+    el.detail.addEventListener('click', function (e) { if (e.target.closest('.close')) { st.marker = null; render(); } });
+    el.ctx.addEventListener('click', function (e) {
+      var rb = e.target.closest('[data-route]');
+      if (rb) {
+        pause();
+        var r = rb.getAttribute('data-route');
+        st.route = r || null; st.marker = null; st.gen = null;
+        if (r) { var y = cfg.routeYear && cfg.routeYear[r]; if (y != null) { var k = data.kfs.findIndex(function (x) { return x.y === y; }); if (k >= 0) st.i = k; } }
+        render(); return;
+      }
+      var jb = e.target.closest('[data-jump]');
+      if (jb) { jumpToMarker(jb.getAttribute('data-jump')); return; }
+      var gb = e.target.closest('[data-gen]');
+      if (gb) {
+        pause();
+        var gid = gb.getAttribute('data-gen');
+        var gen = (cfg.generals || []).filter(function (g) { return g.id === gid; })[0];
+        if (!gen) return;
+        st.gen = (st.gen === gid) ? null : gid;
+        if (st.gen) {
+          var kk = data.kfs.findIndex(function (x) { return x.y === gen.ys[0]; });
+          if (kk >= 0) st.i = kk;
+          st.marker = (cfg.genMarker && cfg.genMarker[gid]) || null; st.route = null; st.zoom = false;
+        }
+        render(); return;
+      }
+      var zb = e.target.closest('[data-zoom]');
+      if (zb) { st.zoom = !st.zoom; render(); }
+    });
+    el.all.addEventListener('click', function (e) {
+      var b = e.target.closest('.chip'); if (!b) return;
+      jumpToMarker(b.getAttribute('data-id'));
+    });
+
+    function jumpToMarker(id) {
+      var idx = -1;
+      for (var i = 0; i < data.kfs.length; i++) if ((data.kfs[i].m || []).indexOf(id) >= 0) { idx = i; break; }
+      if (idx < 0) return;
+      pause(); st.i = idx; st.marker = id; st.route = null; st.gen = null; st.zoom = false; render();
+      try { el.wrap.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { }
+    }
+    function start() {
+      st.playing = true; el.play.classList.add('on'); el.play.textContent = '⏸ 정지';
+      var ms = +el.speed.value || 1500;
+      st.timer = setInterval(function () {
+        var n = st.i + 1; if (n >= data.kfs.length) n = 0;
+        st.i = n; st.marker = null; st.zoom = false; render();
+      }, ms);
+    }
+    function pause() {
+      if (st.timer) { clearInterval(st.timer); st.timer = null; }
+      st.playing = false; el.play.classList.remove('on'); el.play.textContent = '▶ 자동 재생';
+    }
+
+    function renderDetail(kf) {
+      var id = st.marker;
+      if (!id || !data.markers[id]) {
+        el.detail.innerHTML = '<p class="dhint">지도 위의 점(● 전투, ● 도시·거점, ● 유적)을 누르면 그곳의 상세 해설이 여기에 표시됩니다.</p>';
+        return;
+      }
+      var m = data.markers[id], kind = m.kind || 'site', dl = '';
+      if (m.forces) dl += '<div><dt>병력</dt><dd>' + esc(m.forces) + '</dd></div>';
+      if (m.cmd) dl += '<div><dt>지휘관</dt><dd>' + esc(m.cmd) + '</dd></div>';
+      if (m.res) dl += '<div><dt>결과</dt><dd>' + esc(m.res) + '</dd></div>';
+      el.detail.innerHTML = '<div class="detail-card" role="region" aria-label="' + esc(m.n) + ' 상세">' +
+        '<div class="detail-top"><span class="kindtag ' + kind + '">' + (KIND_LABEL[kind] || '거점') + '<span class="dyear">' + esc(m.yl || '') + '</span></span>' +
+        '<button class="close" type="button" aria-label="상세 닫기">✕</button></div>' +
+        '<h3>' + esc(m.n) + '</h3>' + (dl ? '<dl>' + dl + '</dl>' : '') +
+        '<p class="dbody">' + esc(m.body || '') + '</p>' +
+        (m.src ? '<p class="src">사료·근거: ' + esc(m.src) + '</p>' : '') + '</div>';
+    }
+
+    function renderLegend(kf, era) {
+      var sw = [];
+      var areaIds = kf.a || era.areas || [];
+      var hasRB = areaIds.some(function (id) { var a = KOREA.areas[id]; return a && (a.cls === 'red' || a.cls === 'blue'); });
+      if (cfg.type === 'korea') {
+        sw.push('<span><i class="sw terr"></i>시대 영역(개략)</span>');
+        if (hasRB) sw.push('<span><i class="sw red"></i>북한·중국군</span><span><i class="sw blue"></i>유엔군·국군</span>');
+        sw.push('<span><i class="sw battle"></i>전투</span><span><i class="sw city"></i>수도·거점</span><span><i class="sw site"></i>유적·사건</span><span><i class="sw line"></i>침입·이동 경로</span>');
+      } else if (cfg.type === 'greece') {
+        sw.push('<span><i class="sw battle"></i>전투</span><span><i class="sw city"></i>도시</span><span><i class="sw site"></i>유적·지역</span><span><i class="sw route"></i>원정 경로</span>');
+        var rids = st.route ? [st.route] : (kf.r || []);
+        if (rids.length) {
+          var names = rids.map(function (id) { var r = GREECE.routes.filter(function (x) { return x.id === id; })[0]; return r ? r.name + '(' + r.range + ')' : ''; }).filter(Boolean);
+          sw.push('<span><i class="sw route"></i>' + esc(names.join(', ')) + (st.route ? ' — 고정 표시' : '') + '</span>');
+        }
+      } else if (cfg.type === 'rome') {
+        sw.push('<span><i class="sw terr"></i>로마 영토(개략)</span><span><i class="sw battle"></i>전투</span><span><i class="sw city"></i>도시</span>');
+        if (kf.split) sw.push('<span><i class="sw west"></i>서로마</span><span><i class="sw east"></i>동로마</span>');
+      }
+      el.legend.innerHTML = sw.join('');
+    }
+
+    function renderCtx(kf, era) {
+      if (cfg.type === 'korea') {
+        if (era.special === '625') {
+          el.ctx.innerHTML = '<details class="panel625" open><summary>🇰🇷 6·25 전쟁 해외 파병국 — 참전·지원 국가 (1950~1953)</summary>' +
+            '<div class="p625-grid">' + p625col('un', KOREA625.un) + p625col('np', KOREA625.north) + '</div>' +
+            '<p class="small">' + esc(KOREA625.note) + '</p>' +
+            '<p class="small fix">✔ ' + esc(KOREA625.fixNote) + '</p></details>';
+        } else { el.ctx.innerHTML = ''; }
+        return;
+      }
+      if (cfg.type === 'greece') {
+        var rchips = '<button class="chip' + (!st.route ? ' sel' : '') + '" type="button" data-route="">시대별 자동</button>' +
+          GREECE.routes.map(function (r) {
+            return '<button class="chip' + (st.route === r.id ? ' sel' : '') + '" type="button" data-route="' + r.id + '">' + esc(r.name) + ' · ' + esc(r.range) + '</button>';
+          }).join('');
+        var qchips = '<span class="qtitle">페르시아 전쟁 5대 전투</span>' + GREECE_BATTLES.map(function (b) {
+          return '<button class="chip gold' + (st.marker === b.id ? ' sel' : '') + '" type="button" data-jump="' + b.id + '">' + esc(b.name) + '</button>';
+        }).join('');
+        el.ctx.innerHTML = '<div class="qrow"><span class="qtitle">원정 경로</span>' + rchips + '</div><div class="qrow">' + qchips + '</div>';
+        return;
+      }
+      if (cfg.type === 'rome') {
+        var gchips = '<span class="qtitle">명장 따라가기</span>' + ROME.generals.map(function (g) {
+          return '<button class="chip' + (st.gen === g.id ? ' sel' : '') + '" type="button" data-gen="' + g.id + '">' + esc(g.name) + '</button>';
+        }).join('');
+        gchips += '<button class="chip' + (st.zoom ? ' sel' : '') + '" type="button" data-zoom="1">🔍 이탈리아 확대</button>';
+        el.ctx.innerHTML = '<div class="qrow">' + gchips + '</div>';
+        return;
+      }
+      el.ctx.innerHTML = '';
+    }
+
+    function render() {
+      var kf = data.kfs[st.i], era = data.eras[kf.era];
+      el.slider.value = String(st.i);
+      el.year.textContent = kf.yl;
+      el.kft.textContent = kf.t;
+      el.text.textContent = kf.x;
+      $$('.chip', el.chips).forEach(function (c, idx) { c.classList.toggle('active', idx === kf.era); c.setAttribute('aria-selected', idx === kf.era ? 'true' : 'false'); });
+      var ac = el.chips.querySelector('.chip.active');
+      if (ac && el.chips.scrollWidth > el.chips.clientWidth + 4) {
+        var left = ac.offsetLeft - el.chips.clientWidth / 2 + ac.offsetWidth / 2;
+        try { el.chips.scrollTo({ left: Math.max(0, left), behavior: st.playing ? 'auto' : 'smooth' }); } catch (e) { el.chips.scrollLeft = left; }
+      }
+      var view = cfg.resolveView(kf, era, st);
+      var svg = cfg.type === 'korea' ? svgKorea(kf, era, view) : cfg.type === 'greece' ? svgGreece(kf, era, view, st) : svgRome(kf, era, view);
+      el.wrap.innerHTML = svg + markersHtml(kf, view, st, data);
+      var cw = el.wrap.clientWidth || 360;
+      var sc = cw / view[2];
+      var targetFs = cw < 540 ? 12.5 : 13.5;
+      var svgEl = el.wrap.querySelector('svg');
+      if (svgEl) svgEl.style.setProperty('--fs', (targetFs / sc).toFixed(2) + 'px');
+      renderLegend(kf, era);
+      renderCtx(kf, era);
+      renderDetail(kf);
+    }
+
+    function buildAllList() {
+      var html = '';
+      data.eras.forEach(function (era, idx) {
+        var ids = [];
+        data.kfs.forEach(function (k) { if (k.era === idx) (k.m || []).forEach(function (id) { if (ids.indexOf(id) < 0 && data.markers[id]) ids.push(id); }); });
+        if (!ids.length) return;
+        html += '<h4>' + (idx + 1) + '. ' + esc(era.name) + ' (' + esc(era.range) + ')</h4><div class="all-list">' +
+          ids.map(function (id) { var m = data.markers[id]; return '<button class="chip" type="button" data-id="' + id + '">' + esc(m.n) + '<span class="y">' + esc(m.yl || '') + '</span></button>'; }).join('') + '</div>';
+      });
+      el.all.innerHTML = html;
+    }
+
+    buildAllList();
+    el.notes.innerHTML = (data.notes || []).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('');
+    render();
+
+    return { render: render, pause: pause, state: st, data: data };
+  }
+
+  var GREECE_BATTLES = [
+    { id: 'marathon', name: '마라톤' }, { id: 'thermopylae', name: '테르모필레' }, { id: 'salamis', name: '살라미스' },
+    { id: 'plataea', name: '플라타이아이' }, { id: 'mycale', name: '미칼레' }
+  ];
+  var GEN_MARKER = { scipio: 'zama', marius: 'massilia', sulla: 'rome', caesar: 'alesia', augustus: 'actium', trajan: 'sarmizegetusa' };
+
+  function initDeeps() {
+    DEEPS.korea = makeDeep({
+      prefix: 'korea', type: 'korea', data: KOREA,
+      resolveView: function () { return KGEO.view; }
+    });
+    DEEPS.greece = makeDeep({
+      prefix: 'greece', type: 'greece', data: GREECE,
+      routeYear: { datis: -490, xerxes: -480, alex: -334 },
+      resolveView: function (kf, era, st) {
+        if (st.zoom) return GGEO.views.full;
+        var name = kf.view || era.view || 'aegean';
+        return GGEO.views[name] || GGEO.views.aegean;
+      }
+    });
+    DEEPS.rome = makeDeep({
+      prefix: 'rome', type: 'rome', data: ROME,
+      generals: ROME.generals, genMarker: GEN_MARKER,
+      resolveView: function (kf, era, st) {
+        if (st.zoom) return ROME.views.italy;
+        var name = kf.view || era.view || 'med';
+        return ROME.views[name] || ROME.views.med;
+      }
+    });
+  }
+
+  /* ══════════════ 4. 동시대 비교 ══════════════ */
+  var cmpIdx = 0;
+  function renderCompare() {
+    var chips = $('#cmp-chips');
+    chips.innerHTML = COMPARE.map(function (c, i) {
+      return '<button class="chip' + (i === cmpIdx ? ' active' : '') + '" type="button" role="tab" data-cmp="' + i + '">' + esc(c.y) + '</button>';
+    }).join('');
+    var c = COMPARE[cmpIdx];
+    $('#cmp-title').innerHTML = esc(c.y) + (c.tag ? '<span class="cmp-tag">' + esc(c.tag) + '</span>' : '');
+    $('#cmp-grid').innerHTML = COMPARE_COLS.map(function (col) {
+      var items = (c.items && c.items[col.id]) || [];
+      return '<div class="cmp-col"><h4><span class="bar" style="background:' + col.color + '"></span>' + esc(col.name) + '</h4>' +
+        (items.length ? items.map(function (it) { return '<div class="cmp-item"><b>' + esc(it.t) + '</b><span>' + esc(it.d) + '</span></div>'; }).join('') : '<p class="small">기록 없음</p>') + '</div>';
+    }).join('');
+    var ac = chips.querySelector('.chip.active');
+    if (ac && chips.scrollWidth > chips.clientWidth + 4) {
+      try { chips.scrollTo({ left: Math.max(0, ac.offsetLeft - chips.clientWidth / 2 + ac.offsetWidth / 2), behavior: 'smooth' }); } catch (e) { }
+    }
+  }
+  function initCompare() {
+    $('#cmp-chips').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cmp]'); if (!b) return;
+      cmpIdx = +b.getAttribute('data-cmp'); renderCompare();
+    });
+    $('#cmp-prev').addEventListener('click', function () { cmpIdx = (cmpIdx - 1 + COMPARE.length) % COMPARE.length; renderCompare(); });
+    $('#cmp-next').addEventListener('click', function () { cmpIdx = (cmpIdx + 1) % COMPARE.length; renderCompare(); });
+  }
+
+  /* ══════════════ 5. 퀴즈 ══════════════ */
+  var QUIZ_BEST = 'hmm_quiz_best', QUIZ_WRONG = 'hmm_quiz_last_wrong';
+  var QS = { inited: false, order: [], pos: 0, correct: 0, wrong: [], picked: null, answered: false };
+  var quizBox = $('#quiz-box');
+  var LET = ['A', 'B', 'C', 'D', 'E'];
+
+  function getBest() { var b = LS.get(QUIZ_BEST, ''); return b === '' ? null : +b; }
+  function getLastWrong() { try { var a = JSON.parse(LS.get(QUIZ_WRONG, '[]')); return Array.isArray(a) ? a.filter(function (i) { return QUIZ[i]; }) : []; } catch (e) { return []; } }
+  function ensureQuizHome() { if (!QS.inited) { QS.inited = true; renderQuizHome(); } }
+  function renderQuizHome() {
+    var best = getBest(), lw = getLastWrong();
+    quizBox.innerHTML = '<div class="quiz-intro">' +
+      '<h3 style="margin:0 0 6px;font-size:21px">역사 퀴즈 15문항</h3>' +
+      '<ul><li>한국사 5문항, 그리스 5문항, 로마 3문항, 세계사 2문항입니다.</li>' +
+      '<li>보기를 고르면 바로 채점하고 해설을 보여 줍니다.</li>' +
+      '<li>틀린 문제는 저장해 두었다가 “틀린 문제만 다시 풀기”로 복습할 수 있습니다.</li>' +
+      '<li>최고 기록과 오답은 이 기기에만 저장됩니다.</li></ul>' +
+      '<p class="qbest" style="margin-left:0">최고 기록: ' + (best === null ? '아직 없음' : '<b>' + best + '점</b>') + '</p>' +
+      '<div class="qact"><button class="btn primary" type="button" data-q="start">퀴즈 시작</button>' +
+      (lw.length ? '<button class="btn navy" type="button" data-q="review">지난번 오답 ' + lw.length + '문항 다시 풀기</button>' : '') +
+      '</div></div>';
+  }
+  function startQuiz(order) {
+    QS.order = order.slice(); QS.pos = 0; QS.correct = 0; QS.wrong = []; QS.picked = null; QS.answered = false;
+    renderQuestion();
+  }
+  function renderQuestion() {
+    var qi = QS.order[QS.pos], q = QUIZ[qi], best = getBest();
+    var opts = q.opts.map(function (o, i) {
+      var cls = 'qopt';
+      if (QS.answered) {
+        if (i === q.a) cls += ' correct';
+        else if (i === QS.picked) cls += ' wrong';
+      }
+      return '<button class="' + cls + '" type="button" data-opt="' + i + '"' + (QS.answered ? ' disabled' : '') + '><span class="let">' + LET[i] + '</span><span>' + esc(o) + '</span></button>';
+    }).join('');
+    var exp = '';
+    if (QS.answered) {
+      var ok = QS.picked === q.a;
+      exp = '<div class="qexp"><b>' + (ok ? '✔ 정답입니다.' : '✘ 아쉽네요. 정답은 ' + LET[q.a] + ' — ' + esc(q.opts[q.a])) + '</b><br>' + esc(q.exp) + '</div>' +
+        '<div class="qact"><button class="btn primary" type="button" data-q="next">' + (QS.pos + 1 >= QS.order.length ? '결과 보기' : '다음 문제 →') + '</button></div>';
+    }
+    quizBox.innerHTML = '<div class="quiz-top"><span class="qprog">' + (QS.pos + 1) + ' / ' + QS.order.length + '</span><span class="qtag">' + esc(q.tag) + '</span>' +
+      '<span class="qbest">최고 기록: ' + (best === null ? '—' : best + '점') + '</span></div>' +
+      '<h3 class="quiz-q">' + esc(q.q) + '</h3><div class="qopts">' + opts + '</div>' + exp;
+  }
+  function answerQuiz(i) {
+    if (QS.answered) return;
+    var qi = QS.order[QS.pos], q = QUIZ[qi];
+    QS.answered = true; QS.picked = i;
+    if (i === q.a) QS.correct++; else QS.wrong.push(qi);
+    renderQuestion();
+  }
+  function finishQuiz() {
+    var n = QS.order.length, pct = Math.round(QS.correct / n * 100);
+    var best = getBest();
+    var isNew = false;
+    if (best === null || pct > best) { best = pct; LS.set(QUIZ_BEST, pct); isNew = true; }
+    if (QS.wrong.length) LS.set(QUIZ_WRONG, JSON.stringify(QS.wrong)); else LS.del(QUIZ_WRONG);
+    var msg = pct === 100 ? '만점입니다! 완벽해요 🎉' : pct >= 80 ? '아주 잘했습니다!' : pct >= 60 ? '좋아요. 틀린 문제를 복습해 보세요.' : '다시 한번 도전해 보세요!';
+    var wl = QS.wrong.length ? '<div class="qwronglist"><b>틀린 문제 ' + QS.wrong.length + '개</b><ol>' + QS.wrong.map(function (qi) {
+      var q = QUIZ[qi];
+      return '<li><b>' + esc(q.q) + '</b> — 정답: ' + esc(q.opts[q.a]) + '</li>';
+    }).join('') + '</ol></div>' : '';
+    quizBox.innerHTML = '<div class="qresult"><div class="score">' + QS.correct + ' / ' + n + '</div><div class="pct">' + pct + '점 ' + (isNew ? '· 🏆 최고 기록 갱신!' : '') + '</div><p>' + msg + '</p>' +
+      '<p>최고 기록: <b>' + best + '점</b></p>' + wl +
+      '<div class="qact"><button class="btn primary" type="button" data-q="start">전체 다시 풀기</button>' +
+      (QS.wrong.length ? '<button class="btn navy" type="button" data-q="wrong">틀린 문제만 다시 풀기</button>' : '') +
+      '<button class="btn" type="button" data-q="home">처음으로</button></div></div>';
+  }
+  function initQuiz() {
+    quizBox.addEventListener('click', function (e) {
+      var qb = e.target.closest('[data-q]');
+      if (qb) {
+        var act = qb.getAttribute('data-q');
+        if (act === 'start') startQuiz(QUIZ.map(function (_, i) { return i; }));
+        else if (act === 'review' || act === 'wrong') { var w = getLastWrong(); if (w.length) startQuiz(w); else startQuiz(QUIZ.map(function (_, i) { return i; })); }
+        else if (act === 'home') renderQuizHome();
+        else if (act === 'next') { QS.pos++; if (QS.pos >= QS.order.length) finishQuiz(); else { QS.answered = false; QS.picked = null; renderQuestion(); } }
+        return;
+      }
+      var ob = e.target.closest('.qopt');
+      if (ob && !QS.answered) answerQuiz(+ob.getAttribute('data-opt'));
+    });
+  }
+
+  /* ══════════════ 6. 시작 ══════════════ */
+  initHub();
+  initDeeps();
+  initCompare();
+  initQuiz();
+  var rszTimer = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(rszTimer);
+    rszTimer = setTimeout(function () { ['korea', 'greece', 'rome'].forEach(function (k) { if (DEEPS[k]) DEEPS[k].render(); }); }, 160);
+  });
+  var savedTab = SS.get('hmm_tab', 'hub');
+  showTab(TAB_NAMES.indexOf(savedTab) >= 0 ? savedTab : 'hub', true);
+})();
+
+</script>
+</body>
+</html>
