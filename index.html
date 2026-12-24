@@ -41,9 +41,12 @@ a{color:var(--navy)}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,14px);max-width:calc(100vw - 32px);background:#2a1c12;color:#fffbf1;padding:11px 20px;border-radius:999px;font-size:15.5px;font-weight:700;text-align:center;box-shadow:0 6px 20px rgba(30,20,10,.28);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:200}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .app-head .lead{margin:8px 0 0;color:var(--muted);font-size:15.5px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;position:sticky;top:0;z-index:40;background:rgba(244,238,223,.96);border-bottom:1.5px solid var(--line);scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;min-height:46px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line2);background:var(--paper);font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;overflow-x:visible;padding:10px 14px;position:sticky;top:0;z-index:40;background:rgba(244,238,223,.96);border-bottom:1.5px solid var(--line)}
+.tab{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line2);background:var(--paper);font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
+@media(max-width:760px){
+  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 10px}
+  .tab{width:100%;min-width:0;min-height:44px;padding:6px 4px;border-radius:12px;font-size:13.5px;line-height:1.25;white-space:normal;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+}
 .tab:active{transform:translateY(1px)}
 .tab.active{background:var(--crimson);border-color:var(--crimson);color:#fff}
 .tab:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
@@ -70,8 +73,7 @@ main{max-width:1180px;margin:0 auto;padding:14px 14px 44px}
 .search-row{display:flex;gap:8px}
 .search-row input{flex:1;min-width:0;min-height:48px;padding:8px 14px;font-size:17px;border-radius:10px;border:1.5px solid var(--line2);background:#fffef9;color:var(--ink)}
 .search-row .btn{flex:0 0 auto}
-.hub-chips{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
-.hub-chips::-webkit-scrollbar{display:none}
+.hub-chips{display:flex;flex-wrap:wrap;gap:8px;overflow-x:visible;margin-top:10px;padding-bottom:2px}
 .chip{flex:0 0 auto;min-height:44px;padding:6px 15px;border-radius:999px;border:1.5px solid var(--line2);background:#fffdf6;font-size:15.5px;font-weight:700;white-space:nowrap;cursor:pointer}
 .chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
 .chip.fav.active{background:#b45309;border-color:#b45309}
@@ -117,9 +119,7 @@ main{max-width:1180px;margin:0 auto;padding:14px 14px 44px}
 .year-now{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-top:6px;padding-top:8px;border-top:1px dashed var(--line)}
 .year-now .yr{font-size:22px;font-weight:800;color:var(--crimson);font-family:Hahmlet,'Nanum Myeongjo',serif}
 .year-now .kf-t{font-size:18px;font-weight:800;color:#2a1c12}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
-.chips::-webkit-scrollbar{height:6px}
-.chips::-webkit-scrollbar-thumb{background:var(--line2);border-radius:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;overflow-x:visible;padding:12px 2px 6px}
 .chips .chip{flex:0 0 auto}
 .chips .chip .no{font-weight:800;color:var(--crimson);margin-right:4px;font-size:13.5px}
 .chips .chip.active .no{color:#ffd9a0}
@@ -274,6 +274,10 @@ detail-box,.detail{}
 
 footer{max-width:1180px;margin:0 auto;padding:0 16px calc(30px + env(safe-area-inset-bottom));font-size:13.5px;color:var(--muted);line-height:1.7}
 footer a{word-break:break-all}
+@media(max-width:760px){
+  .chips{gap:6px;padding:8px 0 4px}
+  .chips .chip,.chips.era .chip{min-height:44px;padding:5px 11px;font-size:14.5px}
+}
 @media(max-width:480px){
   body{font-size:16.5px}
   main{padding:12px 12px 40px}
